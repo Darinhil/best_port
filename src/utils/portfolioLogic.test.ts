@@ -1,0 +1,68 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { PROJECTS, SERVICES } from '../data/portfolio';
+import {
+  computeNavCollapsed,
+  filterProjects,
+  formatIndex,
+  getHighlightedSkillsForService,
+  validateContactForm,
+} from './portfolioLogic';
+
+test('formatIndex pads single digits with leading zero', () => {
+  assert.equal(formatIndex(1), '01');
+  assert.equal(formatIndex(9), '09');
+  assert.equal(formatIndex(10), '10');
+});
+
+test('getHighlightedSkillsForService returns related skill IDs', () => {
+  const highlighted = getHighlightedSkillsForService('database-caching', SERVICES);
+  assert.equal(highlighted.has('mysql'), true);
+  assert.equal(highlighted.has('redis'), true);
+  assert.equal(highlighted.has('html5'), false);
+  assert.equal(getHighlightedSkillsForService(null, SERVICES).size, 0);
+});
+
+test('filterProjects filters by category and preserves all on All', () => {
+  assert.equal(filterProjects(PROJECTS, 'All').length, 5);
+  const fullStack = filterProjects(PROJECTS, 'Full Stack');
+  assert.equal(fullStack.length, 3);
+  assert.ok(fullStack.every((p) => p.category === 'Full Stack'));
+  assert.equal(filterProjects(PROJECTS, 'Frontend').length, 1);
+  assert.equal(filterProjects(PROJECTS, 'Team Lead').length, 1);
+});
+
+test('validateContactForm rejects empty or invalid inputs and accepts valid submissions', () => {
+  const invalid = validateContactForm({ name: '', email: 'bad-email', message: 'hi' });
+  assert.equal(invalid.isValid, false);
+  assert.ok(invalid.errors.name);
+  assert.ok(invalid.errors.email);
+  assert.ok(invalid.errors.message);
+
+  const valid = validateContactForm({
+    name: 'Sokha Chen',
+    email: 'sokha@example.com',
+    message: 'Interested in discussing a full-time web developer role this quarter.',
+  });
+  assert.equal(valid.isValid, true);
+  assert.deepEqual(valid.errors, {});
+});
+
+test('computeNavCollapsed collapses on scroll down and expands on scroll up', () => {
+  assert.equal(
+    computeNavCollapsed({ currentY: 40, previousY: 0, wasCollapsed: true }),
+    false
+  );
+  assert.equal(
+    computeNavCollapsed({ currentY: 400, previousY: 120, wasCollapsed: false }),
+    true
+  );
+  assert.equal(
+    computeNavCollapsed({ currentY: 360, previousY: 400, wasCollapsed: true }),
+    false
+  );
+  assert.equal(
+    computeNavCollapsed({ currentY: 398, previousY: 400, wasCollapsed: true }),
+    true
+  );
+});
