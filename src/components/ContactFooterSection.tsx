@@ -6,7 +6,7 @@ import { validateContactForm, type ContactFormInput } from '../utils/portfolioLo
 import { MagneticButton } from './MagneticButton';
 import { EDITORIAL_EASE, ScrollReveal } from './Reveal';
 
-const CYCLING_VERBS = ['build', 'create', 'engineer'];
+const CYCLING_VERBS = ['build', 'create', 'develop'];
 
 export function ContactFooterSection() {
   const shouldReduceMotion = useReducedMotion();
@@ -48,6 +48,12 @@ export function ContactFooterSection() {
       return;
     }
     setErrors({});
+
+    // No backend: hand the message to the visitor's email app, addressed to me
+    const subject = `Portfolio inquiry from ${formData.name.trim()}`;
+    const body = `${formData.message.trim()}\n\n— ${formData.name.trim()} (${formData.email.trim()})`;
+    window.location.href = `mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
     setSubmitted(true);
     setFormData({ name: '', email: '', message: '' });
   };
@@ -132,11 +138,6 @@ export function ContactFooterSection() {
                 </div>
 
                 <div>
-                  <p className="text-xs text-neutral-500">Location</p>
-                  <p className="mt-1.5 text-sm font-medium text-white">{PROFILE.location}</p>
-                </div>
-
-                <div className="sm:col-span-2">
                   <p className="text-xs text-neutral-500">Links</p>
                   <div className="mt-1.5 flex flex-wrap items-center gap-5 text-sm font-medium">
                     <a
@@ -148,24 +149,17 @@ export function ContactFooterSection() {
                       <span>GitHub</span>
                       <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" aria-hidden="true" />
                     </a>
-                    <a
-                      href={PROFILE.linkedinUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="editorial-link inline-flex items-center gap-1 text-white"
-                    >
-                      <span>LinkedIn</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" aria-hidden="true" />
-                    </a>
-                    <a
-                      href={PROFILE.portfolioUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="editorial-link inline-flex items-center gap-1 text-white"
-                    >
-                      <span>Portfolio</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" aria-hidden="true" />
-                    </a>
+                    {PROFILE.linkedinUrl && (
+                      <a
+                        href={PROFILE.linkedinUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="editorial-link inline-flex items-center gap-1 text-white"
+                      >
+                        <span>LinkedIn</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>
@@ -269,7 +263,7 @@ export function ContactFooterSection() {
                       role="status"
                       className="text-xs font-medium text-emerald-400"
                     >
-                      Thank you — your message has been prepared for Tha Darinhil.
+                      Your email app should open with the message ready to send.
                     </p>
                   )}
                 </div>
@@ -295,12 +289,6 @@ export function ContactFooterSection() {
             <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
-      </div>
-
-      <div aria-hidden="true" className="overflow-hidden border-t border-neutral-900/60 pt-4">
-        <p className="select-none text-center font-display text-[17vw] font-semibold leading-[0.82] tracking-[-0.04em] text-neutral-900">
-          DARINHIL
-        </p>
       </div>
     </footer>
   );

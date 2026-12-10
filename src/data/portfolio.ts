@@ -20,6 +20,8 @@ export interface ProjectItem {
   image: string;
   imageAlt: string;
   accentTone: string;
+  liveUrl?: string;
+  githubUrl?: string;
 }
 
 export interface ServiceItem {
@@ -52,10 +54,12 @@ export const PROFILE = {
   email: 'darinhil.tha@student.passerellesnumeriques.org',
   phone: '+(855) 96-889-3342',
   portfolioUrl: 'https://tha-darinhil.vercel.app',
-  githubUrl: 'https://github.com/darinhil',
-  linkedinUrl: 'https://www.linkedin.com/in/tha-darinhil',
+  githubUrl: 'https://github.com/Darinhil',
+  // Empty hides the LinkedIn links; paste your real profile URL here to show them
+  linkedinUrl: '',
   heroImage: '/src/assets/images/hero_developer_portrait_1796878046823.jpg',
   heroImageAlt: 'Portrait of Tha Darinhil, Web Developer in Phnom Penh, Cambodia',
+  logoImage: '/src/assets/images/logo_avatar.webp',
   aboutImage: '/src/assets/images/about_studio_workspace_1796878048560.jpg',
   aboutImageAlt: 'Minimalist software development workspace in Phnom Penh, Cambodia',
 };
@@ -81,10 +85,106 @@ export const SKILLS: SkillItem[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: 'fixit',
+    title: 'FixIt',
+    category: 'Frontend',
+    year: 'Feb 2026',
+    role: 'Frontend Developer',
+    shortDescription:
+      'Repair-services dashboard for finding reliable local repair experts by problem, category, and distance.',
+    fullSummary:
+      'A repair-services dashboard where users describe what needs fixing, browse service categories, and see available repair experts on a live local map. Built with React and TypeScript.',
+    architectureHighlights: [
+      'Built search by problem, such as \u201cleaking pipe\u201d or \u201cbroken screen\u201d, as the main entry point.',
+      'Designed service categories for car repair, motorcycle, electrical, plumbing, home fixing, and custom requests.',
+      'Created a local availability map with fixer cards showing rating, distance, and a Book Now action.',
+    ],
+    deliverables: ['Problem Search', 'Service Categories', 'Live Availability Map', 'Fixer Booking Cards'],
+    impactMetric: 'Live on Vercel: one dashboard to search a problem, pick a category, and find a nearby fixer',
+    technologies: ['React.js', 'TypeScript', 'Vite'],
+    image: '/src/assets/images/project_fixit.webp',
+    imageAlt: 'FixIt dashboard with repair search, service categories, and a live map of nearby fixers',
+    accentTone: '#18181B',
+    liveUrl: 'https://fixter-app.vercel.app',
+    githubUrl: 'https://github.com/Darinhil/Fixter-app',
+  },
+  {
+    id: 'anime-shop',
+    title: 'Anime Shop',
+    category: 'Frontend',
+    year: 'Oct 2025',
+    role: 'Frontend Developer',
+    shortDescription:
+      'Mobile-first storefront for anime collectibles with a working cart, dark mode, and smooth animations.',
+    fullSummary:
+      'A modern e-commerce website for anime collectibles with a clean, premium design. Built with HTML, Tailwind CSS, and vanilla JavaScript, with no build step, and designed mobile-first so it works equally well on phones and desktops.',
+    architectureHighlights: [
+      'Built a slide-out shopping cart with add and remove actions, a running total, and toast notifications.',
+      'Added a dark mode toggle that detects the system preference and remembers the visitor\u2019s choice.',
+      'Created reusable sections for the hero, promotions, categories, and featured products, with a responsive grid.',
+    ],
+    deliverables: ['Shopping Cart Sidebar', 'Dark Mode', 'Expandable Search', 'Responsive Product Grid'],
+    impactMetric: 'Completed storefront build on schedule (September 2 – October 8, 2025)',
+    technologies: ['HTML5', 'CSS3', 'Tailwind CSS', 'JavaScript'],
+    image: '/src/assets/images/project_anime_shop.webp',
+    imageAlt: 'Best Anime Shop storefront showing popular categories and featured anime collectibles',
+    accentTone: '#262626',
+    liveUrl: 'https://web-design-project-alpha.vercel.app',
+    githubUrl: 'https://github.com/Darinhil/WEB-DESIGN-PROJECT',
+  },
+  {
+    id: 'uiux-masterclass',
+    title: 'UI/UX Masterclass Notes',
+    category: 'Frontend',
+    year: 'Jul 2026',
+    role: 'Frontend Developer',
+    shortDescription:
+      'Interactive A\u2013Z UI/UX design notes with playable widgets and lesson progress tracking.',
+    fullSummary:
+      'An interactive study app covering UI/UX design from A to Z. Each chapter pairs notes with live, playable UI/UX widgets, and learners mark chapters as mastered to track their progress.',
+    architectureHighlights: [
+      'Built nine lessons, each with a \u201cMark as Mastered\u201d action feeding a mastery progress bar.',
+      'Embedded live, playable UI/UX widgets inside the notes so theory can be tried hands-on.',
+      'Organized content into Learn, Tools, Laws, and Account sections with a mobile tab bar.',
+    ],
+    deliverables: ['9 Interactive Lessons', 'Mastery Progress Tracking', 'Playable UI Widgets', 'Mobile Tab Bar'],
+    impactMetric: 'Live on Vercel: design theory turned into hands-on, trackable lessons',
+    technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'Motion'],
+    image: '/src/assets/images/project_uiux_notes.webp',
+    imageAlt: 'UI/UX Masterclass Notes showing lesson progress and the A to Z interactive notes introduction',
+    accentTone: '#1E3A8A',
+    liveUrl: 'https://ui-ux-notes-darinhilhachi.vercel.app',
+    githubUrl: 'https://github.com/Darinhil/ui_ux-masterclass-notes',
+  },
+  {
+    id: 'event-registration-system',
+    title: 'Event Registration System',
+    category: 'Full Stack',
+    year: 'Sep 2026',
+    role: 'Full Stack Developer',
+    shortDescription:
+      'Event platform with attendee registration, personal QR passes, and staff check-in, built on Laravel 12 and Vue 3.',
+    fullSummary:
+      'A Laravel 12 REST API paired with a Vue 3 and Vite frontend. Attendees register for events and receive a personal QR pass, while staff manage events and check people in from a role-based admin workspace.',
+    architectureHighlights: [
+      'Issued each attendee a personal QR pass that doubles as their check-in credential and is never served publicly.',
+      'Built role-based staff access: Master Admins see every event, other staff only the events they created.',
+      'Rate limited sign-in, sign-up, and password changes, and covered auth, registration, and check-in with feature tests.',
+    ],
+    deliverables: ['QR Pass Registration', 'QR Check-in Scanning', 'Role-based Admin Workspace', 'Feature Test Suite'],
+    impactMetric: 'Private QR passes for every attendee, with auth endpoints rate limited to 10 requests per minute per IP',
+    technologies: ['Laravel', 'PHP', 'Vue.js', 'Tailwind CSS'],
+    image: '/src/assets/images/project_event_registration.webp',
+    imageAlt: 'Event Registration System admin dashboard with total events, participants, registrations, and check-ins, an event status chart, and a staff sidebar',
+    accentTone: '#1F2937',
+    liveUrl: 'https://event.livelearncambodia.org/',
+    githubUrl: 'https://github.com/Darinhil/event-registration-system',
+  },
+  {
     id: 'student-leave-management',
     title: 'Student Leave Management System',
     category: 'Full Stack',
-    year: 'July 2026',
+    year: 'Jul 2026',
     role: 'Full Stack Developer',
     shortDescription:
       'Leave request and approval platform powered by RESTful CRUD APIs and responsive student history tracking.',
@@ -106,10 +206,10 @@ export const PROJECTS: ProjectItem[] = [
     id: 'mr-fixer',
     title: 'Mr. Fixer',
     category: 'Full Stack',
-    year: 'April 2026',
+    year: 'Apr 2026',
     role: 'Full Stack Developer & QA Tester',
     shortDescription:
-      'Home repair service booking platform built with React.js, Node.js, MySQL, and Redis with full QA verification.',
+      'Team-built booking platform for home repair services like plumbing, electrical, cleaning, and maintenance.',
     fullSummary:
       'Collaborated in an agile team to build and quality-test a home repair booking platform connecting customers with technicians. Contributed across React.js interfaces, Node.js APIs, MySQL persistence, and Redis caching while leading QA validation.',
     architectureHighlights: [
@@ -120,53 +220,10 @@ export const PROJECTS: ProjectItem[] = [
     deliverables: ['Service Booking Flow', 'Node.js & Redis API', 'QA Test Suite', 'Agile Team Delivery'],
     impactMetric: 'Delivered & QA-tested across team sprint (March 15 – April 4, 2026)',
     technologies: ['React.js', 'Node.js', 'MySQL', 'Redis'],
-    image: '/src/assets/images/project_delivery_system_1796878048601.jpg',
-    imageAlt: 'Field service technician preparing tools and booking equipment in an urban courtyard',
+    image: '/src/assets/images/project_mr_fixer_cover.webp',
+    imageAlt: 'Mr. Fixer title card: home repair service booking platform built with React.js, Node.js, MySQL, and Redis',
     accentTone: '#18181B',
-  },
-  {
-    id: 'event-registration-system',
-    title: 'Event Registration System',
-    category: 'Full Stack',
-    year: '2025',
-    role: 'Full Stack Developer',
-    shortDescription:
-      'Event sign-up platform featuring Vue.js organizer dashboard, Laravel REST APIs, and normalized MySQL schema.',
-    fullSummary:
-      'Architected an end-to-end event registration platform separating a reactive Vue.js client from a Laravel RESTful backend—preventing duplicate sign-ups and overbooking through relational integrity and real-time seat checks.',
-    architectureHighlights: [
-      'Architected clean separation between the reactive Vue.js frontend dashboard and Laravel RESTful service.',
-      'Designed a normalized relational MySQL schema linking events, sessions, and registered participants.',
-      'Implemented attendee validation, duplicate-entry protection, seat availability checks, and Tailwind filtering.',
-    ],
-    deliverables: ['Vue.js Organizer Dashboard', 'Laravel REST API', 'Normalized MySQL Schema', 'Seat Capacity Checks'],
-    impactMetric: 'Prevented duplicate registrations with automated seat availability checks',
-    technologies: ['Vue.js', 'Laravel', 'MySQL', 'Tailwind CSS'],
-    image: '/src/assets/images/project_event_system_1796878046636.jpg',
-    imageAlt: 'Digital conference check-in display in a modern sunlit architectural hall',
-    accentTone: '#1F2937',
-  },
-  {
-    id: 'anime-shop',
-    title: 'Anime Shop',
-    category: 'Frontend',
-    year: 'Oct 2025',
-    role: 'Frontend Developer',
-    shortDescription:
-      'Responsive anime merchandise storefront crafted with reusable UI components and modern Tailwind CSS.',
-    fullSummary:
-      'Designed and implemented a responsive e-commerce storefront for anime collectibles, emphasizing modular UI component reuse, crisp visual hierarchy, and adaptive layouts across mobile and desktop screens.',
-    architectureHighlights: [
-      'Created modular, reusable UI components for product cards, categories, and navigation.',
-      'Developed responsive grid layouts ensuring smooth browsing across mobile, tablet, and desktop.',
-      'Applied modern CSS and Tailwind CSS utility patterns for consistent spacing and interaction polish.',
-    ],
-    deliverables: ['Reusable UI Components', 'Responsive Product Grid', 'Tailwind Styling System'],
-    impactMetric: 'Completed storefront build on schedule (September 2 – October 8, 2025)',
-    technologies: ['HTML5', 'CSS3', 'Tailwind CSS', 'JavaScript'],
-    image: '/src/assets/images/project_ecommerce_platform_1796878046284.jpg',
-    imageAlt: 'Minimalist display of curated collectibles and merchandise on a stone pedestal',
-    accentTone: '#262626',
+    githubUrl: 'https://github.com/sokkeang168861-debug/VC1_Mr.Fixer',
   },
   {
     id: 'expense-tracker',
@@ -186,9 +243,10 @@ export const PROJECTS: ProjectItem[] = [
     deliverables: ['Project Roadmap', 'Task Distribution', 'Interactive Spending UI', 'Team Workflow'],
     impactMetric: 'Delivered team milestone on schedule (January 3 – January 26, 2026)',
     technologies: ['HTML5', 'CSS3', 'JavaScript', 'Git & GitHub'],
-    image: '/src/assets/images/about_studio_workspace_1796878048560.jpg',
-    imageAlt: 'Minimalist software workspace in Phnom Penh used to plan and build the Expense Tracker',
+    image: '/src/assets/images/project_expense_tracker.webp',
+    imageAlt: 'Income and Expense Tracker dashboard with balance, income, expense, and savings cards, category and monthly charts, and a sidebar for transactions, budgets, and savings goals',
     accentTone: '#262626',
+    liveUrl: 'https://expense-tracker-indol-five-84.vercel.app/pages/login.html',
   },
 ];
 
@@ -256,7 +314,7 @@ export const FAQS: FaqItem[] = [
     number: '02',
     question: 'What kind of real projects have you built so far?',
     answer:
-      'I have built and collaborated on five practical web applications: a Student Leave Management System, the Mr. Fixer home repair booking platform, an Event Registration System, a responsive Anime Shop storefront, and a team-led Expense Tracker.',
+      'I have built and collaborated on seven web applications, including FixIt, a repair-services dashboard; an Anime Shop storefront; interactive UI/UX Masterclass Notes; a Student Leave Management System; an Event Registration System with QR check-in; the team-built Mr. Fixer booking platform; and a team-led Expense Tracker.',
   },
   {
     id: 'faq-3',
@@ -278,12 +336,5 @@ export const FAQS: FaqItem[] = [
     question: 'Are you open to full-time developer roles?',
     answer:
       'Yes. Based in Phnom Penh, Cambodia, I am actively open to full-time Web Developer and Full-Stack Developer roles where I can contribute clean code, learn from experienced engineers, and deliver impactful products.',
-  },
-  {
-    id: 'faq-6',
-    number: '06',
-    question: 'How can we get in touch?',
-    answer:
-      'You can email me at darinhil.tha@student.passerellesnumeriques.org, reach me by phone at +(855) 96-889-3342, or send a quick message using the contact form below.',
   },
 ];

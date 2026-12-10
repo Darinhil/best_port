@@ -57,15 +57,17 @@ export function AboutSection() {
                   >
                     <Github className="h-4 w-4" aria-hidden="true" />
                   </a>
-                  <a
-                    href={PROFILE.linkedinUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Tha Darinhil on LinkedIn"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/75 text-white backdrop-blur-md transition-all duration-200 hover:scale-105 hover:bg-black focus-visible:outline-2 focus-visible:outline-white"
-                  >
-                    <Linkedin className="h-4 w-4" aria-hidden="true" />
-                  </a>
+                  {PROFILE.linkedinUrl && (
+                    <a
+                      href={PROFILE.linkedinUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label="Tha Darinhil on LinkedIn"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/75 text-white backdrop-blur-md transition-all duration-200 hover:scale-105 hover:bg-black focus-visible:outline-2 focus-visible:outline-white"
+                    >
+                      <Linkedin className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  )}
                   <a
                     href="#contact"
                     onClick={(e) => {

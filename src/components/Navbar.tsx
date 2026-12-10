@@ -80,7 +80,7 @@ export function Navbar() {
         >
           <span className="h-9 w-9 overflow-hidden rounded-full bg-neutral-200">
             <img
-              src={PROFILE.heroImage}
+              src={PROFILE.logoImage}
               alt=""
               referrerPolicy="no-referrer"
               className="h-full w-full object-cover object-top"

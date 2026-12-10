@@ -19,10 +19,6 @@ import { Hero } from './Hero';
 import { ProjectsSection } from './ProjectsSection';
 import { TechMarquee } from './TechMarquee';
 
-interface HeroToProjectsShowcaseProps {
-  ready: boolean;
-}
-
 interface MorphMetrics {
   heroRect: RectBox;
   slotRects: RectBox[];
@@ -153,7 +149,7 @@ function MorphCardItem({
           </span>
         </div>
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
-          <p className="font-display text-xl font-medium tracking-tight text-white sm:text-2xl">
+          <p className="font-display text-lg font-medium tracking-tight text-white sm:text-xl">
             {project.title}
           </p>
           <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white whitespace-nowrap shrink-0">
@@ -166,7 +162,7 @@ function MorphCardItem({
   );
 }
 
-export function HeroToProjectsShowcase({ ready }: HeroToProjectsShowcaseProps) {
+export function HeroToProjectsShowcase() {
   const shouldReduceMotion = useReducedMotion();
   const stageRef = useRef<HTMLDivElement>(null);
   const heroDeckRef = useRef<HTMLDivElement>(null);
@@ -282,7 +278,6 @@ export function HeroToProjectsShowcase({ ready }: HeroToProjectsShowcaseProps) {
       className="relative"
     >
       <Hero
-        ready={ready}
         deckRef={heroDeckRef}
         activeIndex={activeHeroIndex}
         onCycleDeck={() => setActiveHeroIndex((prev) => (prev + 1) % SHOWCASE_PROJECTS.length)}

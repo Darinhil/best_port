@@ -5,7 +5,6 @@ import { MagneticButton } from './MagneticButton';
 import { EDITORIAL_EASE, LineReveal } from './Reveal';
 
 interface HeroProps {
-  ready: boolean;
   deckRef?: RefObject<HTMLDivElement | null>;
   activeIndex?: number;
   onCycleDeck?: () => void;
@@ -23,7 +22,6 @@ const DECK_CARDS = PROJECTS.slice(0, 4).map((project) => ({
 }));
 
 export function Hero({
-  ready,
   deckRef,
   activeIndex: controlledIndex,
   onCycleDeck,
@@ -33,7 +31,7 @@ export function Hero({
   interactiveHeroDeck = true,
 }: HeroProps) {
   const shouldReduceMotion = useReducedMotion();
-  const baseDelay = ready ? 0.08 : 0.68;
+  const baseDelay = 0.08;
   const [internalIndex, setInternalIndex] = useState(0);
   const [internalHovered, setInternalHovered] = useState(false);
 
@@ -132,7 +130,7 @@ export function Hero({
             >
               <span className="h-9 w-9 overflow-hidden rounded-full bg-neutral-800 ring-1 ring-white/15">
                 <img
-                  src={PROFILE.heroImage}
+                  src={PROFILE.logoImage}
                   alt=""
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover object-top"
@@ -151,16 +149,16 @@ export function Hero({
         >
           <div
             ref={deckRef}
-            className="relative h-[235px] w-[84%] max-w-[312px] sm:h-[360px] sm:w-full sm:max-w-[480px]"
+            className="relative aspect-[16/10] w-[84%] max-w-[312px] sm:w-full sm:max-w-[480px]"
           >
             <button
               type="button"
-              data-cursor={interactiveHeroDeck ? 'Cycle' : undefined}
+              data-cursor={interactiveHeroDeck ? 'Next' : undefined}
               disabled={!interactiveHeroDeck}
               onClick={cycleDeck}
               onMouseEnter={() => handleHover(true)}
               onMouseLeave={() => handleHover(false)}
-              aria-label={`Cycle showcase cards (${DECK_CARDS[activeIndex].label})`}
+              aria-label={`Show next project (${DECK_CARDS[activeIndex].label})`}
               className={`relative h-full w-full text-left focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#171717] ${
                 interactiveHeroDeck ? 'cursor-pointer' : 'pointer-events-none'
               }`}

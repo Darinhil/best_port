@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
+import { PROFILE } from '../data/portfolio';
 
 export function CustomCursor() {
   const shouldReduceMotion = useReducedMotion();
@@ -55,12 +56,13 @@ export function CustomCursor() {
         translateY: '-50%',
       }}
       animate={{
-        width: isExpanded ? 74 : 18,
-        height: isExpanded ? 74 : 18,
-        backgroundColor: isExpanded ? '#FFFFFF' : 'rgba(255, 255, 255, 0)',
-        borderWidth: isExpanded ? 0 : 1,
-        borderColor: isExpanded ? 'rgba(0,0,0,0)' : 'rgba(115, 115, 115, 0.45)',
-        boxShadow: isExpanded ? '0 10px 30px rgba(0,0,0,0.22)' : 'none',
+        width: isExpanded ? 74 : 34,
+        height: isExpanded ? 74 : 34,
+        // Avatar trails just below-right of the pointer so it never covers what is being pointed at
+        marginLeft: isExpanded ? 0 : 26,
+        marginTop: isExpanded ? 0 : 26,
+        backgroundColor: '#FFFFFF',
+        boxShadow: isExpanded ? '0 10px 30px rgba(0,0,0,0.22)' : '0 6px 16px rgba(0,0,0,0.18)',
       }}
       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
     >
@@ -68,7 +70,14 @@ export function CustomCursor() {
         <span className="font-display text-[11px] font-medium tracking-tight text-[#171717]">
           {cursorLabel}
         </span>
-      ) : null}
+      ) : (
+        <img
+          src={PROFILE.logoImage}
+          alt=""
+          draggable={false}
+          className="h-full w-full rounded-full object-cover ring-2 ring-white"
+        />
+      )}
     </motion.div>
   );
 }

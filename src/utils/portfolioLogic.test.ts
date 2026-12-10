@@ -24,12 +24,13 @@ test('getHighlightedSkillsForService returns related skill IDs', () => {
 });
 
 test('filterProjects filters by category and preserves all on All', () => {
-  assert.equal(filterProjects(PROJECTS, 'All').length, 5);
-  const fullStack = filterProjects(PROJECTS, 'Full Stack');
-  assert.equal(fullStack.length, 3);
-  assert.ok(fullStack.every((p) => p.category === 'Full Stack'));
-  assert.equal(filterProjects(PROJECTS, 'Frontend').length, 1);
-  assert.equal(filterProjects(PROJECTS, 'Team Lead').length, 1);
+  assert.equal(filterProjects(PROJECTS, 'All').length, PROJECTS.length);
+  for (const category of ['Full Stack', 'Frontend', 'Team Lead']) {
+    const filtered = filterProjects(PROJECTS, category);
+    assert.ok(filtered.length > 0);
+    assert.ok(filtered.every((p) => p.category === category));
+    assert.equal(filtered.length, PROJECTS.filter((p) => p.category === category).length);
+  }
 });
 
 test('validateContactForm rejects empty or invalid inputs and accepts valid submissions', () => {
