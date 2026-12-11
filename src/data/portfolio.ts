@@ -1,7 +1,16 @@
 export interface SkillItem {
   id: string;
   name: string;
-  category: 'Frontend' | 'Backend' | 'Database' | 'Tools';
+  category:
+    | 'Frontend'
+    | 'Backend'
+    | 'Database'
+    | 'Tools'
+    | 'DevOps'
+    | 'Design'
+    | 'Management'
+    | 'AI'
+    | 'Productivity';
 }
 
 export interface ProjectItem {
@@ -24,8 +33,8 @@ export interface ServiceItem {
   id: string;
   number: string;
   title: string;
-  description: string;
-  relatedSkillIds: string[];
+  // The tool group shown inside this card
+  category: SkillItem['category'];
 }
 
 export interface JourneyItem {
@@ -51,7 +60,7 @@ export const PROFILE = {
   educationSchool: 'Passerelles Numériques Cambodia',
   educationDegree: 'Associate Degree in Web Programming',
   educationPeriod: '2025 – Present',
-  email: 'darinhil.tha@student.passerellesnumeriques.org',
+  email: 'thadarinhil@gmail.com',
   phone: '+(855) 96-889-3342',
   portfolioUrl: 'https://tha-darinhil.vercel.app',
   githubUrl: 'https://github.com/Darinhil',
@@ -72,15 +81,49 @@ export const SKILLS: SkillItem[] = [
   { id: 'vuejs', name: 'Vue.js', category: 'Frontend' },
   { id: 'reactjs', name: 'React.js', category: 'Frontend' },
   { id: 'tailwindcss', name: 'Tailwind CSS', category: 'Frontend' },
+  { id: 'bootstrap', name: 'Bootstrap', category: 'Frontend' },
+  { id: 'vite', name: 'Vite', category: 'Frontend' },
   { id: 'php', name: 'PHP', category: 'Backend' },
   { id: 'laravel', name: 'Laravel', category: 'Backend' },
   { id: 'nodejs', name: 'Node.js', category: 'Backend' },
+  { id: 'express', name: 'Express.js', category: 'Backend' },
+  { id: 'python', name: 'Python', category: 'Backend' },
+  { id: 'rest-api', name: 'REST API', category: 'Backend' },
   { id: 'mysql', name: 'MySQL', category: 'Database' },
+  { id: 'postgresql', name: 'PostgreSQL', category: 'Database' },
+  { id: 'sqlite', name: 'SQLite', category: 'Database' },
   { id: 'redis', name: 'Redis', category: 'Database' },
-  { id: 'git', name: 'Git & GitHub', category: 'Tools' },
+  { id: 'vscode', name: 'Visual Studio Code', category: 'Tools' },
+  { id: 'git', name: 'Git', category: 'Tools' },
+  { id: 'github', name: 'GitHub', category: 'Tools' },
+  { id: 'gitlab', name: 'GitLab', category: 'Tools' },
   { id: 'postman', name: 'Postman', category: 'Tools' },
-  { id: 'jira', name: 'Jira', category: 'Tools' },
-  { id: 'figma', name: 'Figma', category: 'Tools' },
+  { id: 'npm', name: 'npm', category: 'Tools' },
+  { id: 'composer', name: 'Composer', category: 'Tools' },
+  { id: 'aws-ec2', name: 'AWS EC2', category: 'DevOps' },
+  { id: 'docker', name: 'Docker', category: 'DevOps' },
+  { id: 'linux', name: 'Linux', category: 'DevOps' },
+  { id: 'ubuntu', name: 'Ubuntu', category: 'DevOps' },
+  { id: 'nginx', name: 'Nginx', category: 'DevOps' },
+  { id: 'apache', name: 'Apache', category: 'DevOps' },
+  { id: 'ssl', name: 'SSL', category: 'DevOps' },
+  { id: 'dns', name: 'DNS', category: 'DevOps' },
+  { id: 'figma', name: 'Figma', category: 'Design' },
+  { id: 'canva', name: 'Canva', category: 'Design' },
+  { id: 'photoshop', name: 'Adobe Photoshop', category: 'Design' },
+  { id: 'figjam', name: 'FigJam', category: 'Design' },
+  { id: 'jira', name: 'Jira', category: 'Management' },
+  { id: 'trello', name: 'Trello', category: 'Management' },
+  { id: 'notion', name: 'Notion', category: 'Management' },
+  { id: 'chatgpt', name: 'ChatGPT', category: 'AI' },
+  { id: 'gemini', name: 'Google Gemini', category: 'AI' },
+  { id: 'ai-studio', name: 'Google AI Studio', category: 'AI' },
+  { id: 'copilot', name: 'GitHub Copilot', category: 'AI' },
+  { id: 'word', name: 'Microsoft Word', category: 'Productivity' },
+  { id: 'excel', name: 'Microsoft Excel', category: 'Productivity' },
+  { id: 'powerpoint', name: 'Microsoft PowerPoint', category: 'Productivity' },
+  { id: 'google-docs', name: 'Google Docs', category: 'Productivity' },
+  { id: 'google-sheets', name: 'Google Sheets', category: 'Productivity' },
 ];
 
 export const PROJECTS: ProjectItem[] = [
@@ -157,7 +200,7 @@ export const PROJECTS: ProjectItem[] = [
       'Built clean REST APIs for creating, updating, filtering, and retrieving leave records.',
       'Crafted responsive request submission pages and clear leave history tracking across devices.',
     ],
-    technologies: ['Vue.js', 'Laravel', 'MySQL', 'REST APIs'],
+    technologies: ['Vue.js', 'Laravel', 'MySQL', 'REST API'],
     image: '/src/assets/images/project_student_system.webp',
     imageAlt: 'Laptop displaying a structured student leave management interface on a clean oak desk',
     accentTone: '#292524',
@@ -194,7 +237,7 @@ export const PROJECTS: ProjectItem[] = [
       'Managed project planning, timeline scoping, and milestone readiness.',
       'Distributed tasks clearly across teammates and maintained an organized Git workflow.',
     ],
-    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Git & GitHub'],
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'GitHub'],
     image: '/src/assets/images/project_expense_tracker.webp',
     imageAlt: 'Income and Expense Tracker dashboard with balance, income, expense, and savings cards, category and monthly charts, and a sidebar for transactions, budgets, and savings goals',
     accentTone: '#262626',
@@ -207,29 +250,55 @@ export const SERVICES: ServiceItem[] = [
     id: 'frontend-development',
     number: '01',
     title: 'Frontend Development',
-    description: 'Responsive, accessible interfaces with React, Vue, TypeScript, and Tailwind CSS.',
-    relatedSkillIds: ['html5', 'css3', 'javascript', 'typescript', 'vuejs', 'reactjs', 'tailwindcss'],
+    category: 'Frontend',
   },
   {
     id: 'backend-apis',
     number: '02',
     title: 'Backend & APIs',
-    description: 'REST APIs and server logic with Laravel and Node.js, backed by MySQL and Redis.',
-    relatedSkillIds: ['php', 'laravel', 'nodejs', 'mysql', 'redis'],
+    category: 'Backend',
   },
   {
-    id: 'full-stack-applications',
+    id: 'databases',
     number: '03',
-    title: 'Full-Stack Applications',
-    description: 'End-to-end features, from database to dashboard, ready for real users.',
-    relatedSkillIds: ['vuejs', 'reactjs', 'typescript', 'laravel', 'nodejs', 'mysql'],
+    title: 'Databases',
+    category: 'Database',
   },
   {
-    id: 'testing-teamwork',
+    id: 'deployment-devops',
     number: '04',
-    title: 'Testing & Teamwork',
-    description: 'API testing in Postman, Git code reviews, and sprint planning with Jira and Figma.',
-    relatedSkillIds: ['postman', 'git', 'jira', 'figma'],
+    title: 'Deployment & DevOps',
+    category: 'DevOps',
+  },
+  {
+    id: 'development-tools',
+    number: '05',
+    title: 'Development Tools',
+    category: 'Tools',
+  },
+  {
+    id: 'ui-ux-design',
+    number: '06',
+    title: 'UI/UX & Design',
+    category: 'Design',
+  },
+  {
+    id: 'project-management',
+    number: '07',
+    title: 'Project Management',
+    category: 'Management',
+  },
+  {
+    id: 'ai-tools',
+    number: '08',
+    title: 'AI Tools',
+    category: 'AI',
+  },
+  {
+    id: 'productivity',
+    number: '09',
+    title: 'Productivity',
+    category: 'Productivity',
   },
 ];
 

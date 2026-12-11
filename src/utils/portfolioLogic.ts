@@ -1,4 +1,4 @@
-import type { ProjectItem, ServiceItem } from '../data/portfolio';
+import type { ProjectItem } from '../data/portfolio';
 
 export interface ContactFormInput {
   name: string;
@@ -14,17 +14,6 @@ export interface ContactValidationResult {
 export function formatIndex(index: number): string {
   const safe = Math.max(1, Math.floor(index));
   return safe < 10 ? `0${safe}` : `${safe}`;
-}
-
-export function getHighlightedSkillsForService(
-  serviceId: string | null,
-  services: ServiceItem[]
-): Set<string> {
-  if (!serviceId) {
-    return new Set();
-  }
-  const found = services.find((service) => service.id === serviceId);
-  return found ? new Set(found.relatedSkillIds) : new Set();
 }
 
 export function filterProjects(

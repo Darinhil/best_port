@@ -1,4 +1,4 @@
-import type { ProjectItem, SkillItem } from '../data/portfolio';
+import type { ProjectItem } from '../data/portfolio';
 
 export type Language = 'en' | 'km';
 
@@ -59,13 +59,10 @@ const EN = {
   },
   services: {
     heading: 'What I do.',
-    toolbox: 'Tools I use',
-    categories: {
-      Frontend: 'Frontend',
-      Backend: 'Backend',
-      Database: 'Database',
-      Tools: 'Tools',
-    } as Record<SkillItem['category'], string>,
+    viewLabel: 'Tool view',
+    viewCards: 'Cards',
+    viewGlobe: 'Globe',
+    dragHint: 'Drag to spin · tap or hover a tool to see its name',
   },
   about: {
     headingLine1: 'A thoughtful approach',
@@ -177,13 +174,10 @@ const KM: UiStrings = {
   },
   services: {
     heading: 'អ្វីដែលខ្ញុំធ្វើ។',
-    toolbox: 'ឧបករណ៍ដែលខ្ញុំប្រើ',
-    categories: {
-      Frontend: 'Frontend',
-      Backend: 'Backend',
-      Database: 'មូលដ្ឋានទិន្នន័យ',
-      Tools: 'ឧបករណ៍',
-    },
+    viewLabel: 'របៀបមើលឧបករណ៍',
+    viewCards: 'កាត',
+    viewGlobe: 'ផែនដី',
+    dragHint: 'អូសដើម្បីបង្វិល · ចុច ឬដាក់ទស្សន៍ទ្រនិចលើឧបករណ៍ដើម្បីមើលឈ្មោះ',
   },
   about: {
     headingLine1: 'វិធីសាស្ត្រដ៏ប្រុងប្រយ័ត្ន',

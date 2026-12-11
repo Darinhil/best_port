@@ -1,11 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PROJECTS, SERVICES } from '../data/portfolio';
+import { PROJECTS, SERVICES, SKILLS } from '../data/portfolio';
 import {
   computeNavCollapsed,
   filterProjects,
   formatIndex,
-  getHighlightedSkillsForService,
   validateContactForm,
 } from './portfolioLogic';
 
@@ -15,12 +14,16 @@ test('formatIndex pads single digits with leading zero', () => {
   assert.equal(formatIndex(10), '10');
 });
 
-test('getHighlightedSkillsForService returns related skill IDs', () => {
-  const highlighted = getHighlightedSkillsForService('backend-apis', SERVICES);
-  assert.equal(highlighted.has('mysql'), true);
-  assert.equal(highlighted.has('redis'), true);
-  assert.equal(highlighted.has('html5'), false);
-  assert.equal(getHighlightedSkillsForService(null, SERVICES).size, 0);
+test('every What I do card has tools, and every tool belongs to a card', () => {
+  for (const service of SERVICES) {
+    assert.ok(
+      SKILLS.some((skill) => skill.category === service.category),
+      `${service.id} has no tools in category ${service.category}`
+    );
+  }
+  const cardCategories = new Set(SERVICES.map((service) => service.category));
+  const orphans = SKILLS.filter((skill) => !cardCategories.has(skill.category));
+  assert.deepEqual(orphans, []);
 });
 
 test('filterProjects filters by category and preserves all on All', () => {

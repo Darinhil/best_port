@@ -93,12 +93,14 @@ interface InfoRowProps {
 
 function InfoRow({ label, children }: InfoRowProps) {
   return (
+    // Phones: label above value, both left-aligned, so long values wrap cleanly.
+    // Wider screens: label left, value right on one line.
     <motion.div
       variants={ROW_VARIANTS}
-      className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-line py-3.5 last:border-b-0"
+      className="flex flex-col items-start gap-1 border-b border-line py-3.5 last:border-b-0 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-6 sm:gap-y-2"
     >
       <dt className="font-display text-[15px] font-semibold text-ink sm:text-base">{label}</dt>
-      <dd className="text-right text-[15px] text-body sm:text-base">{children}</dd>
+      <dd className="text-left text-[15px] text-body sm:text-right sm:text-base">{children}</dd>
     </motion.div>
   );
 }
@@ -246,15 +248,18 @@ export function ProfileCard({ onOpenProfile, photoButtonRef }: ProfileCardProps)
               </InfoRow>
               {currentStage && (
                 <InfoRow label={t.about.card.currentStage}>
-                  <span className="inline-flex items-center gap-2">
-                    <span className="relative flex h-2 w-2">
+                  {/* Dot pinned to the first line so it stays beside the text when it wraps */}
+                  <span className="inline-flex items-start gap-2">
+                    <span className="relative mt-[0.55em] flex h-2 w-2 shrink-0">
                       <span className="absolute inset-0 animate-ping rounded-full bg-[#12B33F]/60 motion-reduce:animate-none" />
                       <span className="relative h-2 w-2 rounded-full bg-[#12B33F]" />
                     </span>
-                    {currentStage.place
-                      ? t.about.card.stageAt(currentStage.stage, currentStage.place)
-                      : currentStage.stage}
-                    <span className="text-muted">({currentStage.date})</span>
+                    <span>
+                      {currentStage.place
+                        ? t.about.card.stageAt(currentStage.stage, currentStage.place)
+                        : currentStage.stage}{' '}
+                      <span className="text-muted">({currentStage.date})</span>
+                    </span>
                   </span>
                 </InfoRow>
               )}
@@ -268,7 +273,7 @@ export function ProfileCard({ onOpenProfile, photoButtonRef }: ProfileCardProps)
                 </span>
               </InfoRow>
               <InfoRow label={t.about.card.achievements}>
-                <span className="flex flex-wrap justify-end gap-2">
+                <span className="flex flex-wrap justify-start gap-2 sm:justify-end">
                   {achievements.map((achievement) => (
                     <span
                       key={achievement.label}

@@ -92,22 +92,33 @@ export const PROJECTS_KM: Record<
   },
 };
 
-export const SERVICES_KM: Record<string, Pick<ServiceItem, 'title' | 'description'>> = {
+export const SERVICES_KM: Record<string, Pick<ServiceItem, 'title'>> = {
   'frontend-development': {
     title: 'ការអភិវឌ្ឍ Frontend',
-    description: 'ចំណុចប្រទាក់បត់បែន និងងាយស្រួលប្រើ ជាមួយ React, Vue, TypeScript និង Tailwind CSS។',
   },
   'backend-apis': {
     title: 'Backend និង APIs',
-    description: 'REST APIs និងតក្កវិជ្ជាខាង server ជាមួយ Laravel និង Node.js ដោយប្រើ MySQL និង Redis។',
   },
-  'full-stack-applications': {
-    title: 'កម្មវិធី Full Stack',
-    description: 'មុខងារពីដើមដល់ចប់ ចាប់ពីមូលដ្ឋានទិន្នន័យដល់ផ្ទាំងគ្រប់គ្រង ត្រៀមរួចសម្រាប់អ្នកប្រើប្រាស់ពិត។',
+  databases: {
+    title: 'មូលដ្ឋានទិន្នន័យ',
   },
-  'testing-teamwork': {
-    title: 'ការតេស្ត និងការងារជាក្រុម',
-    description: 'តេស្ត API ក្នុង Postman ពិនិត្យកូដតាម Git និងរៀបចំផែនការ sprint ជាមួយ Jira និង Figma។',
+  'deployment-devops': {
+    title: 'Deployment និង DevOps',
+  },
+  'development-tools': {
+    title: 'ឧបករណ៍អភិវឌ្ឍន៍',
+  },
+  'ui-ux-design': {
+    title: 'UI/UX និងការរចនា',
+  },
+  'project-management': {
+    title: 'ការគ្រប់គ្រងគម្រោង',
+  },
+  'ai-tools': {
+    title: 'ឧបករណ៍ AI',
+  },
+  productivity: {
+    title: 'ផលិតភាព',
   },
 };
 
