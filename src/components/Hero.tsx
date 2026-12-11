@@ -81,7 +81,7 @@ export function Hero({
             initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: baseDelay, ease: EDITORIAL_EASE }}
-            className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-neutral-200/80 bg-white px-3.5 py-1.5 shadow-[0_2px_10px_rgba(0,0,0,0.04)]"
+            className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-line/80 bg-surface px-3.5 py-1.5 shadow-[0_2px_10px_rgba(0,0,0,0.04)]"
           >
             <span
               aria-hidden="true"
@@ -89,17 +89,17 @@ export function Hero({
             >
               <span className="h-2 w-2 rounded-full bg-[#12B33F]" />
             </span>
-            <span className="text-xs font-medium text-[#171717]">{profile.availability}</span>
+            <span className="text-xs font-medium text-ink">{profile.availability}</span>
           </motion.div>
 
           <h1
             className="font-display text-[clamp(2.9rem,5.4vw,4.5rem)] font-medium leading-[0.95] tracking-[-0.03em]"
             style={{ textWrap: 'balance' }}
           >
-            <LineReveal delay={baseDelay + 0.06} className="text-[#7C7C7C]">
+            <LineReveal delay={baseDelay + 0.06} className="text-muted">
               {t.hero.headingLine1}
             </LineReveal>
-            <LineReveal delay={baseDelay + 0.14} className="text-[#2B2B2B]">
+            <LineReveal delay={baseDelay + 0.14} className="text-ink-soft">
               {t.hero.headingLine2}
             </LineReveal>
           </h1>
@@ -108,7 +108,7 @@ export function Hero({
             initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: baseDelay + 0.24, ease: EDITORIAL_EASE }}
-            className="mt-7 font-display text-sm font-semibold tracking-[0.01em] text-[#171717]"
+            className="mt-7 font-display text-sm font-semibold tracking-[0.01em] text-ink"
           >
             {profile.role.toUpperCase()} <span aria-hidden="true">·</span> {profile.location.toUpperCase()}
           </motion.p>
@@ -117,10 +117,10 @@ export function Hero({
             initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: baseDelay + 0.32, ease: EDITORIAL_EASE }}
-            className="mt-4 max-w-md text-[16px] leading-[1.6] text-[#525252]"
+            className="mt-4 max-w-md text-[16px] leading-[1.6] text-body"
           >
             <p>
-              {t.hero.introHello} <strong className="font-semibold text-[#171717]">{profile.name}</strong>
+              {t.hero.introHello} <strong className="font-semibold text-ink">{profile.name}</strong>
               {t.hero.introEnd} {profile.description}
             </p>
           </motion.div>
@@ -133,7 +133,7 @@ export function Hero({
           >
             <MagneticButton
               onClick={() => scrollTo('#contact')}
-              className="group inline-flex min-h-[52px] items-center gap-3 rounded-full bg-gradient-to-b from-[#2A2A2A] via-[#171717] to-[#0A0A0A] p-1.5 pr-6 text-sm font-medium text-[#FAFAFA] whitespace-nowrap shrink-0 shadow-[0_12px_28px_rgba(0,0,0,0.22),inset_0_1px_1px_rgba(255,255,255,0.2)] transition-transform duration-200 hover:scale-[1.01] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717]"
+              className="group inline-flex min-h-[52px] items-center gap-3 rounded-full bg-gradient-to-b from-[#2A2A2A] via-[#171717] to-[#0A0A0A] dark:from-white dark:via-[#EDEDED] dark:to-[#D4D4D4] p-1.5 pr-6 text-sm font-medium text-page whitespace-nowrap shrink-0 shadow-[0_12px_28px_rgba(0,0,0,0.22),inset_0_1px_1px_rgba(255,255,255,0.2)] transition-transform duration-200 hover:scale-[1.01] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
               <span className="h-9 w-9 overflow-hidden rounded-full bg-neutral-800 ring-1 ring-white/15">
                 <img
@@ -166,7 +166,7 @@ export function Hero({
               onMouseEnter={() => handleHover(true)}
               onMouseLeave={() => handleHover(false)}
               aria-label={t.hero.nextProject(deckCards[activeIndex].label)}
-              className={`relative h-full w-full text-left focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#171717] ${
+              className={`relative h-full w-full text-left focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-ink ${
                 interactiveHeroDeck ? 'cursor-pointer' : 'pointer-events-none'
               }`}
             >
@@ -202,7 +202,7 @@ export function Hero({
                         damping: 26,
                         mass: 0.8,
                       }}
-                      className="absolute inset-0 overflow-hidden rounded-2xl bg-[#EAE8E3] shadow-[0_20px_50px_rgba(0,0,0,0.16)]"
+                      className="absolute inset-0 overflow-hidden rounded-2xl bg-placeholder shadow-[0_20px_50px_rgba(0,0,0,0.16)]"
                     >
                       <img
                         src={card.image}

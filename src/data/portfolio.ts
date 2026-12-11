@@ -53,8 +53,10 @@ export const PROFILE = {
   phone: '+(855) 96-889-3342',
   portfolioUrl: 'https://tha-darinhil.vercel.app',
   githubUrl: 'https://github.com/Darinhil',
-  // Empty hides the LinkedIn links; paste your real profile URL here to show them
-  linkedinUrl: '',
+  // Empty hides the LinkedIn links
+  linkedinUrl: 'https://www.linkedin.com/in/darinhil-tha-55aa6a3a0/',
+  // Empty hides the Telegram link in the footer portal
+  telegramUrl: 'https://t.me/darinieltha_15',
   heroImage: '/src/assets/images/hero_developer_portrait_1796878046823.jpg',
   heroImageAlt: 'Portrait of Tha Darinhil, Web Developer in Phnom Penh, Cambodia',
   logoImage: '/src/assets/images/logo_avatar.webp',
@@ -145,7 +147,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Event Registration System',
     category: 'Full Stack',
     year: 'Sep 2026',
-    role: 'Full Stack Developer',
+    role: 'Team Lead & Full Stack Developer',
     shortDescription:
       'Event platform with attendee registration, personal QR passes, and staff check-in, built on Laravel 12 and Vue 3.',
     architectureHighlights: [
@@ -320,7 +322,7 @@ export const JOURNEY: JourneyItem[] = [
     stage: 'Project',
     date: 'Sep 2026',
     title: 'Shipped to production',
-    text: 'Launched the Event Registration System with QR check-in for real events.',
+    text: 'Led the team that launched the Event Registration System with QR check-in for real events.',
     skills: ['Laravel', 'Vue.js'],
     status: 'done',
   },

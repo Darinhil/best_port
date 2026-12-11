@@ -1,17 +1,117 @@
 @import "tailwindcss";
 
+/* dark: utilities follow the .dark class the theme toggle puts on <html>, not the OS setting */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
+  /* Light-section color roles; .dark below swaps their values. The footer keeps its own dark palette. */
+  --color-page: #FAFAFA;
+  --color-surface: #FFFFFF;
+  --color-subtle: #F5F5F5;
+  --color-line: #E5E5E5;
+  --color-line-strong: #D4D4D4;
+  --color-placeholder: #EAE8E3;
+  --color-ink: #171717;
+  --color-ink-soft: #2B2B2B;
+  --color-body: #525252;
+  --color-muted: #7A7A7A;
+
   /* Noto Sans Khmer only kicks in for Khmer glyphs the Latin faces don't have */
   --font-display: "Switzer", "Plus Jakarta Sans", "Noto Sans Khmer", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: "Plus Jakarta Sans", "Switzer", "Noto Sans Khmer", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Footer hammer: registered as theme animations so group-hover: variants work */
+  --animate-hammer-rumble: hammer-rumble 0.45s ease-in-out infinite;
+  --animate-lightning: lightning-flicker 0.6s steps(1, end) infinite;
+  --animate-lightning-idle: lightning-idle 5s linear infinite;
+
+  /* Tries to lift, can't: a quick wobble pivoting on the hammer head */
+  @keyframes hammer-rumble {
+    0%, 100% {
+      transform: rotate(0deg);
+    }
+    20% {
+      transform: rotate(-2.5deg);
+    }
+    40% {
+      transform: rotate(2deg);
+    }
+    60% {
+      transform: rotate(-1.5deg);
+    }
+    80% {
+      transform: rotate(1deg);
+    }
+  }
+
+  @keyframes lightning-flicker {
+    0%, 100% {
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    20% {
+      opacity: 0.2;
+    }
+    30% {
+      opacity: 1;
+    }
+    45% {
+      opacity: 0;
+    }
+    60% {
+      opacity: 0.9;
+    }
+    70% {
+      opacity: 0;
+    }
+  }
+
+  /* Mostly dark, with one brief crackle near the end of each cycle */
+  @keyframes lightning-idle {
+    0%, 90%, 100% {
+      opacity: 0;
+    }
+    92% {
+      opacity: 1;
+    }
+    94% {
+      opacity: 0.2;
+    }
+    96% {
+      opacity: 0.9;
+    }
+  }
+}
+
+.dark {
+  color-scheme: dark;
+  --color-page: #0B0B0C;
+  --color-surface: #161618;
+  --color-subtle: #1E1E21;
+  --color-line: #2A2A2D;
+  --color-line-strong: #3A3A3E;
+  --color-placeholder: #1C1C1F;
+  --color-ink: #F4F4F5;
+  --color-ink-soft: #E4E4E7;
+  --color-body: #A1A1AA;
+  --color-muted: #8A8A93;
+}
+
+/* Theme switch: the new theme spreads out as a circle from the toggle (clip-path animated in ThemeToggle) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #FAFAFA;
-    color: #2B2B2B;
+    background-color: var(--color-page);
+    color: var(--color-ink-soft);
     scroll-behavior: smooth;
     overflow-x: clip;
   }
@@ -49,19 +149,19 @@
 @keyframes nav-dot-wave {
   0%, 100% {
     transform: translate3d(0, 0, 0);
-    background-color: #828282;
+    background-color: var(--color-muted);
   }
   16% {
     transform: translate3d(0, -3.5px, 0);
-    background-color: #171717;
+    background-color: var(--color-ink);
   }
   34% {
     transform: translate3d(0, 2px, 0);
-    background-color: #666666;
+    background-color: var(--color-body);
   }
   50% {
     transform: translate3d(0, 0, 0);
-    background-color: #828282;
+    background-color: var(--color-muted);
   }
 }
 
@@ -87,7 +187,43 @@
   animation-delay: 440ms;
 }
 
+@keyframes hover-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+.animate-hover-float {
+  display: inline-block;
+  animation: hover-float 2.6s ease-in-out infinite;
+}
+
+/* Jet flicker: the flame stretches and dims a little, many times a second */
+@keyframes thruster-flicker {
+  0%, 100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  30% {
+    transform: scaleY(0.8);
+    opacity: 0.8;
+  }
+  60% {
+    transform: scaleY(1.12);
+    opacity: 0.95;
+  }
+}
+
+.animate-thruster {
+  animation: thruster-flicker 0.18s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .animate-thruster,
+  .animate-hover-float,
   .animate-marquee,
   .animate-nav-dot-1,
   .animate-nav-dot-2,

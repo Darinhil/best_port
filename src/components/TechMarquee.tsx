@@ -12,6 +12,7 @@ import {
   siVuedotjs,
   type SimpleIcon,
 } from 'simple-icons';
+import { brandColor } from '../data/skillIcons';
 import { useLanguage } from '../i18n/LanguageContext';
 
 interface TechLogo {
@@ -40,21 +41,21 @@ export function TechMarquee() {
   return (
     <section
       aria-label={t.marquee.label}
-      className="border-y border-neutral-200/80 bg-[#FAFAFA]"
+      className="border-y border-line/80 bg-page"
     >
-      <div className="mx-auto flex max-w-[1140px] items-center gap-6 border-x border-neutral-200/70 px-6 py-6 sm:gap-10 sm:px-10 sm:py-7">
-        <p className="font-display text-[15px] tracking-tight whitespace-nowrap shrink-0 text-[#737373] sm:text-base">
-          {t.marquee.lead} <strong className="font-semibold text-[#171717]">{t.marquee.strong}</strong>
+      <div className="mx-auto flex max-w-[1140px] items-center gap-6 border-x border-line/70 px-6 py-6 sm:gap-10 sm:px-10 sm:py-7">
+        <p className="font-display text-[15px] tracking-tight whitespace-nowrap shrink-0 text-muted sm:text-base">
+          {t.marquee.lead} <strong className="font-semibold text-ink">{t.marquee.strong}</strong>
         </p>
 
         <div className="marquee-wrapper relative min-w-0 flex-1 overflow-hidden">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#FAFAFA] to-transparent sm:w-16"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-page to-transparent sm:w-16"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#FAFAFA] to-transparent sm:w-16"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-page to-transparent sm:w-16"
           />
 
           <ul className="animate-marquee flex items-center gap-12 sm:gap-16">
@@ -65,13 +66,13 @@ export function TechMarquee() {
                   key={`${tech.id}-${index}`}
                   aria-hidden={isDuplicate}
                   title={tech.name}
-                  className="group flex shrink-0 items-center gap-2.5 text-[#808080] transition-colors duration-200 hover:text-[#171717]"
+                  className="group flex shrink-0 items-center gap-2.5 text-muted transition-colors duration-200 hover:text-ink"
                 >
                   {/* Monochrome at rest, official brand color on hover */}
                   <svg
                     viewBox="0 0 24 24"
                     className="h-6 w-6 shrink-0 fill-current transition-colors duration-200 group-hover:text-[var(--brand)]"
-                    style={{ '--brand': `#${tech.icon.hex}` } as CSSProperties}
+                    style={{ '--brand': brandColor(tech.icon) } as CSSProperties}
                     aria-hidden="true"
                   >
                     <path d={tech.icon.path} />

@@ -15,11 +15,11 @@ export default function App() {
   });
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#2B2B2B]">
+    <div className="min-h-screen bg-page text-ink-soft">
       <motion.div
         aria-hidden="true"
         style={{ scaleX }}
-        className="fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-[#171717]"
+        className="fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-ink"
       />
       <CustomCursor />
       <Navbar />

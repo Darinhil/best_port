@@ -56,7 +56,7 @@ export const PROJECTS_KM: Record<
   },
   'event-registration-system': {
     year: 'កញ្ញា 2026',
-    role: 'អ្នកអភិវឌ្ឍន៍ Full Stack',
+    role: 'ប្រធានក្រុម និងអ្នកអភិវឌ្ឍន៍ Full Stack',
     shortDescription:
       'វេទិកាព្រឹត្តិការណ៍ ដែលមានការចុះឈ្មោះអ្នកចូលរួម QR pass ផ្ទាល់ខ្លួន និងការចុះវត្តមានដោយបុគ្គលិក បង្កើតដោយ Laravel 12 និង Vue 3។',
     architectureHighlights: [
@@ -170,7 +170,7 @@ export const JOURNEY_KM: Record<string, Pick<JourneyItem, 'stage' | 'date' | 'ti
     stage: 'គម្រោង',
     date: 'កញ្ញា 2026',
     title: 'ដាក់ឱ្យប្រើប្រាស់ជាផ្លូវការ',
-    text: 'ដាក់ដំណើរការ Event Registration System ជាមួយការចុះវត្តមានតាម QR សម្រាប់ព្រឹត្តិការណ៍ពិត។',
+    text: 'ដឹកនាំក្រុមដែលដាក់ដំណើរការ Event Registration System ជាមួយការចុះវត្តមានតាម QR សម្រាប់ព្រឹត្តិការណ៍ពិត។',
   },
   internship: {
     stage: 'កម្មសិក្សា',

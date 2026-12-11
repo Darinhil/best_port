@@ -132,7 +132,7 @@ function MorphCardItem({
         zIndex,
         opacity: visible ? 1 : 0,
       }}
-      className="pointer-events-none absolute overflow-hidden rounded-2xl bg-[#EAE8E3] shadow-[0_20px_50px_rgba(0,0,0,0.16)] will-change-transform"
+      className="pointer-events-none absolute overflow-hidden rounded-2xl bg-placeholder shadow-[0_20px_50px_rgba(0,0,0,0.16)] will-change-transform"
     >
       <img
         src={project.image}

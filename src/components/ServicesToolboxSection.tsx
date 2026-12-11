@@ -26,14 +26,14 @@ export function ServicesToolboxSection() {
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
             <h2
-              className="font-display text-[clamp(2.4rem,4.8vw,3.75rem)] font-medium leading-[0.96] tracking-[-0.03em] text-[#171717]"
+              className="font-display text-[clamp(2.4rem,4.8vw,3.75rem)] font-medium leading-[0.96] tracking-[-0.03em] text-ink"
               style={{ textWrap: 'balance' }}
             >
               <WordReveal text={t.services.heading} />
             </h2>
 
             <ScrollReveal delay={0.1} className="mt-12">
-              <p className="border-b border-neutral-200 pb-3 font-display text-sm font-medium text-[#171717]">
+              <p className="border-b border-line pb-3 font-display text-sm font-medium text-ink">
                 {t.services.toolbox}
               </p>
 
@@ -57,8 +57,8 @@ export function ServicesToolboxSection() {
                               // Colors only: a CSS transform transition would fight the pop-in
                               className={`inline-flex min-h-[38px] items-center gap-2 rounded-full border py-1.5 pl-2.5 pr-3.5 transition-[color,background-color,border-color,box-shadow] duration-200 ${
                                 isActive
-                                  ? 'border-[#171717] bg-white text-[#171717] shadow-[0_4px_14px_rgba(0,0,0,0.08)]'
-                                  : 'border-neutral-200 bg-white/60 text-[#525252]'
+                                  ? 'border-ink bg-surface text-ink shadow-[0_4px_14px_rgba(0,0,0,0.08)]'
+                                  : 'border-line bg-surface/60 text-body'
                               }`}
                             >
                               <SkillIcon skillId={skill.id} isActive={isActive} className="h-[18px] w-[18px]" />
@@ -77,7 +77,7 @@ export function ServicesToolboxSection() {
         </div>
 
         <div className="lg:col-span-7">
-          <StaggerGroup stagger={0.1} className="border-t border-neutral-200">
+          <StaggerGroup stagger={0.1} className="border-t border-line">
             {services.map((service) => (
               <motion.div
                 key={service.id}
@@ -87,19 +87,19 @@ export function ServicesToolboxSection() {
                 onFocus={() => setActiveServiceId(service.id)}
                 onBlur={() => setActiveServiceId(null)}
                 tabIndex={0}
-                className={`group border-b border-neutral-200 py-7 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#171717] ${
-                  activeServiceId === service.id ? 'bg-neutral-100/70 px-4 -mx-4 rounded-xl border-transparent' : ''
+                className={`group border-b border-line py-7 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-ink ${
+                  activeServiceId === service.id ? 'bg-subtle/70 px-4 -mx-4 rounded-xl border-transparent' : ''
                 }`}
               >
                 <div className="flex items-baseline gap-5">
                   <span className="font-mono text-xs tabular-nums text-neutral-400">
                     {service.number}
                   </span>
-                  <h3 className="font-display text-xl font-medium tracking-tight text-[#171717] transition-transform duration-200 group-hover:translate-x-1 sm:text-2xl">
+                  <h3 className="font-display text-xl font-medium tracking-tight text-ink transition-transform duration-200 group-hover:translate-x-1 sm:text-2xl">
                     {service.title}
                   </h3>
                 </div>
-                <p className="mt-2.5 pl-9 text-sm leading-relaxed text-[#525252] sm:text-[15px]">
+                <p className="mt-2.5 pl-9 text-sm leading-relaxed text-body sm:text-[15px]">
                   {service.description}
                 </p>
               </motion.div>

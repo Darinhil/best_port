@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { SKILL_ICONS } from '../data/skillIcons';
+import { SKILL_ICONS, brandColor } from '../data/skillIcons';
 
 interface SkillIconProps {
   skillId: string;
@@ -20,7 +20,7 @@ export function SkillIcon({ skillId, isActive, className }: SkillIconProps) {
       className={`${className} shrink-0 fill-current transition-colors duration-200 ${
         isActive ? 'text-[var(--brand)]' : 'text-neutral-500 group-hover:text-[var(--brand)]'
       }`}
-      style={{ '--brand': `#${icon.hex}` } as CSSProperties}
+      style={{ '--brand': brandColor(icon) } as CSSProperties}
       aria-hidden="true"
     >
       <path d={icon.path} />

@@ -4,6 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tha Darinhil — Full Stack Developer</title>
+    <script>
+      // Apply a saved dark theme before first paint so it never flashes light
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta
       name="description"
@@ -28,7 +36,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#FAFAFA] text-[#2B2B2B] antialiased selection:bg-[#171717] selection:text-[#FAFAFA]">
+  <body class="bg-page text-ink-soft antialiased selection:bg-ink selection:text-page">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

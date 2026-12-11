@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
-import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react';
+import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { usePortfolio } from '../i18n/usePortfolio';
 import { validateContactForm, type ContactFormInput } from '../utils/portfolioLogic';
+import { BackToTopHero } from './BackToTopHero';
+import { FooterHammer } from './FooterHammer';
 import { MagneticButton } from './MagneticButton';
 import { EDITORIAL_EASE, ScrollReveal } from './Reveal';
+import { SocialPortal } from './SocialPortal';
 
 export function ContactFooterSection() {
   const shouldReduceMotion = useReducedMotion();
@@ -27,7 +30,7 @@ export function ContactFooterSection() {
     if (shouldReduceMotion) return;
     const interval = window.setInterval(() => {
       setVerbIndex((prev) => (prev + 1) % cyclingVerbs.length);
-    }, 2800);
+    }, 2000);
     return () => window.clearInterval(interval);
   }, [shouldReduceMotion, cyclingVerbs.length]);
 
@@ -60,10 +63,6 @@ export function ContactFooterSection() {
     setFormData({ name: '', email: '', message: '' });
   };
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
     <footer
       id="contact"
@@ -88,7 +87,7 @@ export function ContactFooterSection() {
                     initial={shouldReduceMotion ? false : { y: '100%', opacity: 0 }}
                     animate={{ y: '0%', opacity: 1 }}
                     exit={shouldReduceMotion ? undefined : { y: '-100%', opacity: 0 }}
-                    transition={{ duration: 0.32, ease: EDITORIAL_EASE }}
+                    transition={{ duration: 0.26, ease: EDITORIAL_EASE }}
                     className="inline-block text-white"
                   >
                     {cyclingVerbs[verbIndex]}
@@ -271,18 +270,25 @@ export function ContactFooterSection() {
           </div>
         </ScrollReveal>
 
-        <div className="mt-20 flex flex-col items-start justify-between gap-6 border-t border-neutral-900 py-8 text-xs text-neutral-500 sm:flex-row sm:items-center">
-          <span>© 2026 {profile.name}</span>
+        {/* Three columns so the portal stays dead center whatever the side widths */}
+        <div className="mt-20 flex flex-col items-center gap-6 border-t border-neutral-900 py-8 text-xs text-neutral-500 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-4">
+          <div className="flex items-center gap-4 sm:justify-self-start">
+            <FooterHammer />
+            <span>© 2026 {profile.name}</span>
+          </div>
 
-          <button
-            type="button"
-            onClick={scrollToTop}
-            aria-label={t.contact.backToTop}
-            className="inline-flex min-h-[40px] items-center gap-2 text-xs font-medium text-neutral-300 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-white"
-          >
-            <span>{t.contact.backToTop}</span>
-            <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
+          <SocialPortal
+            label={t.contact.socialLabel}
+            githubUrl={profile.githubUrl}
+            linkedinUrl={profile.linkedinUrl}
+            telegramUrl={profile.telegramUrl}
+            email={profile.email}
+            emailLabel={t.contact.email}
+          />
+
+          <div className="sm:justify-self-end">
+            <BackToTopHero label={t.contact.backToTop} />
+          </div>
         </div>
       </div>
     </footer>

@@ -82,12 +82,12 @@ export function ProjectsSection({
   return (
     <section
       id="work"
-      className="scroll-mt-20 border-b border-neutral-200/80 bg-[#FAFAFA] py-20 text-[#2B2B2B] sm:py-24 md:py-28"
+      className="scroll-mt-20 border-b border-line/80 bg-page py-20 text-ink-soft sm:py-24 md:py-28"
     >
       <div className="mx-auto max-w-[1140px] px-6 sm:px-10">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <h2
-            className="font-display text-[clamp(2.4rem,5vw,3.75rem)] font-medium leading-[0.95] tracking-[-0.03em] text-[#171717]"
+            className="font-display text-[clamp(2.4rem,5vw,3.75rem)] font-medium leading-[0.95] tracking-[-0.03em] text-ink"
             style={{ textWrap: 'balance' }}
           >
             <WordReveal text={t.projects.heading} />
@@ -97,7 +97,7 @@ export function ProjectsSection({
           <div
             role="tablist"
             aria-label={t.projects.filterLabel}
-            className="flex flex-wrap items-center gap-1 rounded-full border border-neutral-200/90 bg-white p-1 shadow-[0_2px_10px_rgba(0,0,0,0.03)]"
+            className="flex flex-wrap items-center gap-1 rounded-full border border-line/90 bg-surface p-1 shadow-[0_2px_10px_rgba(0,0,0,0.03)]"
           >
             {CATEGORIES.map((category) => {
               const isActive = activeCategory === category;
@@ -108,10 +108,10 @@ export function ProjectsSection({
                   type="button"
                   aria-selected={isActive}
                   onClick={() => setActiveCategory(category)}
-                  className={`min-h-[38px] rounded-full px-4 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#171717] ${
+                  className={`min-h-[38px] rounded-full px-4 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-ink ${
                     isActive
-                      ? 'bg-[#171717] text-white'
-                      : 'text-[#525252] hover:text-[#171717]'
+                      ? 'bg-ink text-page'
+                      : 'text-body hover:text-ink'
                   }`}
                 >
                   {t.projects.categories[category]}
@@ -157,7 +157,7 @@ export function ProjectsSection({
                     data-cursor={t.projects.viewCursor}
                     aria-label={t.projects.viewCaseStudy(project.title)}
                     onClick={() => setSelectedProjectId(project.id)}
-                    className={`relative w-full overflow-hidden rounded-2xl bg-[#EAE8E3] text-left shadow-[0_14px_38px_rgba(0,0,0,0.08)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#171717] ${
+                    className={`relative w-full overflow-hidden rounded-2xl bg-placeholder text-left shadow-[0_14px_38px_rgba(0,0,0,0.08)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink ${
                       isFullWidthArchiveCard ? 'aspect-[16/10] md:aspect-[24/9]' : 'aspect-[16/10]'
                     }`}
                   >
@@ -234,20 +234,20 @@ export function ProjectsSection({
                 transition: { duration: 0.18, ease: 'easeIn' },
               }}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl bg-white will-change-transform text-[#171717] shadow-[0_30px_80px_rgba(0,0,0,0.35)]"
+              className="relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl bg-surface will-change-transform text-ink shadow-[0_30px_80px_rgba(0,0,0,0.35)]"
             >
               <button
                 type="button"
                 aria-label={t.projects.closeDetails}
                 onClick={() => setSelectedProjectId(null)}
-                className="absolute right-5 top-5 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[#171717] shadow-[0_4px_14px_rgba(0,0,0,0.15)] backdrop-blur-md transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-[#171717]"
+                className="absolute right-5 top-5 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface/90 text-ink shadow-[0_4px_14px_rgba(0,0,0,0.15)] backdrop-blur-md transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-ink"
               >
                 <X className="h-4 w-4" />
               </button>
 
               <div className="overflow-y-auto overscroll-contain scroll-smooth [scrollbar-width:thin]">
                 <div className="p-3 pb-0">
-                  <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl bg-neutral-100">
+                  <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl bg-subtle">
                     <motion.img
                       src={selectedProject.image}
                       alt={selectedProject.imageAlt}
@@ -273,20 +273,20 @@ export function ProjectsSection({
                   >
                     {selectedProject.title}
                   </motion.h3>
-                  <motion.p variants={MODAL_ITEM_VARIANTS} className="mt-3 text-[15px] leading-relaxed text-[#525252]">
+                  <motion.p variants={MODAL_ITEM_VARIANTS} className="mt-3 text-[15px] leading-relaxed text-body">
                     {selectedProject.shortDescription}
                   </motion.p>
 
-                  <motion.dl variants={MODAL_ITEM_VARIANTS} className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-200">
+                  <motion.dl variants={MODAL_ITEM_VARIANTS} className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line">
                     {[
                       { label: t.projects.role, value: selectedProject.role },
                       { label: t.projects.timeline, value: selectedProject.year },
                     ].map((item) => (
-                      <div key={item.label} className="bg-white px-4 py-3.5">
+                      <div key={item.label} className="bg-surface px-4 py-3.5">
                         <dt className="text-[11px] font-medium uppercase tracking-[0.12em] text-neutral-400">
                           {item.label}
                         </dt>
-                        <dd className="mt-1 text-sm font-medium text-[#171717]">{item.value}</dd>
+                        <dd className="mt-1 text-sm font-medium text-ink">{item.value}</dd>
                       </div>
                     ))}
                   </motion.dl>
@@ -301,7 +301,7 @@ export function ProjectsSection({
                         return (
                           <li
                             key={tech}
-                            className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white py-1.5 pl-2.5 pr-3.5 text-[13px] font-medium"
+                            className="inline-flex items-center gap-2 rounded-full border border-line bg-surface py-1.5 pl-2.5 pr-3.5 text-[13px] font-medium"
                           >
                             {skillId && <SkillIcon skillId={skillId} isActive className="h-4 w-4" />}
                             {tech}
@@ -317,8 +317,8 @@ export function ProjectsSection({
                     </h4>
                     <ul className="mt-3 space-y-2.5">
                       {selectedProject.architectureHighlights.map((point) => (
-                        <li key={point} className="flex gap-3 text-sm leading-relaxed text-[#404040]">
-                          <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#171717] text-white">
+                        <li key={point} className="flex gap-3 text-sm leading-relaxed text-ink-soft">
+                          <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink text-page">
                             <Check className="h-3 w-3" aria-hidden="true" />
                           </span>
                           <span>{point}</span>
@@ -329,11 +329,11 @@ export function ProjectsSection({
                 </motion.div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-end gap-2 border-t border-neutral-200 bg-white px-6 py-4 sm:px-9">
+              <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line bg-surface px-6 py-4 sm:px-9">
                 <button
                   type="button"
                   onClick={() => setSelectedProjectId(null)}
-                  className="inline-flex min-h-[44px] items-center rounded-full px-5 text-sm font-medium text-[#525252] transition-colors hover:bg-neutral-100 hover:text-[#171717] focus-visible:outline-2 focus-visible:outline-[#171717]"
+                  className="inline-flex min-h-[44px] items-center rounded-full px-5 text-sm font-medium text-body transition-colors hover:bg-subtle hover:text-ink focus-visible:outline-2 focus-visible:outline-ink"
                 >
                   {t.projects.close}
                 </button>
@@ -342,7 +342,7 @@ export function ProjectsSection({
                     href={selectedProject.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#171717] px-5 text-sm font-medium text-white transition-colors hover:bg-[#333333] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717]"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-page transition-colors hover:bg-ink/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                   >
                     <span>{t.projects.liveDemo}</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -351,10 +351,10 @@ export function ProjectsSection({
                   <span
                     aria-disabled="true"
                     title={t.projects.liveDemoSoon}
-                    className="inline-flex min-h-[44px] cursor-not-allowed items-center gap-2 rounded-full bg-neutral-100 px-5 text-sm font-medium text-neutral-400"
+                    className="inline-flex min-h-[44px] cursor-not-allowed items-center gap-2 rounded-full bg-subtle px-5 text-sm font-medium text-neutral-400"
                   >
                     <span>{t.projects.liveDemo}</span>
-                    <span className="rounded-full bg-white px-2 py-0.5 text-[11px] text-neutral-500">{t.projects.soon}</span>
+                    <span className="rounded-full bg-surface px-2 py-0.5 text-[11px] text-neutral-500">{t.projects.soon}</span>
                   </span>
                 )}
               </div>

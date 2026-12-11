@@ -37,3 +37,10 @@ export const SKILL_ICONS: Record<string, SimpleIcon> = {
   jira: siJira,
   figma: siFigma,
 };
+
+/** Brand color for hover/active icons; near-black brands (GitHub) use the theme ink so they show in dark mode. */
+export function brandColor(icon: SimpleIcon): string {
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(icon.hex.slice(i, i + 2), 16) / 255);
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return luminance < 0.15 ? 'var(--color-ink)' : `#${icon.hex}`;
+}

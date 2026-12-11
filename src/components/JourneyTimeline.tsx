@@ -118,10 +118,10 @@ export function JourneyTimeline() {
   const region = { x: -40, y: -40, width: 136, height: svgHeight + 80 };
 
   return (
-    <div className="mt-24 grid grid-cols-1 gap-12 border-t border-neutral-200/80 pt-16 md:mt-28 lg:grid-cols-12 lg:gap-14">
+    <div className="mt-24 grid grid-cols-1 gap-12 border-t border-line/80 pt-16 md:mt-28 lg:grid-cols-12 lg:gap-14">
       <div className="lg:col-span-5">
         <h3
-          className="font-display text-[clamp(1.9rem,3.4vw,2.75rem)] font-medium leading-[1] tracking-[-0.03em] text-[#171717] lg:sticky lg:top-28"
+          className="font-display text-[clamp(1.9rem,3.4vw,2.75rem)] font-medium leading-[1] tracking-[-0.03em] text-ink lg:sticky lg:top-28"
           style={{ textWrap: 'balance' }}
         >
           <WordReveal text={t.about.journeyHeading} />
@@ -174,10 +174,10 @@ export function JourneyTimeline() {
             <path
               d={trailPath}
               fill="none"
-              stroke="#D4D4D4"
               strokeWidth="2"
               strokeLinecap="round"
               strokeDasharray="1 7"
+              className="stroke-line-strong"
             />
 
             <g mask="url(#journey-snake-reveal)">
@@ -261,10 +261,9 @@ export function JourneyTimeline() {
                     cx={cx}
                     cy={y}
                     r="5.5"
-                    fill="#FAFAFA"
-                    stroke="#BDBDBD"
                     strokeWidth="1.5"
                     strokeDasharray="2 2.5"
+                    className="fill-page stroke-line-strong"
                   />
                 );
               }
@@ -282,7 +281,7 @@ export function JourneyTimeline() {
                       opacity="0.4"
                       className="origin-center animate-ping [transform-box:fill-box] motion-reduce:animate-none"
                     />
-                    <circle cx={cx} cy={y} r="6" fill="#12B33F" stroke="#FFFFFF" strokeWidth="2.5" />
+                    <circle cx={cx} cy={y} r="6" fill="#12B33F" strokeWidth="2.5" className="stroke-page" />
                   </g>
                 );
               }
@@ -293,10 +292,9 @@ export function JourneyTimeline() {
                   cx={cx}
                   cy={y}
                   r="5.5"
-                  fill="#FFFFFF"
-                  stroke={isReached ? SNAKE_BLUE : '#D4D4D4'}
+                  stroke={isReached ? SNAKE_BLUE : undefined}
                   strokeWidth={isReached ? 2.5 : 2}
-                  className="transition-[stroke] duration-300"
+                  className={`fill-surface transition-[stroke] duration-300 ${isReached ? '' : 'stroke-line-strong'}`}
                 />
               );
             })}
@@ -341,17 +339,17 @@ export function JourneyTimeline() {
                 <span
                   className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                     isCurrent
-                      ? 'bg-[#12B33F]/12 text-[#0E8A31]'
+                      ? 'bg-[#12B33F]/12 text-[#0E8A31] dark:text-[#4ADE80]'
                       : isUpcoming
-                        ? 'border border-dashed border-neutral-300 text-neutral-500'
-                        : 'bg-[#171717] text-white'
+                        ? 'border border-dashed border-line-strong text-neutral-500'
+                        : 'bg-ink text-page'
                   }`}
                 >
                   {milestone.stage}
                 </span>
                 <span
                   className={`font-mono text-xs tabular-nums ${
-                    isCurrent ? 'font-medium text-[#0E8A31]' : 'text-neutral-400'
+                    isCurrent ? 'font-medium text-[#0E8A31] dark:text-[#4ADE80]' : 'text-neutral-400'
                   }`}
                 >
                   {milestone.date}
@@ -362,14 +360,14 @@ export function JourneyTimeline() {
               </p>
               <h4
                 className={`mt-2 font-display text-lg font-medium tracking-tight sm:text-xl ${
-                  isUpcoming ? 'text-[#8A8A8A]' : 'text-[#171717]'
+                  isUpcoming ? 'text-muted' : 'text-ink'
                 }`}
               >
                 {milestone.title}
               </h4>
               <p
                 className={`mt-1 text-sm leading-relaxed sm:text-[15px] ${
-                  isUpcoming ? 'text-[#A3A3A3]' : 'text-[#525252]'
+                  isUpcoming ? 'text-neutral-400' : 'text-body'
                 }`}
               >
                 {milestone.text}
@@ -379,7 +377,7 @@ export function JourneyTimeline() {
                   {milestone.skills.map((skill) => (
                     <li
                       key={skill}
-                      className="rounded-full border border-neutral-200 bg-white px-2.5 py-0.5 text-[12px] font-medium text-[#525252]"
+                      className="rounded-full border border-line bg-surface px-2.5 py-0.5 text-[12px] font-medium text-body"
                     >
                       {skill}
                     </li>
