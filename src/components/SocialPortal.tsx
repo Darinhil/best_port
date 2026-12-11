@@ -290,7 +290,7 @@ export function SocialPortal({
                 aria-label={link.label}
                 title={link.label}
                 onClick={() => teleport(link.id)}
-                className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-full border border-orange-300/35 bg-black/50 text-orange-100 shadow-[0_0_10px_rgba(255,150,40,0.25)] backdrop-blur-sm transition-all duration-200 hover:scale-115 hover:border-orange-200 hover:bg-orange-400/25 hover:text-white hover:shadow-[0_0_18px_rgba(255,170,60,0.85)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-200"
+                className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-full border border-orange-300/35 bg-black/60 text-orange-100 shadow-[0_0_10px_rgba(255,150,40,0.25)] transition-all duration-200 hover:scale-115 hover:border-orange-200 hover:bg-orange-400/25 hover:text-white hover:shadow-[0_0_18px_rgba(255,170,60,0.85)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-200"
               >
                 {link.icon}
               </a>

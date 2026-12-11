@@ -1,5 +1,5 @@
 import { type MutableRefObject, type RefObject, useEffect, useState } from 'react';
-import { ArrowUpRight, Check, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CalendarDays, Github, UserRound, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { SKILLS, type ProjectItem } from '../data/portfolio';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -9,6 +9,24 @@ import { EDITORIAL_EASE, ScrollReveal, WordReveal } from './Reveal';
 import { SkillIcon } from './SkillIcon';
 
 const CATEGORIES = ['All', 'Full Stack', 'Frontend', 'Team Lead'] as const;
+
+/**
+ * Category and year badges over a project image. Shared with the hero-to-grid morph cards,
+ * so the flying card looks identical to the grid image it lands on.
+ */
+export function ProjectImageBadges({ category, year }: { category: string; year: string }) {
+  // No backdrop blur: behind 75% black it was invisible, yet re-blurred on every scroll and morph frame
+  return (
+    <div className="pointer-events-none absolute inset-x-4 top-4 flex items-center justify-between gap-2">
+      <span className="inline-flex items-center rounded-full bg-black/75 px-3.5 py-1.5 text-xs font-medium text-white">
+        {category}
+      </span>
+      <span className="inline-flex items-center rounded-full bg-black/75 px-3 py-1.5 text-xs font-medium tabular-nums text-white">
+        {year}
+      </span>
+    </div>
+  );
+}
 
 // Modal content fades up section by section after the card settles
 const MODAL_CONTENT_VARIANTS = {
@@ -134,71 +152,88 @@ export function ProjectsSection({
             const isMorphTarget = morphCapable && activeCategory === 'All' && index < 4;
             const revealOnScroll = !shouldReduceMotion && !isMorphTarget;
             return (
-              <div
-                key={project.id}
-                ref={(el) => {
-                  if (slotRefs && activeCategory === 'All' && index < 4) {
-                    slotRefs.current[index] = el;
-                  }
-                }}
-                className={`${isFullWidthArchiveCard ? 'md:col-span-2 ' : ''}${
-                  showGridCards ? 'opacity-100' : 'opacity-0 pointer-events-none'
-                }`}
-              >
+              <div key={project.id} className={isFullWidthArchiveCard ? 'md:col-span-2' : undefined}>
                 <motion.article
-                  className="group"
+                  className="group flex h-full flex-col"
                   initial={revealOnScroll ? { opacity: 0, y: 56, scale: 0.96 } : false}
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.9, delay: (index % 2) * 0.12, ease: EDITORIAL_EASE }}
                 >
-                  <button
-                    type="button"
-                    data-cursor={t.projects.viewCursor}
-                    aria-label={t.projects.viewCaseStudy(project.title)}
-                    onClick={() => setSelectedProjectId(project.id)}
-                    className={`relative w-full overflow-hidden rounded-2xl bg-placeholder text-left shadow-[0_14px_38px_rgba(0,0,0,0.08)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink ${
-                      isFullWidthArchiveCard ? 'aspect-[16/10] md:aspect-[24/9]' : 'aspect-[16/10]'
-                    }`}
+                  {/* The hero deck morphs onto this image slot, so only the image is measured and hidden mid-flight */}
+                  <div
+                    ref={(el) => {
+                      if (slotRefs && activeCategory === 'All' && index < 4) {
+                        slotRefs.current[index] = el;
+                      }
+                    }}
+                    className={showGridCards ? 'opacity-100' : 'pointer-events-none opacity-0'}
                   >
-                    <img
-                      src={project.image}
-                      alt={project.imageAlt}
-                      referrerPolicy="no-referrer"
-                      className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${
-                        isFullWidthArchiveCard ? 'object-top' : ''
+                    <button
+                      type="button"
+                      data-cursor={t.projects.viewCursor}
+                      aria-label={t.projects.viewCaseStudy(project.title)}
+                      onClick={() => setSelectedProjectId(project.id)}
+                      className={`relative block w-full overflow-hidden rounded-2xl bg-placeholder text-left shadow-[0_14px_38px_rgba(0,0,0,0.08)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink ${
+                        isFullWidthArchiveCard ? 'aspect-[16/10] md:aspect-[24/9]' : 'aspect-[16/10]'
                       }`}
-                    />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90 transition-opacity duration-300 group-hover:opacity-100" />
+                    >
+                      <img
+                        src={project.image}
+                        loading="lazy"
+                        decoding="async"
+                        alt={project.imageAlt}
+                        referrerPolicy="no-referrer"
+                        className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${
+                          isFullWidthArchiveCard ? 'object-top' : ''
+                        }`}
+                      />
+                      <ProjectImageBadges
+                        category={t.projects.categories[project.category]}
+                        year={project.year}
+                      />
+                    </button>
+                  </div>
 
-                    <div className="pointer-events-none absolute left-4 top-4 flex items-center gap-2">
-                      <span className="inline-flex items-center rounded-full bg-black/75 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-sm">
-                        {t.projects.categories[project.category]}
-                      </span>
-                      {isFullWidthArchiveCard && (
-                        <span className="inline-flex items-center rounded-full bg-black/75 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm">
-                          {project.year}
-                        </span>
+                  {/* Just the name and where to go next; the description, role, and stack live in Details */}
+                  <div className="flex flex-1 flex-col px-1 pt-5">
+                    <h3 className="font-display text-xl font-medium tracking-tight text-ink sm:text-[22px]">
+                      {project.title}
+                    </h3>
+
+                    <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-4">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProjectId(project.id)}
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-ink px-4 text-sm font-medium text-page transition-colors hover:bg-ink/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                      >
+                        {t.projects.details}
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="editorial-link inline-flex items-center gap-1 text-sm font-medium text-ink"
+                        >
+                          {t.projects.liveDemo}
+                          <ArrowUpRight className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+                        </a>
+                      )}
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="editorial-link inline-flex items-center gap-1.5 text-sm font-medium text-ink"
+                        >
+                          <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                          GitHub
+                        </a>
                       )}
                     </div>
-
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
-                      <div>
-                        <h3 className="font-display text-lg font-medium tracking-tight text-white sm:text-xl">
-                          {project.title}
-                        </h3>
-                        {isFullWidthArchiveCard && (
-                          <p className="mt-1 hidden max-w-xl text-sm text-white/80 sm:block">
-                            {project.shortDescription}
-                          </p>
-                        )}
-                      </div>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white whitespace-nowrap shrink-0 transition-transform duration-200 group-hover:translate-x-0.5">
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>{t.projects.viewProject}</span>
-                      </span>
-                    </div>
-                  </button>
+                  </div>
                 </motion.article>
               </div>
             );
@@ -217,7 +252,7 @@ export function ProjectsSection({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.28, ease: 'easeOut' }}
             onClick={() => setSelectedProjectId(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 sm:p-8"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm sm:p-8"
           >
             <motion.div
               initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 40, scale: 0.96 }}
@@ -234,67 +269,97 @@ export function ProjectsSection({
                 transition: { duration: 0.18, ease: 'easeIn' },
               }}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl bg-surface will-change-transform text-ink shadow-[0_30px_80px_rgba(0,0,0,0.35)]"
+              className="relative grid max-h-[90vh] w-full max-w-5xl grid-rows-[auto_minmax(0,1fr)] overflow-hidden rounded-3xl bg-surface text-ink shadow-[0_30px_80px_rgba(0,0,0,0.35)] will-change-transform md:max-h-[min(88vh,640px)] md:grid-cols-[1.15fr_1fr] md:grid-rows-1"
             >
               <button
                 type="button"
                 aria-label={t.projects.closeDetails}
                 onClick={() => setSelectedProjectId(null)}
-                className="absolute right-5 top-5 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface/90 text-ink shadow-[0_4px_14px_rgba(0,0,0,0.15)] backdrop-blur-md transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-ink"
+                className="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface/90 text-ink shadow-[0_4px_14px_rgba(0,0,0,0.15)] backdrop-blur-md transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-ink"
               >
                 <X className="h-4 w-4" />
               </button>
 
-              <div className="overflow-y-auto overscroll-contain scroll-smooth [scrollbar-width:thin]">
-                <div className="p-3 pb-0">
-                  <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl bg-subtle">
-                    <motion.img
-                      src={selectedProject.image}
-                      alt={selectedProject.imageAlt}
-                      referrerPolicy="no-referrer"
-                      initial={shouldReduceMotion ? false : { scale: 1.06 }}
-                      animate={{ scale: 1 }}
-                      transition={{ duration: 0.9, ease: EDITORIAL_EASE }}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                </div>
+              {/* Image: a banner on top on phones, the whole left side on desktop. The full screenshot
+                  is shown uncropped, over a blurred copy of itself that fills the rest of the panel. */}
+              <div className="relative aspect-[16/9] overflow-hidden bg-placeholder md:aspect-auto md:h-full">
+                <img
+                  src={selectedProject.image}
+                  decoding="async"
+                  alt=""
+                  aria-hidden="true"
+                  referrerPolicy="no-referrer"
+                  className="absolute inset-0 h-full w-full scale-150 object-cover opacity-70 blur-2xl"
+                />
+                <motion.img
+                  src={selectedProject.image}
+                  decoding="async"
+                  alt={selectedProject.imageAlt}
+                  referrerPolicy="no-referrer"
+                  initial={shouldReduceMotion ? false : { scale: 1.06, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ duration: 0.9, ease: EDITORIAL_EASE }}
+                  className="relative h-full w-full object-contain p-4 drop-shadow-[0_18px_30px_rgba(0,0,0,0.25)] md:p-6"
+                />
+              </div>
 
+              {/* Details scroll on their own; the action buttons stay pinned at the bottom */}
+              <div className="flex min-h-0 flex-col">
                 <motion.div
                   variants={MODAL_CONTENT_VARIANTS}
                   initial={shouldReduceMotion ? false : 'hidden'}
                   animate="show"
-                  className="px-6 py-7 sm:px-9 sm:py-8"
+                  className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-6 pt-6 [scrollbar-width:thin] sm:px-8 md:pt-8"
                 >
+                  <motion.div variants={MODAL_ITEM_VARIANTS} className="flex flex-wrap items-center gap-2 pr-12">
+                    <span className="inline-flex items-center rounded-full bg-ink px-3 py-1 text-xs font-medium text-page">
+                      {t.projects.categories[selectedProject.category]}
+                    </span>
+                    <span className="text-xs font-medium tabular-nums text-muted">{selectedProject.year}</span>
+                  </motion.div>
+
                   <motion.h3
                     variants={MODAL_ITEM_VARIANTS}
                     id="project-modal-title"
-                    className="font-display text-2xl font-medium leading-tight tracking-[-0.02em] sm:text-[2rem]"
+                    className="mt-3 pr-10 font-display text-2xl font-medium leading-tight tracking-[-0.02em] sm:text-[1.9rem]"
                   >
                     {selectedProject.title}
                   </motion.h3>
-                  <motion.p variants={MODAL_ITEM_VARIANTS} className="mt-3 text-[15px] leading-relaxed text-body">
+                  <motion.p variants={MODAL_ITEM_VARIANTS} className="mt-2.5 text-[15px] leading-relaxed text-body">
                     {selectedProject.shortDescription}
                   </motion.p>
 
-                  <motion.dl variants={MODAL_ITEM_VARIANTS} className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line">
+                  <motion.dl variants={MODAL_ITEM_VARIANTS} className="mt-6 space-y-3 border-y border-line py-4">
                     {[
-                      { label: t.projects.role, value: selectedProject.role },
-                      { label: t.projects.timeline, value: selectedProject.year },
-                    ].map((item) => (
-                      <div key={item.label} className="bg-surface px-4 py-3.5">
-                        <dt className="text-[11px] font-medium uppercase tracking-[0.12em] text-neutral-400">
-                          {item.label}
-                        </dt>
-                        <dd className="mt-1 text-sm font-medium text-ink">{item.value}</dd>
+                      { label: t.projects.role, value: selectedProject.role, Icon: UserRound },
+                      { label: t.projects.timeline, value: selectedProject.year, Icon: CalendarDays },
+                    ].map(({ label, value, Icon }) => (
+                      <div key={label} className="flex items-center gap-3">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-subtle text-ink">
+                          <Icon className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        <dt className="w-20 shrink-0 text-sm text-muted">{label}</dt>
+                        <dd className="text-sm font-medium text-ink">{value}</dd>
                       </div>
                     ))}
                   </motion.dl>
 
-                  <motion.div variants={MODAL_ITEM_VARIANTS} className="mt-8">
-                    <h4 className="text-[11px] font-medium uppercase tracking-[0.12em] text-neutral-400">
-                      {t.projects.techStack}
-                    </h4>
+                  <motion.div variants={MODAL_ITEM_VARIANTS} className="mt-6">
+                    <h4 className="font-display text-base font-semibold text-ink">{t.projects.whatIBuilt}</h4>
+                    <ol className="mt-3 space-y-3">
+                      {selectedProject.architectureHighlights.map((point, pointIndex) => (
+                        <li key={point} className="flex gap-3.5 text-sm leading-relaxed text-ink-soft">
+                          <span className="font-mono text-xs font-medium leading-[1.6rem] tabular-nums text-muted">
+                            {String(pointIndex + 1).padStart(2, '0')}
+                          </span>
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </motion.div>
+
+                  <motion.div variants={MODAL_ITEM_VARIANTS} className="mt-6">
+                    <h4 className="font-display text-base font-semibold text-ink">{t.projects.techStack}</h4>
                     <ul className="mt-3 flex flex-wrap gap-2">
                       {selectedProject.technologies.map((tech) => {
                         const skillId = SKILLS.find((skill) => skill.name === tech)?.id;
@@ -310,53 +375,41 @@ export function ProjectsSection({
                       })}
                     </ul>
                   </motion.div>
-
-                  <motion.div variants={MODAL_ITEM_VARIANTS} className="mt-7">
-                    <h4 className="text-[11px] font-medium uppercase tracking-[0.12em] text-neutral-400">
-                      {t.projects.whatIBuilt}
-                    </h4>
-                    <ul className="mt-3 space-y-2.5">
-                      {selectedProject.architectureHighlights.map((point) => (
-                        <li key={point} className="flex gap-3 text-sm leading-relaxed text-ink-soft">
-                          <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink text-page">
-                            <Check className="h-3 w-3" aria-hidden="true" />
-                          </span>
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </motion.div>
                 </motion.div>
-              </div>
 
-              <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line bg-surface px-6 py-4 sm:px-9">
-                <button
-                  type="button"
-                  onClick={() => setSelectedProjectId(null)}
-                  className="inline-flex min-h-[44px] items-center rounded-full px-5 text-sm font-medium text-body transition-colors hover:bg-subtle hover:text-ink focus-visible:outline-2 focus-visible:outline-ink"
-                >
-                  {t.projects.close}
-                </button>
-                {selectedProject.liveUrl ? (
-                  <a
-                    href={selectedProject.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-page transition-colors hover:bg-ink/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-                  >
-                    <span>{t.projects.liveDemo}</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                ) : (
-                  <span
-                    aria-disabled="true"
-                    title={t.projects.liveDemoSoon}
-                    className="inline-flex min-h-[44px] cursor-not-allowed items-center gap-2 rounded-full bg-subtle px-5 text-sm font-medium text-neutral-400"
-                  >
-                    <span>{t.projects.liveDemo}</span>
-                    <span className="rounded-full bg-surface px-2 py-0.5 text-[11px] text-neutral-500">{t.projects.soon}</span>
-                  </span>
-                )}
+                <div className="flex flex-wrap items-center gap-2 border-t border-line bg-surface px-6 py-4 sm:px-8">
+                  {selectedProject.liveUrl ? (
+                    <a
+                      href={selectedProject.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-page transition-colors hover:bg-ink/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                    >
+                      <span>{t.projects.liveDemo}</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <span
+                      aria-disabled="true"
+                      title={t.projects.liveDemoSoon}
+                      className="inline-flex min-h-[44px] cursor-not-allowed items-center gap-2 rounded-full bg-subtle px-5 text-sm font-medium text-neutral-400"
+                    >
+                      <span>{t.projects.liveDemo}</span>
+                      <span className="rounded-full bg-surface px-2 py-0.5 text-[11px] text-neutral-500">{t.projects.soon}</span>
+                    </span>
+                  )}
+                  {selectedProject.githubUrl && (
+                    <a
+                      href={selectedProject.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-line px-5 text-sm font-medium text-ink transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                    >
+                      <Github className="h-4 w-4" aria-hidden="true" />
+                      <span>GitHub</span>
+                    </a>
+                  )}
+                </div>
               </div>
             </motion.div>
           </motion.div>

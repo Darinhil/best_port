@@ -130,6 +130,7 @@ export function AboutSection() {
                   <div className="aspect-[4/4.6] w-full overflow-hidden rounded-2xl bg-placeholder">
                     <img
                       src={profile.heroImage}
+                      decoding="async"
                       alt={profile.heroImageAlt}
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover object-top"

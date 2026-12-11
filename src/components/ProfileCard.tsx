@@ -139,7 +139,7 @@ export function ProfileCard({ onOpenProfile, photoButtonRef }: ProfileCardProps)
   ].filter((achievement) => achievement.count > 0);
 
   const socials = [
-    { id: 'github', label: 'GitHub', href: profile.githubUrl, className: 'bg-[#171717] text-white', icon: <BrandIcon icon={siGithub} /> },
+    { id: 'github', label: 'GitHub', href: profile.githubUrl, className: 'bg-[#171717] text-white dark:bg-white dark:text-[#171717]', icon: <BrandIcon icon={siGithub} /> },
     { id: 'linkedin', label: 'LinkedIn', href: profile.linkedinUrl, className: 'bg-[#0A66C2] text-white', icon: <Linkedin className="h-[18px] w-[18px]" aria-hidden="true" /> },
     { id: 'telegram', label: 'Telegram', href: profile.telegramUrl, className: 'bg-[#229ED9] text-white', icon: <BrandIcon icon={siTelegram} /> },
     { id: 'email', label: t.contact.email, href: `mailto:${profile.email}`, className: 'bg-[#EA580C] text-white', icon: <Mail className="h-[18px] w-[18px]" aria-hidden="true" /> },
@@ -169,12 +169,14 @@ export function ProfileCard({ onOpenProfile, photoButtonRef }: ProfileCardProps)
               title={profile.educationSchool}
               className="block h-9 w-9 rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.4)] ring-2 ring-white/25"
             >
-              <img src={pncLogo} alt="" className="h-full w-full rounded-full" />
+              <img src={pncLogo} alt="" loading="lazy" decoding="async" className="h-full w-full rounded-full" />
             </span>
           </div>
 
           <motion.img
             src={profile.heroImage}
+            loading="lazy"
+            decoding="async"
             alt={profile.heroImageAlt}
             referrerPolicy="no-referrer"
             initial={shouldReduceMotion ? false : { y: 60, opacity: 0 }}
@@ -249,7 +251,9 @@ export function ProfileCard({ onOpenProfile, photoButtonRef }: ProfileCardProps)
                       <span className="absolute inset-0 animate-ping rounded-full bg-[#12B33F]/60 motion-reduce:animate-none" />
                       <span className="relative h-2 w-2 rounded-full bg-[#12B33F]" />
                     </span>
-                    {currentStage.stage}
+                    {currentStage.place
+                      ? t.about.card.stageAt(currentStage.stage, currentStage.place)
+                      : currentStage.stage}
                     <span className="text-muted">({currentStage.date})</span>
                   </span>
                 </InfoRow>
@@ -305,7 +309,7 @@ export function ProfileCard({ onOpenProfile, photoButtonRef }: ProfileCardProps)
                 className="relative flex h-[104px] w-full items-center justify-center overflow-hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink"
               >
                 <span className="h-[68px] w-[68px] overflow-hidden rounded-full shadow-[0_6px_14px_rgba(0,0,0,0.2)] ring-2 ring-surface transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105">
-                  <img src={project.image} alt="" className="h-full w-full object-cover" />
+                  <img src={project.image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
                 </span>
                 {/* Light sweep across the tile on hover */}
                 <span

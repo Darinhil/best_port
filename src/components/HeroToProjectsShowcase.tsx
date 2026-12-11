@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import {
   animate,
   motion,
@@ -17,7 +16,7 @@ import {
   type RectBox,
 } from '../utils/scrollMorph';
 import { Hero } from './Hero';
-import { ProjectsSection } from './ProjectsSection';
+import { ProjectImageBadges, ProjectsSection } from './ProjectsSection';
 import { TechMarquee } from './TechMarquee';
 
 interface MorphMetrics {
@@ -140,25 +139,12 @@ function MorphCardItem({
         referrerPolicy="no-referrer"
         className="h-full w-full object-cover"
       />
+      {/* Same badges as the grid image it lands on, so the hand-off is seamless */}
       <motion.div
         style={{ opacity: overlayOpacity }}
         className="pointer-events-none absolute inset-0"
       >
-        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-        <div className="absolute left-4 top-4">
-          <span className="inline-flex items-center rounded-full bg-black/75 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-sm">
-            {t.projects.categories[project.category]}
-          </span>
-        </div>
-        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
-          <p className="font-display text-lg font-medium tracking-tight text-white sm:text-xl">
-            {project.title}
-          </p>
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white whitespace-nowrap shrink-0">
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{t.projects.viewProject}</span>
-          </span>
-        </div>
+        <ProjectImageBadges category={t.projects.categories[project.category]} year={project.year} />
       </motion.div>
     </motion.div>
   );

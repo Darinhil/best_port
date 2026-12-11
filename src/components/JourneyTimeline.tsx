@@ -86,13 +86,16 @@ export function JourneyTimeline() {
   const snakePath = layout ? buildSnakePath(snakeEndY) : '';
   const trailPath = layout ? buildSnakePath(Math.max(trailEndY, snakeEndY)) : '';
 
+  // Path length only changes with the path itself; measured once per layout instead of every frame
+  const pathLengthRef = useRef(0);
+
   // Moves the head to the tip of the drawn body and turns it along the curve
   const placeHead = useCallback(
     (progress: number) => {
       const path = bodyPathRef.current;
       const head = headRef.current;
       if (!path || !head || !layout) return;
-      const total = path.getTotalLength();
+      const total = pathLengthRef.current || path.getTotalLength();
       const at = Math.max(1, Math.min(total, progress * total));
       const point = path.getPointAtLength(at);
       const behind = path.getPointAtLength(at - 1);
@@ -111,6 +114,7 @@ export function JourneyTimeline() {
   });
 
   useLayoutEffect(() => {
+    pathLengthRef.current = bodyPathRef.current?.getTotalLength() ?? 0;
     placeHead(shouldReduceMotion ? 1 : crawlProgress.get());
   }, [placeHead, snakePath, shouldReduceMotion, crawlProgress]);
 
@@ -330,7 +334,8 @@ export function JourneyTimeline() {
             <motion.li
               key={milestone.id}
               initial={shouldReduceMotion ? false : { opacity: 0, y: 24, filter: 'blur(6px)' }}
-              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              // Drop the filter once revealed so each milestone isn't left as its own filter layer
+              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)', transitionEnd: { filter: 'none' } }}
               viewport={{ once: true, amount: 0.6 }}
               transition={{ duration: 0.7, ease: EDITORIAL_EASE }}
               className="relative pb-10 pl-16 last:pb-0"

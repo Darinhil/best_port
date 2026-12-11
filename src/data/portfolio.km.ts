@@ -18,18 +18,6 @@ export const PROJECTS_KM: Record<
   string,
   Pick<ProjectItem, 'year' | 'role' | 'shortDescription' | 'architectureHighlights' | 'imageAlt'>
 > = {
-  fixit: {
-    year: 'កុម្ភៈ 2026',
-    role: 'អ្នកអភិវឌ្ឍន៍ Frontend',
-    shortDescription:
-      'ផ្ទាំងគ្រប់គ្រងសេវាជួសជុល សម្រាប់ស្វែងរកជាងជួសជុលក្នុងតំបន់ដែលអាចទុកចិត្តបាន តាមបញ្ហា ប្រភេទ និងចម្ងាយ។',
-    architectureHighlights: [
-      'បង្កើតការស្វែងរកតាមបញ្ហា ដូចជា “បំពង់លេចទឹក” ឬ “អេក្រង់បែក” ជាចំណុចចាប់ផ្តើមចម្បង។',
-      'រចនាប្រភេទសេវាកម្មសម្រាប់ជួសជុលរថយន្ត ម៉ូតូ អគ្គិសនី ទុយោទឹក ផ្ទះ និងសំណើផ្ទាល់ខ្លួន។',
-      'បង្កើតផែនទីបង្ហាញជាងដែលទំនេរក្នុងតំបន់ ជាមួយកាតបង្ហាញការវាយតម្លៃ ចម្ងាយ និងប៊ូតុងកក់ភ្លាមៗ។',
-    ],
-    imageAlt: 'ផ្ទាំងគ្រប់គ្រង FixIt ជាមួយការស្វែងរកការជួសជុល ប្រភេទសេវាកម្ម និងផែនទីជាងនៅជិត',
-  },
   'anime-shop': {
     year: 'តុលា 2025',
     role: 'អ្នកអភិវឌ្ឍន៍ Frontend',
@@ -175,7 +163,7 @@ export const JOURNEY_KM: Record<string, Pick<JourneyItem, 'stage' | 'date' | 'ti
   internship: {
     stage: 'កម្មសិក្សា',
     date: 'បច្ចុប្បន្ន',
-    title: 'ធ្វើការនៅក្រុមហ៊ុនពិត',
+    title: 'កម្មសិក្សានៅ Live & Learn Cambodia',
     text: 'ធ្វើការជាមួយក្រុមការងារអាជីព និងស្វែងរកការងារពេញម៉ោង។',
   },
   'state-exam': {

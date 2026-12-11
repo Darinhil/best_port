@@ -30,6 +30,8 @@ export function FooterHammer() {
       <span className="absolute bottom-1 left-1/2 h-10 w-16 -translate-x-1/2 rounded-full bg-sky-400/40 opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-100" />
       <img
         src={footerHammer}
+        loading="lazy"
+        decoding="async"
         alt=""
         draggable={false}
         className="relative block h-24 w-auto origin-bottom select-none transition-[filter] duration-300 group-hover:animate-hammer-rumble group-hover:drop-shadow-[0_0_8px_rgba(125,211,252,0.7)] motion-reduce:animate-none"

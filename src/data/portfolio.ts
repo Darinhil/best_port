@@ -35,6 +35,8 @@ export interface JourneyItem {
   title: string;
   text: string;
   skills: string[];
+  // Organization for the stage (e.g. where the internship is); kept as-is in every language
+  place?: string;
   status: 'done' | 'current' | 'upcoming';
 }
 
@@ -57,7 +59,7 @@ export const PROFILE = {
   linkedinUrl: 'https://www.linkedin.com/in/darinhil-tha-55aa6a3a0/',
   // Empty hides the Telegram link in the footer portal
   telegramUrl: 'https://t.me/darinieltha_15',
-  heroImage: '/src/assets/images/hero_developer_portrait_1796878046823.jpg',
+  heroImage: '/src/assets/images/hero_developer_portrait.avif',
   heroImageAlt: 'Portrait of Tha Darinhil, Web Developer in Phnom Penh, Cambodia',
   logoImage: '/src/assets/images/logo_avatar.webp',
 };
@@ -82,26 +84,6 @@ export const SKILLS: SkillItem[] = [
 ];
 
 export const PROJECTS: ProjectItem[] = [
-  {
-    id: 'fixit',
-    title: 'FixIt',
-    category: 'Frontend',
-    year: 'Feb 2026',
-    role: 'Frontend Developer',
-    shortDescription:
-      'Repair-services dashboard for finding reliable local repair experts by problem, category, and distance.',
-    architectureHighlights: [
-      'Built search by problem, such as \u201cleaking pipe\u201d or \u201cbroken screen\u201d, as the main entry point.',
-      'Designed service categories for car repair, motorcycle, electrical, plumbing, home fixing, and custom requests.',
-      'Created a local availability map with fixer cards showing rating, distance, and a Book Now action.',
-    ],
-    technologies: ['React.js', 'TypeScript', 'Vite'],
-    image: '/src/assets/images/project_fixit.webp',
-    imageAlt: 'FixIt dashboard with repair search, service categories, and a live map of nearby fixers',
-    accentTone: '#18181B',
-    liveUrl: 'https://fixter-app.vercel.app',
-    githubUrl: 'https://github.com/Darinhil/Fixter-app',
-  },
   {
     id: 'anime-shop',
     title: 'Anime Shop',
@@ -176,7 +158,7 @@ export const PROJECTS: ProjectItem[] = [
       'Crafted responsive request submission pages and clear leave history tracking across devices.',
     ],
     technologies: ['Vue.js', 'Laravel', 'MySQL', 'REST APIs'],
-    image: '/src/assets/images/project_student_system_1796878047332.jpg',
+    image: '/src/assets/images/project_student_system.webp',
     imageAlt: 'Laptop displaying a structured student leave management interface on a clean oak desk',
     accentTone: '#292524',
   },
@@ -330,9 +312,10 @@ export const JOURNEY: JourneyItem[] = [
     id: 'internship',
     stage: 'Internship',
     date: 'Now',
-    title: 'Working in a real company',
+    title: 'Intern at Live & Learn Cambodia',
     text: 'Building with a professional team, and open to full-time roles.',
     skills: [],
+    place: 'Live & Learn Cambodia',
     status: 'current',
   },
   {

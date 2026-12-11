@@ -55,6 +55,8 @@ function HeroFigure({ firing }: { firing: boolean }) {
     <>
       <img
         src={backToTopHero}
+        loading="lazy"
+        decoding="async"
         alt=""
         draggable={false}
         className="block h-24 w-auto select-none drop-shadow-[0_10px_18px_rgba(220,40,40,0.25)]"
