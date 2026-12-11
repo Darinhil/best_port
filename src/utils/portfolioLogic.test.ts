@@ -16,7 +16,7 @@ test('formatIndex pads single digits with leading zero', () => {
 });
 
 test('getHighlightedSkillsForService returns related skill IDs', () => {
-  const highlighted = getHighlightedSkillsForService('database-caching', SERVICES);
+  const highlighted = getHighlightedSkillsForService('backend-apis', SERVICES);
   assert.equal(highlighted.has('mysql'), true);
   assert.equal(highlighted.has('redis'), true);
   assert.equal(highlighted.has('html5'), false);

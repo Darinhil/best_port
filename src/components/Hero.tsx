@@ -1,6 +1,7 @@
 import { type RefObject, useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
-import { PROFILE, PROJECTS } from '../data/portfolio';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { useLanguage } from '../i18n/LanguageContext';
+import { usePortfolio } from '../i18n/usePortfolio';
 import { MagneticButton } from './MagneticButton';
 import { EDITORIAL_EASE, LineReveal } from './Reveal';
 
@@ -14,13 +15,6 @@ interface HeroProps {
   interactiveHeroDeck?: boolean;
 }
 
-const DECK_CARDS = PROJECTS.slice(0, 4).map((project) => ({
-  id: project.id,
-  image: project.image,
-  alt: project.imageAlt,
-  label: project.title,
-}));
-
 export function Hero({
   deckRef,
   activeIndex: controlledIndex,
@@ -31,7 +25,19 @@ export function Hero({
   interactiveHeroDeck = true,
 }: HeroProps) {
   const shouldReduceMotion = useReducedMotion();
+  const { t } = useLanguage();
+  const { profile, projects } = usePortfolio();
+  const deckCards = projects.slice(0, 4).map((project) => ({
+    id: project.id,
+    image: project.image,
+    alt: project.imageAlt,
+    label: project.title,
+  }));
   const baseDelay = 0.08;
+  // The intro drifts up and fades as the page scrolls toward the projects
+  const { scrollY } = useScroll();
+  const introY = useTransform(scrollY, [0, 600], [0, -90]);
+  const introOpacity = useTransform(scrollY, [0, 520], [1, 0]);
   const [internalIndex, setInternalIndex] = useState(0);
   const [internalHovered, setInternalHovered] = useState(false);
 
@@ -49,7 +55,7 @@ export function Hero({
     if (onCycleDeck) {
       onCycleDeck();
     } else {
-      setInternalIndex((prev) => (prev + 1) % DECK_CARDS.length);
+      setInternalIndex((prev) => (prev + 1) % deckCards.length);
     }
   };
 
@@ -67,7 +73,10 @@ export function Hero({
       className="mx-auto max-w-[1140px] px-6 pb-16 pt-28 sm:px-10 sm:pt-36 md:pb-24 md:pt-40"
     >
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-        <div className="flex flex-col items-start lg:col-span-6">
+        <motion.div
+          style={shouldReduceMotion ? undefined : { y: introY, opacity: introOpacity }}
+          className="flex flex-col items-start lg:col-span-6"
+        >
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -80,7 +89,7 @@ export function Hero({
             >
               <span className="h-2 w-2 rounded-full bg-[#12B33F]" />
             </span>
-            <span className="text-xs font-medium text-[#171717]">{PROFILE.availability}</span>
+            <span className="text-xs font-medium text-[#171717]">{profile.availability}</span>
           </motion.div>
 
           <h1
@@ -88,10 +97,10 @@ export function Hero({
             style={{ textWrap: 'balance' }}
           >
             <LineReveal delay={baseDelay + 0.06} className="text-[#7C7C7C]">
-              Building digital
+              {t.hero.headingLine1}
             </LineReveal>
             <LineReveal delay={baseDelay + 0.14} className="text-[#2B2B2B]">
-              experiences.
+              {t.hero.headingLine2}
             </LineReveal>
           </h1>
 
@@ -101,21 +110,19 @@ export function Hero({
             transition={{ duration: 0.55, delay: baseDelay + 0.24, ease: EDITORIAL_EASE }}
             className="mt-7 font-display text-sm font-semibold tracking-[0.01em] text-[#171717]"
           >
-            {PROFILE.role.toUpperCase()} <span aria-hidden="true">·</span> {PROFILE.location.toUpperCase()}
+            {profile.role.toUpperCase()} <span aria-hidden="true">·</span> {profile.location.toUpperCase()}
           </motion.p>
 
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: baseDelay + 0.32, ease: EDITORIAL_EASE }}
-            className="mt-4 max-w-md space-y-4 text-[16px] leading-[1.6] text-[#525252]"
+            className="mt-4 max-w-md text-[16px] leading-[1.6] text-[#525252]"
           >
             <p>
-              hello, I&apos;m <strong className="font-semibold text-[#171717]">{PROFILE.name}</strong>{' '}
-              - a <strong className="font-semibold text-[#171717]">{PROFILE.role}</strong> at{' '}
-              <strong className="font-semibold text-[#171717]">{PROFILE.educationSchool}</strong>.
+              {t.hero.introHello} <strong className="font-semibold text-[#171717]">{profile.name}</strong>
+              {t.hero.introEnd} {profile.description}
             </p>
-            <p>{PROFILE.description}</p>
           </motion.div>
 
           <motion.div
@@ -130,16 +137,16 @@ export function Hero({
             >
               <span className="h-9 w-9 overflow-hidden rounded-full bg-neutral-800 ring-1 ring-white/15">
                 <img
-                  src={PROFILE.logoImage}
+                  src={profile.logoImage}
                   alt=""
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover object-top"
                 />
               </span>
-              <span>Send me a message</span>
+              <span>{t.hero.cta}</span>
             </MagneticButton>
           </motion.div>
-        </div>
+        </motion.div>
 
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 24, scale: 0.96 }}
@@ -153,19 +160,19 @@ export function Hero({
           >
             <button
               type="button"
-              data-cursor={interactiveHeroDeck ? 'Next' : undefined}
+              data-cursor={interactiveHeroDeck ? t.hero.nextCursor : undefined}
               disabled={!interactiveHeroDeck}
               onClick={cycleDeck}
               onMouseEnter={() => handleHover(true)}
               onMouseLeave={() => handleHover(false)}
-              aria-label={`Show next project (${DECK_CARDS[activeIndex].label})`}
+              aria-label={t.hero.nextProject(deckCards[activeIndex].label)}
               className={`relative h-full w-full text-left focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#171717] ${
                 interactiveHeroDeck ? 'cursor-pointer' : 'pointer-events-none'
               }`}
             >
               {!hideCards &&
-                DECK_CARDS.map((card, index) => {
-                  const stackPos = (index - activeIndex + DECK_CARDS.length) % DECK_CARDS.length;
+                deckCards.map((card, index) => {
+                  const stackPos = (index - activeIndex + deckCards.length) % deckCards.length;
 
                   const baseRotations = [-3.5, 6.5, -10.5, 4.5];
                   const hoverRotations = [-2, 9.5, -14, 7];

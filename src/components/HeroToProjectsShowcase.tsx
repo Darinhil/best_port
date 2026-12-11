@@ -10,6 +10,7 @@ import {
   useSpring,
 } from 'motion/react';
 import { PROJECTS, type ProjectItem } from '../data/portfolio';
+import { useLanguage } from '../i18n/LanguageContext';
 import {
   computeCardMorphFrame,
   computeMorphProgress,
@@ -48,6 +49,7 @@ function MorphCardItem({
   progressValue,
   visible,
 }: MorphCardItemProps) {
+  const { t } = useLanguage();
   const slotRect = metrics.slotRects[cardIndex];
   const initial = computeCardMorphFrame({
     cardIndex,
@@ -145,7 +147,7 @@ function MorphCardItem({
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
         <div className="absolute left-4 top-4">
           <span className="inline-flex items-center rounded-full bg-black/75 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-sm">
-            {project.category}
+            {t.projects.categories[project.category]}
           </span>
         </div>
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
@@ -154,7 +156,7 @@ function MorphCardItem({
           </p>
           <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white whitespace-nowrap shrink-0">
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>View Project</span>
+            <span>{t.projects.viewProject}</span>
           </span>
         </div>
       </motion.div>

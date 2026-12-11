@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Switzer", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: "Plus Jakarta Sans", "Switzer", -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Noto Sans Khmer only kicks in for Khmer glyphs the Latin faces don't have */
+  --font-display: "Switzer", "Plus Jakarta Sans", "Noto Sans Khmer", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Switzer", "Noto Sans Khmer", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -96,6 +97,16 @@
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Khmer stacks vowels and subscript consonants above and below the line,
+   so the tight Latin headline leading and tracking would clip and crowd it */
+:lang(km) :is(h1, h2, h3, h4, .font-display, .uppercase) {
+  letter-spacing: normal;
+}
+
+:lang(km) :is(h1, h2) {
+  line-height: 1.3;
 }
 
 /* Custom subtle underline hover transition for editorial navigation */

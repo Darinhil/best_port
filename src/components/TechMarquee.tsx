@@ -12,6 +12,7 @@ import {
   siVuedotjs,
   type SimpleIcon,
 } from 'simple-icons';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface TechLogo {
   id: string;
@@ -33,16 +34,17 @@ const TECH_LOGOS: TechLogo[] = [
 ];
 
 export function TechMarquee() {
+  const { t } = useLanguage();
   const repeated = [...TECH_LOGOS, ...TECH_LOGOS];
 
   return (
     <section
-      aria-label="Trusted technologies"
+      aria-label={t.marquee.label}
       className="border-y border-neutral-200/80 bg-[#FAFAFA]"
     >
       <div className="mx-auto flex max-w-[1140px] items-center gap-6 border-x border-neutral-200/70 px-6 py-6 sm:gap-10 sm:px-10 sm:py-7">
         <p className="font-display text-[15px] tracking-tight whitespace-nowrap shrink-0 text-[#737373] sm:text-base">
-          Trusted <strong className="font-semibold text-[#171717]">stack</strong>
+          {t.marquee.lead} <strong className="font-semibold text-[#171717]">{t.marquee.strong}</strong>
         </p>
 
         <div className="marquee-wrapper relative min-w-0 flex-1 overflow-hidden">

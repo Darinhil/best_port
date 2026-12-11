@@ -1,18 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { PROFILE } from '../data/portfolio';
+import { useLanguage } from '../i18n/LanguageContext';
+import { LANGUAGES } from '../i18n/translations';
+import { usePortfolio } from '../i18n/usePortfolio';
 import { computeNavCollapsed } from '../utils/portfolioLogic';
 import { EDITORIAL_EASE } from './Reveal';
 
 const NAV_LINKS = [
-  { label: 'Work', href: '#work' },
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'FAQ', href: '#faq' },
-];
+  { key: 'work', href: '#work' },
+  { key: 'about', href: '#about' },
+  { key: 'skills', href: '#skills' },
+] as const;
 
 export function Navbar() {
+  const { lang, setLang, t } = useLanguage();
+  const { profile } = usePortfolio();
+
   const [scrollCollapsed, setScrollCollapsed] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [pinnedOpen, setPinnedOpen] = useState(false);
@@ -65,7 +69,7 @@ export function Navbar() {
         className={`pointer-events-auto flex h-14 items-center justify-between rounded-full border pl-2.5 backdrop-blur-md transition-colors duration-300 ${
           isCollapsed
             ? 'w-auto gap-4 border-neutral-200/90 bg-white/88 pr-3 shadow-[0_8px_28px_rgba(0,0,0,0.06)]'
-            : 'w-full max-w-[540px] gap-6 border-neutral-200/90 bg-white/88 pr-2 shadow-[0_8px_30px_rgba(0,0,0,0.07)]'
+            : 'w-full max-w-[600px] gap-6 border-neutral-200/90 bg-white/88 pr-2 shadow-[0_8px_30px_rgba(0,0,0,0.07)]'
         }`}
       >
         <a
@@ -80,20 +84,20 @@ export function Navbar() {
         >
           <span className="h-9 w-9 overflow-hidden rounded-full bg-neutral-200">
             <img
-              src={PROFILE.logoImage}
+              src={profile.logoImage}
               alt=""
               referrerPolicy="no-referrer"
               className="h-full w-full object-cover object-top"
             />
           </span>
           <span className="font-display text-[15px] font-semibold tracking-tight text-[#171717]">
-            {PROFILE.brand}
+            {profile.brand}
           </span>
         </a>
 
         {!isCollapsed && (
           <nav
-            aria-label="Primary navigation"
+            aria-label={t.nav.primaryLabel}
             className="hidden md:flex items-center gap-5 text-[13px] font-medium text-[#2B2B2B]"
           >
             {NAV_LINKS.map((item) => (
@@ -106,13 +110,41 @@ export function Navbar() {
                 }}
                 className="editorial-link whitespace-nowrap shrink-0 transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#171717]"
               >
-                {item.label}
+                {t.nav[item.key]}
               </a>
             ))}
           </nav>
         )}
 
         <div className="flex items-center gap-2 shrink-0">
+          {!isCollapsed && (
+            <div
+              role="group"
+              aria-label={t.nav.languageLabel}
+              className="inline-flex items-center rounded-full border border-neutral-200/90 bg-neutral-100/80 p-0.5"
+            >
+              {LANGUAGES.map((option) => {
+                const isActive = lang === option.code;
+                return (
+                  <button
+                    key={option.code}
+                    type="button"
+                    lang={option.code}
+                    aria-pressed={isActive}
+                    onClick={() => setLang(option.code)}
+                    className={`min-h-[32px] rounded-full px-2.5 text-[12px] font-medium whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#171717] ${
+                      isActive
+                        ? 'bg-[#171717] text-white shadow-[0_2px_6px_rgba(0,0,0,0.15)]'
+                        : 'text-[#525252] hover:text-[#171717]'
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
           {!isCollapsed && (
             <a
               href="#contact"
@@ -122,14 +154,14 @@ export function Navbar() {
               }}
               className="hidden md:inline-flex items-center justify-center rounded-full border border-neutral-200/90 bg-white px-4 py-2 text-[13px] font-medium text-[#171717] shadow-[0_2px_8px_rgba(0,0,0,0.05)] whitespace-nowrap shrink-0 transition-all duration-200 hover:border-neutral-300 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717]"
             >
-              Contact
+              {t.nav.contact}
             </a>
           )}
 
           {isCollapsed && (
             <button
               type="button"
-              aria-label="Expand navigation menu"
+              aria-label={t.nav.expandMenu}
               onClick={() => {
                 if (window.innerWidth < 768) {
                   setMobileOpen(true);
@@ -150,7 +182,7 @@ export function Navbar() {
           {!isCollapsed && (
             <button
               type="button"
-              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((prev) => !prev)}
               className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#171717] transition-colors hover:bg-neutral-100 md:hidden focus-visible:outline-2 focus-visible:outline-[#171717]"
@@ -178,7 +210,7 @@ export function Navbar() {
             transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
             className="pointer-events-auto fixed inset-x-4 top-22 z-40 rounded-2xl border border-neutral-200 bg-white/95 p-6 shadow-xl backdrop-blur-lg md:hidden"
           >
-            <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+            <nav aria-label={t.nav.mobileLabel} className="flex flex-col gap-1">
               {NAV_LINKS.map((item) => (
                 <a
                   key={item.href}
@@ -189,7 +221,7 @@ export function Navbar() {
                   }}
                   className="flex min-h-[44px] items-center justify-between border-b border-neutral-100 py-2 font-display text-xl font-medium tracking-tight text-[#171717]"
                 >
-                  <span>{item.label}</span>
+                  <span>{t.nav[item.key]}</span>
                   <span className="text-xs text-neutral-400">↗</span>
                 </a>
               ))}
@@ -201,10 +233,10 @@ export function Navbar() {
                 }}
                 className="mt-4 flex min-h-[46px] items-center justify-center rounded-full bg-[#171717] px-6 py-3 text-sm font-medium text-[#FAFAFA]"
               >
-                Contact
+                {t.nav.contact}
               </a>
               <p className="mt-4 text-center text-xs text-neutral-500">
-                {PROFILE.availability} · {PROFILE.location}
+                {profile.availability} · {profile.location}
               </p>
             </nav>
           </motion.div>
