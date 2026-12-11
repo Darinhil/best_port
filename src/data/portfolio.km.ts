@@ -1,4 +1,4 @@
-import type { ProjectItem, ServiceItem } from './portfolio';
+import type { JourneyItem, ProjectItem, ServiceItem } from './portfolio';
 
 // Khmer overrides for the visible text in portfolio.ts, keyed by item id.
 // Names, URLs, images, and technology names stay shared with the English data.
@@ -120,5 +120,74 @@ export const SERVICES_KM: Record<string, Pick<ServiceItem, 'title' | 'descriptio
   'testing-teamwork': {
     title: 'ការតេស្ត និងការងារជាក្រុម',
     description: 'តេស្ត API ក្នុង Postman ពិនិត្យកូដតាម Git និងរៀបចំផែនការ sprint ជាមួយ Jira និង Figma។',
+  },
+};
+
+export const JOURNEY_KM: Record<string, Pick<JourneyItem, 'stage' | 'date' | 'title' | 'text'>> = {
+  start: {
+    stage: 'ចាប់ផ្តើម',
+    date: '2025',
+    title: 'ចូលរៀននៅ Passerelles Numériques Cambodia',
+    text: 'ចាប់ផ្តើមកម្មវិធីសិក្សាពីរឆ្នាំ ថ្នាក់បរិញ្ញាបត្ររង ផ្នែកសរសេរកម្មវិធីគេហទំព័រ។',
+  },
+  'term-1': {
+    stage: 'វគ្គ 1',
+    date: '2025',
+    title: 'មូលដ្ឋានគ្រឹះ',
+    text: 'តក្កវិជ្ជា ការរចនា UI និងជំនាញកុំព្យូទ័រមូលដ្ឋាន។',
+  },
+  'term-2': {
+    stage: 'វគ្គ 2',
+    date: 'តុលា 2025',
+    title: 'ការរចនាគេហទំព័រ និង Git',
+    text: 'រៀនក្បួនដោះស្រាយ និងការរចនាគេហទំព័រ ហើយបង្កើតហាងអនឡាញ Anime Shop។',
+  },
+  'term-3': {
+    stage: 'វគ្គ 3',
+    date: 'មករា 2026',
+    title: 'JavaScript, PHP និងមូលដ្ឋានទិន្នន័យ',
+    text: 'ដឹកនាំគម្រោងក្រុម Expense Tracker និងរៀនការគ្រប់គ្រងគម្រោង។',
+  },
+  vc1: {
+    stage: 'VC1',
+    date: 'មីនា – មេសា 2026',
+    title: 'ក្រុមហ៊ុននិម្មិតទី 1៖ Mr. Fixer',
+    text: 'បង្កើត និងតេស្ត QA វេទិកាកក់សេវាជួសជុលផ្ទះ ក្នុងក្រុម agile។',
+  },
+  'term-4': {
+    stage: 'វគ្គ 4',
+    date: '2026',
+    title: 'OOP, Laravel និង Vue',
+    text: 'ឈានទៅរកការសរសេរ backend បែប OOP និង frontend ប្រតិកម្ម។',
+  },
+  vc2: {
+    stage: 'VC2',
+    date: 'កក្កដា 2026',
+    title: 'ក្រុមហ៊ុននិម្មិតទី 2៖ Student Leave Management System',
+    text: 'បង្កើតប្រព័ន្ធស្នើសុំ និងអនុម័តច្បាប់ ជាមួយ Vue, Laravel និង REST APIs។',
+  },
+  'event-registration': {
+    stage: 'គម្រោង',
+    date: 'កញ្ញា 2026',
+    title: 'ដាក់ឱ្យប្រើប្រាស់ជាផ្លូវការ',
+    text: 'ដាក់ដំណើរការ Event Registration System ជាមួយការចុះវត្តមានតាម QR សម្រាប់ព្រឹត្តិការណ៍ពិត។',
+  },
+  internship: {
+    stage: 'កម្មសិក្សា',
+    date: 'បច្ចុប្បន្ន',
+    title: 'ធ្វើការនៅក្រុមហ៊ុនពិត',
+    text: 'ធ្វើការជាមួយក្រុមការងារអាជីព និងស្វែងរកការងារពេញម៉ោង។',
+  },
+  'state-exam': {
+    stage: 'ប្រឡងរដ្ឋ',
+    date: '2027',
+    title: 'ប្រឡងរដ្ឋបញ្ចប់ការសិក្សា',
+    text: 'OOP មូលដ្ឋានទិន្នន័យ ភាសាសរសេរកម្មវិធី និងភាសាអង់គ្លេស។',
+  },
+  finish: {
+    stage: 'បញ្ចប់',
+    date: '2027',
+    title: 'បញ្ចប់ការសិក្សា',
+    text: 'បញ្ចប់បរិញ្ញាបត្ររង ផ្នែកសរសេរកម្មវិធីគេហទំព័រ។',
   },
 };

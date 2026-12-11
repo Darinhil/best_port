@@ -28,6 +28,16 @@ export interface ServiceItem {
   relatedSkillIds: string[];
 }
 
+export interface JourneyItem {
+  id: string;
+  stage: string;
+  date: string;
+  title: string;
+  text: string;
+  skills: string[];
+  status: 'done' | 'current' | 'upcoming';
+}
+
 export const PROFILE = {
   brand: 'darinhil',
   name: 'Tha Darinhil',
@@ -236,5 +246,109 @@ export const SERVICES: ServiceItem[] = [
     title: 'Testing & Teamwork',
     description: 'API testing in Postman, Git code reviews, and sprint planning with Jira and Figma.',
     relatedSkillIds: ['postman', 'git', 'jira', 'figma'],
+  },
+];
+
+// Milestones follow the two-year PNC roadmap: four terms, two Virtual Company projects,
+// an internship, and the state exam
+export const JOURNEY: JourneyItem[] = [
+  {
+    id: 'start',
+    stage: 'Start',
+    date: '2025',
+    title: 'Joined Passerelles Numériques Cambodia',
+    text: 'Began a two-year Associate Degree in Web Programming.',
+    skills: [],
+    status: 'done',
+  },
+  {
+    id: 'term-1',
+    stage: 'Term 1',
+    date: '2025',
+    title: 'Foundations',
+    text: 'Logic, UI design, and computer basics.',
+    skills: ['Logic', 'UI Design'],
+    status: 'done',
+  },
+  {
+    id: 'term-2',
+    stage: 'Term 2',
+    date: 'Oct 2025',
+    title: 'Web design and Git',
+    text: 'Learned algorithms and web design, and built the Anime Shop storefront.',
+    skills: ['Algorithms', 'HTML & CSS', 'Git'],
+    status: 'done',
+  },
+  {
+    id: 'term-3',
+    stage: 'Term 3',
+    date: 'Jan 2026',
+    title: 'JavaScript, PHP, and databases',
+    text: 'Led the Expense Tracker team project and learned project management.',
+    skills: ['JavaScript', 'PHP', 'MySQL', 'Node.js'],
+    status: 'done',
+  },
+  {
+    id: 'vc1',
+    stage: 'VC1',
+    date: 'Mar – Apr 2026',
+    title: 'Virtual Company 1: Mr. Fixer',
+    text: 'Built and QA-tested a home repair booking platform in an agile team.',
+    skills: ['React.js', 'Node.js', 'MySQL', 'Redis'],
+    status: 'done',
+  },
+  {
+    id: 'term-4',
+    stage: 'Term 4',
+    date: '2026',
+    title: 'OOP, Laravel, and Vue',
+    text: 'Moved on to object-oriented backends and reactive frontends.',
+    skills: ['OOP', 'Laravel', 'Vue.js'],
+    status: 'done',
+  },
+  {
+    id: 'vc2',
+    stage: 'VC2',
+    date: 'Jul 2026',
+    title: 'Virtual Company 2: Student Leave Management System',
+    text: 'Built leave requests and approvals with Vue, Laravel, and REST APIs.',
+    skills: ['Vue.js', 'Laravel', 'MySQL'],
+    status: 'done',
+  },
+  {
+    id: 'event-registration',
+    stage: 'Project',
+    date: 'Sep 2026',
+    title: 'Shipped to production',
+    text: 'Launched the Event Registration System with QR check-in for real events.',
+    skills: ['Laravel', 'Vue.js'],
+    status: 'done',
+  },
+  {
+    id: 'internship',
+    stage: 'Internship',
+    date: 'Now',
+    title: 'Working in a real company',
+    text: 'Building with a professional team, and open to full-time roles.',
+    skills: [],
+    status: 'current',
+  },
+  {
+    id: 'state-exam',
+    stage: 'State Exam',
+    date: '2027',
+    title: 'Final state exam',
+    text: 'OOP, databases, programming languages, and English.',
+    skills: [],
+    status: 'upcoming',
+  },
+  {
+    id: 'finish',
+    stage: 'Finish',
+    date: '2027',
+    title: 'Graduate',
+    text: 'Complete the Associate Degree in Web Programming.',
+    skills: [],
+    status: 'upcoming',
   },
 ];

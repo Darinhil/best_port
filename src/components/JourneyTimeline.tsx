@@ -8,6 +8,7 @@ import {
   useSpring,
 } from 'motion/react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { usePortfolio } from '../i18n/usePortfolio';
 import { EDITORIAL_EASE, WordReveal } from './Reveal';
 
 const SNAKE_YELLOW = '#FFC61A';
@@ -16,8 +17,10 @@ const SNAKE_CENTER_X = 28;
 const SNAKE_AMPLITUDE = 11;
 const SNAKE_WAVELENGTH = 190;
 const BODY_WIDTH = 16;
-// How far past the last milestone the body runs, so the head rests just below "Today"
+// How far past the current milestone the body runs, so the head rests just below it
 const TAIL_TO_HEAD_EXTRA = 30;
+// Marker sits level with the stage pill on the first line of each milestone
+const MARKER_OFFSET_Y = 11;
 
 function snakeX(y: number): number {
   return SNAKE_CENTER_X + SNAKE_AMPLITUDE * Math.sin((y / SNAKE_WAVELENGTH) * Math.PI * 2);
@@ -38,8 +41,14 @@ interface TimelineLayout {
 
 export function JourneyTimeline() {
   const { t } = useLanguage();
+  const { journey: milestones } = usePortfolio();
   const shouldReduceMotion = useReducedMotion();
-  const milestones = t.about.journey;
+
+  // The snake crawls up to where I am now; later stages wait on the dotted trail
+  const currentIndex = Math.max(
+    0,
+    milestones.findIndex((milestone) => milestone.status === 'current')
+  );
 
   const listRef = useRef<HTMLOListElement>(null);
   const bodyPathRef = useRef<SVGPathElement>(null);
@@ -63,7 +72,7 @@ export function JourneyTimeline() {
       const items = Array.from(list.querySelectorAll<HTMLLIElement>(':scope > li'));
       setLayout({
         height: list.offsetHeight,
-        markerYs: items.map((item) => item.offsetTop + 9),
+        markerYs: items.map((item) => item.offsetTop + MARKER_OFFSET_Y),
       });
     };
     measure();
@@ -72,8 +81,10 @@ export function JourneyTimeline() {
     return () => observer.disconnect();
   }, [milestones]);
 
-  const endY = layout ? layout.markerYs[layout.markerYs.length - 1] + TAIL_TO_HEAD_EXTRA : 0;
-  const snakePath = layout ? buildSnakePath(endY) : '';
+  const snakeEndY = layout ? layout.markerYs[currentIndex] + TAIL_TO_HEAD_EXTRA : 0;
+  const trailEndY = layout ? layout.markerYs[layout.markerYs.length - 1] : 0;
+  const snakePath = layout ? buildSnakePath(snakeEndY) : '';
+  const trailPath = layout ? buildSnakePath(Math.max(trailEndY, snakeEndY)) : '';
 
   // Moves the head to the tip of the drawn body and turns it along the curve
   const placeHead = useCallback(
@@ -87,10 +98,12 @@ export function JourneyTimeline() {
       const behind = path.getPointAtLength(at - 1);
       const angle = (Math.atan2(point.y - behind.y, point.x - behind.x) * 180) / Math.PI - 90;
       head.setAttribute('transform', `translate(${point.x} ${point.y}) rotate(${angle})`);
-      const reached = layout.markerYs.filter((y) => y <= point.y + 4).length;
+      const reached = layout.markerYs
+        .slice(0, currentIndex + 1)
+        .filter((y) => y <= point.y + 4).length;
       setReachedCount((prev) => (prev === reached ? prev : reached));
     },
-    [layout]
+    [layout, currentIndex]
   );
 
   useMotionValueEvent(crawlProgress, 'change', (progress) => {
@@ -101,7 +114,7 @@ export function JourneyTimeline() {
     placeHead(shouldReduceMotion ? 1 : crawlProgress.get());
   }, [placeHead, snakePath, shouldReduceMotion, crawlProgress]);
 
-  const svgHeight = layout ? Math.max(layout.height, endY + 30) : 0;
+  const svgHeight = layout ? Math.max(layout.height, snakeEndY + 30) : 0;
   const region = { x: -40, y: -40, width: 136, height: svgHeight + 80 };
 
   return (
@@ -157,9 +170,9 @@ export function JourneyTimeline() {
               </mask>
             </defs>
 
-            {/* Dotted trail the snake has yet to cover */}
+            {/* Dotted trail through every stage, including the ones still ahead */}
             <path
-              d={snakePath}
+              d={trailPath}
               fill="none"
               stroke="#D4D4D4"
               strokeWidth="2"
@@ -239,11 +252,26 @@ export function JourneyTimeline() {
             </g>
 
             {layout.markerYs.map((y, index) => {
-              const isReached = index < reachedCount;
-              const isCurrent = index === layout.markerYs.length - 1;
               const cx = snakeX(y);
 
-              if (isCurrent && isReached) {
+              if (index > currentIndex) {
+                return (
+                  <circle
+                    key={index}
+                    cx={cx}
+                    cy={y}
+                    r="5.5"
+                    fill="#FAFAFA"
+                    stroke="#BDBDBD"
+                    strokeWidth="1.5"
+                    strokeDasharray="2 2.5"
+                  />
+                );
+              }
+
+              const isReached = index < reachedCount;
+
+              if (index === currentIndex && isReached) {
                 return (
                   <g key={index}>
                     <circle
@@ -296,24 +324,71 @@ export function JourneyTimeline() {
           </svg>
         )}
 
-        {milestones.map((milestone) => (
-          <motion.li
-            key={milestone.title}
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 24, filter: 'blur(6px)' }}
-            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            viewport={{ once: true, amount: 0.6 }}
-            transition={{ duration: 0.7, ease: EDITORIAL_EASE }}
-            className="relative pb-10 pl-16 last:pb-0"
-          >
-            <p className="font-mono text-xs tabular-nums text-neutral-400">{milestone.date}</p>
-            <h4 className="mt-1.5 font-display text-lg font-medium tracking-tight text-[#171717] sm:text-xl">
-              {milestone.title}
-            </h4>
-            <p className="mt-1 text-sm leading-relaxed text-[#525252] sm:text-[15px]">
-              {milestone.text}
-            </p>
-          </motion.li>
-        ))}
+        {milestones.map((milestone) => {
+          const isCurrent = milestone.status === 'current';
+          const isUpcoming = milestone.status === 'upcoming';
+
+          return (
+            <motion.li
+              key={milestone.id}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 24, filter: 'blur(6px)' }}
+              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              viewport={{ once: true, amount: 0.6 }}
+              transition={{ duration: 0.7, ease: EDITORIAL_EASE }}
+              className="relative pb-10 pl-16 last:pb-0"
+            >
+              <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                <span
+                  className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                    isCurrent
+                      ? 'bg-[#12B33F]/12 text-[#0E8A31]'
+                      : isUpcoming
+                        ? 'border border-dashed border-neutral-300 text-neutral-500'
+                        : 'bg-[#171717] text-white'
+                  }`}
+                >
+                  {milestone.stage}
+                </span>
+                <span
+                  className={`font-mono text-xs tabular-nums ${
+                    isCurrent ? 'font-medium text-[#0E8A31]' : 'text-neutral-400'
+                  }`}
+                >
+                  {milestone.date}
+                </span>
+                {isUpcoming && (
+                  <span className="text-[11px] font-medium text-neutral-400">· {t.about.journeyNext}</span>
+                )}
+              </p>
+              <h4
+                className={`mt-2 font-display text-lg font-medium tracking-tight sm:text-xl ${
+                  isUpcoming ? 'text-[#8A8A8A]' : 'text-[#171717]'
+                }`}
+              >
+                {milestone.title}
+              </h4>
+              <p
+                className={`mt-1 text-sm leading-relaxed sm:text-[15px] ${
+                  isUpcoming ? 'text-[#A3A3A3]' : 'text-[#525252]'
+                }`}
+              >
+                {milestone.text}
+              </p>
+              {milestone.skills.length > 0 && (
+                <ul className="mt-2.5 flex flex-wrap gap-1.5">
+                  {milestone.skills.map((skill) => (
+                    <li
+                      key={skill}
+                      className="rounded-full border border-neutral-200 bg-white px-2.5 py-0.5 text-[12px] font-medium text-[#525252]"
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </motion.li>
+          );
+        })}
       </ol>
     </div>
   );

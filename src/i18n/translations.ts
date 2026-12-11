@@ -80,43 +80,7 @@ const EN = {
       "I've shipped seven projects, solo and in teams. I led the Expense Tracker team and was both developer and QA tester on Mr. Fixer. I value clear communication, clean code, and delivering on time.",
     ],
     journeyHeading: 'My Journey',
-    journey: [
-      {
-        date: '2025',
-        title: 'Started at Passerelles Numériques Cambodia',
-        text: 'Began an Associate Degree in Web Programming.',
-      },
-      {
-        date: 'Oct 2025',
-        title: 'First storefront: Anime Shop',
-        text: 'Built a mobile-first shop with HTML, Tailwind CSS, and JavaScript.',
-      },
-      {
-        date: 'Jan 2026',
-        title: 'Led my first team',
-        text: 'Planned and shipped the Expense Tracker as team lead.',
-      },
-      {
-        date: 'Apr 2026',
-        title: 'Full stack, as a team',
-        text: 'Built and QA-tested Mr. Fixer with React, Node.js, MySQL, and Redis.',
-      },
-      {
-        date: 'Jul 2026',
-        title: 'Laravel and Vue in practice',
-        text: 'Delivered the Student Leave Management System with REST APIs.',
-      },
-      {
-        date: 'Sep 2026',
-        title: 'Shipped to production',
-        text: 'Launched the Event Registration System with QR check-in for real events.',
-      },
-      {
-        date: 'Today',
-        title: 'Open to full-time roles',
-        text: 'Ready to join a team as a web developer.',
-      },
-    ],
+    journeyNext: 'Up next',
   },
   contact: {
     headingStart: "Let's",
@@ -218,43 +182,7 @@ const KM: UiStrings = {
       'ខ្ញុំបានបញ្ចប់គម្រោងចំនួនប្រាំពីរ ទាំងធ្វើម្នាក់ឯង និងជាក្រុម។ ខ្ញុំបានដឹកនាំក្រុម Expense Tracker និងធ្វើជាទាំងអ្នកអភិវឌ្ឍន៍ និងអ្នកតេស្ត QA លើ Mr. Fixer។ ខ្ញុំឱ្យតម្លៃលើការប្រាស្រ័យទាក់ទងច្បាស់លាស់ កូដស្អាត និងការបញ្ចប់ការងារទាន់ពេល។',
     ],
     journeyHeading: 'ដំណើររបស់ខ្ញុំ',
-    journey: [
-      {
-        date: '2025',
-        title: 'ចាប់ផ្តើមនៅ Passerelles Numériques Cambodia',
-        text: 'ចាប់ផ្តើមសិក្សាថ្នាក់បរិញ្ញាបត្ររង ផ្នែកសរសេរកម្មវិធីគេហទំព័រ។',
-      },
-      {
-        date: 'តុលា 2025',
-        title: 'ហាងអនឡាញដំបូង៖ Anime Shop',
-        text: 'បង្កើតហាងអនឡាញដែលផ្តោតលើទូរស័ព្ទ ជាមួយ HTML, Tailwind CSS និង JavaScript។',
-      },
-      {
-        date: 'មករា 2026',
-        title: 'ដឹកនាំក្រុមលើកដំបូង',
-        text: 'រៀបចំផែនការ និងបញ្ចប់គម្រោង Expense Tracker ក្នុងនាមជាប្រធានក្រុម។',
-      },
-      {
-        date: 'មេសា 2026',
-        title: 'Full Stack ជាក្រុម',
-        text: 'បង្កើត និងតេស្ត QA លើ Mr. Fixer ជាមួយ React, Node.js, MySQL និង Redis។',
-      },
-      {
-        date: 'កក្កដា 2026',
-        title: 'Laravel និង Vue ក្នុងការអនុវត្តជាក់ស្តែង',
-        text: 'បញ្ចប់ Student Leave Management System ជាមួយ REST APIs។',
-      },
-      {
-        date: 'កញ្ញា 2026',
-        title: 'ដាក់ឱ្យប្រើប្រាស់ជាផ្លូវការ',
-        text: 'ដាក់ដំណើរការ Event Registration System ជាមួយការចុះវត្តមានតាម QR សម្រាប់ព្រឹត្តិការណ៍ពិត។',
-      },
-      {
-        date: 'បច្ចុប្បន្ន',
-        title: 'ស្វែងរកការងារពេញម៉ោង',
-        text: 'ត្រៀមខ្លួនចូលរួមជាមួយក្រុមការងារ ក្នុងនាមជាអ្នកអភិវឌ្ឍន៍គេហទំព័រ។',
-      },
-    ],
+    journeyNext: 'បន្ទាប់',
   },
   contact: {
     headingStart: 'តោះ',
