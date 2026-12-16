@@ -221,7 +221,132 @@
   animation: thruster-flicker 0.18s linear infinite;
 }
 
+/* Hero backdrop: the two light blobs wander slowly so the background feels alive */
+@keyframes hero-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-40px, 30px, 0) scale(1.08);
+  }
+}
+
+.animate-hero-drift {
+  animation: hero-drift 16s ease-in-out infinite;
+}
+
+.animate-hero-drift-alt {
+  animation: hero-drift 20s ease-in-out infinite reverse;
+}
+
+/* Hero mascot: a happy hop every few seconds, a gentle sway of the sign, and a blink */
+@keyframes mascot-hop {
+  0%, 82%, 100% {
+    transform: translateY(0);
+  }
+  86% {
+    transform: translateY(-12px);
+  }
+  90% {
+    transform: translateY(0);
+  }
+  93% {
+    transform: translateY(-5px);
+  }
+  96% {
+    transform: translateY(0);
+  }
+}
+
+.animate-mascot-hop {
+  animation: mascot-hop 5.5s ease-in-out 2s infinite;
+}
+
+@keyframes mascot-sway {
+  0%, 100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+.animate-mascot-sway {
+  transform-origin: 50% 100%;
+  animation: mascot-sway 3.2s ease-in-out infinite;
+}
+
+.animate-mascot-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: snake-blink 3.8s ease-in-out infinite;
+}
+
+/* Journey snake: a glint running toward the head, a tongue flick and a blink */
+@keyframes snake-glint {
+  from {
+    stroke-dashoffset: 174;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-snake-glint {
+  animation: snake-glint 2.6s linear infinite;
+}
+
+@keyframes snake-tongue {
+  0%, 78%, 100% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  82% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  86% {
+    transform: scaleY(0.55);
+  }
+  90% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0);
+    opacity: 1;
+  }
+}
+
+.animate-snake-tongue {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: snake-tongue 3.2s ease-in-out infinite;
+}
+
+@keyframes snake-blink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+.animate-snake-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: snake-blink 4.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .animate-hero-drift,
+  .animate-hero-drift-alt,
+  .animate-mascot-hop,
+  .animate-mascot-sway,
+  .animate-mascot-blink,
+  .animate-snake-glint,
+  .animate-snake-tongue,
+  .animate-snake-blink,
   .animate-thruster,
   .animate-hover-float,
   .animate-marquee,
@@ -229,6 +354,9 @@
   .animate-nav-dot-2,
   .animate-nav-dot-3 {
     animation: none;
+  }
+  .animate-snake-tongue {
+    opacity: 0;
   }
   html {
     scroll-behavior: auto;

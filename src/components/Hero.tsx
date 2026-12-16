@@ -2,6 +2,7 @@ import { type RefObject, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { usePortfolio } from '../i18n/usePortfolio';
+import { AvailabilityMascot } from './AvailabilityMascot';
 import { MagneticButton } from './MagneticButton';
 import { EDITORIAL_EASE, LineReveal } from './Reveal';
 
@@ -70,39 +71,47 @@ export function Hero({
   return (
     <section
       id="top"
-      className="mx-auto max-w-[1140px] px-6 pb-16 pt-28 sm:px-10 sm:pt-36 md:pb-24 md:pt-40"
+      className="relative isolate mx-auto max-w-[1140px] px-6 pb-16 pt-24 sm:px-10 sm:pt-28 md:pb-24 md:pt-32"
     >
+      {/* Full-bleed backdrop: a dot grid lit by the snake's blue and yellow, fading out before the tech strip */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 overflow-hidden [mask-image:linear-gradient(to_bottom,black_65%,transparent)]"
+      >
+        <div className="absolute inset-0 [background-image:radial-gradient(var(--color-line-strong)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,black_15%,transparent_75%)]" />
+        {/* Blue light behind the project cards, warm yellow behind the heading */}
+        <div className="animate-hero-drift absolute left-1/2 top-[8%] ml-[20px] h-[600px] w-[600px] rounded-full bg-[radial-gradient(circle,rgba(59,111,224,0.34)_0%,rgba(59,111,224,0.12)_45%,transparent_68%)] dark:bg-[radial-gradient(circle,rgba(59,111,224,0.32)_0%,rgba(59,111,224,0.1)_45%,transparent_68%)]" />
+        <div className="animate-hero-drift-alt absolute left-1/2 top-[4%] -ml-[640px] h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,rgba(255,198,26,0.34)_0%,rgba(255,198,26,0.1)_45%,transparent_68%)] dark:bg-[radial-gradient(circle,rgba(255,198,26,0.12)_0%,rgba(255,198,26,0.04)_45%,transparent_68%)]" />
+      </div>
+
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
         <motion.div
           style={shouldReduceMotion ? undefined : { y: introY, opacity: introOpacity }}
           className="flex flex-col items-start lg:col-span-6"
         >
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: baseDelay, ease: EDITORIAL_EASE }}
-            className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-line/80 bg-surface px-3.5 py-1.5 shadow-[0_2px_10px_rgba(0,0,0,0.04)]"
-          >
-            <span
-              aria-hidden="true"
-              className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#12B33F]/20"
+          {/* Same font size as the heading, so the mascot's em offsets track the letters it stands on */}
+          <div className="relative mt-[104px] text-[clamp(2.9rem,5.4vw,4.5rem)]">
+            {/* Bottom offset = how far below the heading's top edge the letter tops sit; Khmer's taller
+                line height and glyphs push them further down */}
+            <div
+              className="absolute bottom-[calc(100%-0.21em)] z-10 -translate-x-1/2 [&:lang(km)]:bottom-[calc(100%-0.45em)]"
+              style={{ left: 'max(1.5em, 96px)' }}
             >
-              <span className="h-2 w-2 rounded-full bg-[#12B33F]" />
-            </span>
-            <span className="text-xs font-medium text-ink">{profile.availability}</span>
-          </motion.div>
+              <AvailabilityMascot label={profile.availability} delay={baseDelay + 0.55} />
+            </div>
 
-          <h1
-            className="font-display text-[clamp(2.9rem,5.4vw,4.5rem)] font-medium leading-[0.95] tracking-[-0.03em]"
-            style={{ textWrap: 'balance' }}
-          >
-            <LineReveal delay={baseDelay + 0.06} className="text-muted">
-              {t.hero.headingLine1}
-            </LineReveal>
-            <LineReveal delay={baseDelay + 0.14} className="text-ink-soft">
-              {t.hero.headingLine2}
-            </LineReveal>
-          </h1>
+            <h1
+              className="font-display text-[clamp(2.9rem,5.4vw,4.5rem)] font-medium leading-[0.95] tracking-[-0.03em]"
+              style={{ textWrap: 'balance' }}
+            >
+              <LineReveal delay={baseDelay + 0.06} className="text-muted">
+                {t.hero.headingLine1}
+              </LineReveal>
+              <LineReveal delay={baseDelay + 0.14} className="text-ink-soft">
+                {t.hero.headingLine2}
+              </LineReveal>
+            </h1>
+          </div>
 
           <motion.p
             initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}

@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { useInView, useReducedMotion } from 'motion/react';
 import earthImage from '../assets/images/tools_globe_earth.webp';
+import earthMap from '../assets/images/tools_globe_earth_map.webp';
 import type { SkillItem } from '../data/portfolio';
+import { createEarthRenderer, type EarthRenderer } from '../utils/earthRenderer';
 import { SkillIcon } from './SkillIcon';
 
 // Radians per frame (~60fps) the globe turns on its own
@@ -10,6 +12,8 @@ const AUTO_SPIN = 0.0035;
 const DRAG_SPEED = 0.006;
 // Tilt limits so the globe can't be flipped upside down
 const MAX_TILT = 1.1;
+// Earth diameter as a share of the stage (matches the h/w-[56%] classes)
+const EARTH_SCALE = 0.56;
 
 interface Point {
   x: number;
@@ -42,9 +46,13 @@ export function ToolGlobe({ skills, areaLabel, dragHint }: ToolGlobeProps) {
   const shouldReduceMotion = useReducedMotion();
   const stageRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const earthRef = useRef<EarthRenderer | null>(null);
   const isInView = useInView(stageRef);
+  const isNear = useInView(stageRef, { once: true, margin: '400px' });
   const [size, setSize] = useState(520);
   const [activeTool, setActiveTool] = useState<SkillItem | null>(null);
+  const [earthReady, setEarthReady] = useState(false);
 
   const points = useMemo(() => spherePoints(skills.length), [skills.length]);
   const rotation = useRef({ x: -0.35, y: 0 });
@@ -62,10 +70,43 @@ export function ToolGlobe({ skills, areaLabel, dragHint }: ToolGlobeProps) {
     return () => observer.disconnect();
   }, []);
 
+  // Fetch the world map once the section is close, then swap the still picture for the live globe.
+  // Without WebGL the still picture simply stays.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!isNear || !canvas) return;
+    let cancelled = false;
+    let renderer: EarthRenderer | null = null;
+    const map = new Image();
+    map.src = earthMap;
+    map
+      .decode()
+      .then(() => {
+        if (cancelled) return;
+        renderer = createEarthRenderer(canvas, map);
+        if (!renderer) return;
+        earthRef.current = renderer;
+        setEarthReady(true);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+      earthRef.current = null;
+      renderer?.dispose();
+    };
+  }, [isNear]);
+
   useEffect(() => {
     const autoSpin = shouldReduceMotion ? 0 : AUTO_SPIN;
     const orbit = size * 0.42;
     const center = size / 2;
+
+    const canvas = canvasRef.current;
+    if (canvas) {
+      const pixels = Math.round(size * EARTH_SCALE * Math.min(window.devicePixelRatio || 1, 2));
+      canvas.width = pixels;
+      canvas.height = pixels;
+    }
 
     const layout = () => {
       const { x: rx, y: ry } = rotation.current;
@@ -89,6 +130,7 @@ export function ToolGlobe({ skills, areaLabel, dragHint }: ToolGlobeProps) {
         el.style.zIndex = String(z2 > 0 ? 20 + Math.round(depth * 20) : Math.round(depth * 9));
         el.style.pointerEvents = z2 > -0.15 ? 'auto' : 'none';
       });
+      earthRef.current?.draw(rx, ry);
     };
 
     layout();
@@ -111,7 +153,7 @@ export function ToolGlobe({ skills, areaLabel, dragHint }: ToolGlobeProps) {
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [isInView, points, size, shouldReduceMotion]);
+  }, [isInView, points, size, shouldReduceMotion, earthReady]);
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     drag.current = { x: event.clientX, y: event.clientY };
@@ -153,7 +195,17 @@ export function ToolGlobe({ skills, areaLabel, dragHint }: ToolGlobeProps) {
           draggable={false}
           loading="lazy"
           decoding="async"
-          className="pointer-events-none absolute left-1/2 top-1/2 z-10 h-[56%] w-[56%] -translate-x-1/2 -translate-y-1/2 select-none drop-shadow-[0_20px_40px_rgba(14,116,144,0.35)]"
+          className={`pointer-events-none absolute left-1/2 top-1/2 z-10 h-[56%] w-[56%] -translate-x-1/2 -translate-y-1/2 select-none drop-shadow-[0_20px_40px_rgba(14,116,144,0.35)] transition-opacity duration-700 ${
+            earthReady ? 'opacity-0' : 'opacity-100'
+          }`}
+        />
+        {/* Live, spinning Earth drawn with WebGL; turns with the icons and follows drags */}
+        <canvas
+          ref={canvasRef}
+          aria-hidden="true"
+          className={`pointer-events-none absolute left-1/2 top-1/2 z-10 h-[56%] w-[56%] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_20px_40px_rgba(14,116,144,0.35)] transition-opacity duration-700 ${
+            earthReady ? 'opacity-100' : 'opacity-0'
+          }`}
         />
 
         <ul className="absolute inset-0 left-0 top-0">

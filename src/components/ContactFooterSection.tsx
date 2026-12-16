@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { usePortfolio } from '../i18n/usePortfolio';
 import { validateContactForm, type ContactFormInput } from '../utils/portfolioLogic';
+import footerBackdrop from '../assets/images/footer_captain_america.webp';
 import { BackToTopHero } from './BackToTopHero';
 import { FooterHammer } from './FooterHammer';
 import { MagneticButton } from './MagneticButton';
@@ -66,8 +67,21 @@ export function ContactFooterSection() {
   return (
     <footer
       id="contact"
-      className="scroll-mt-20 bg-[#080808] pt-28 text-[#FAFAFA] md:pt-32"
+      className="relative isolate scroll-mt-20 overflow-hidden bg-[#080808] pt-28 text-[#FAFAFA] md:pt-32"
     >
+      {/* Backdrop photo, darkened and faded at the edges so the copy and form stay legible */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <img
+          src={footerBackdrop}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover object-[30%_center] opacity-60"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/70 via-[#080808]/40 to-[#080808]/80" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#080808] via-transparent to-[#080808]" />
+      </div>
+
       <div className="mx-auto max-w-[1060px] px-6 sm:px-10">
         <ScrollReveal className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
@@ -99,7 +113,7 @@ export function ContactFooterSection() {
 
             <div className="mt-10 space-y-7 border-t border-neutral-800 pt-8">
               <div>
-                <p className="text-xs text-neutral-500">{t.contact.email}</p>
+                <p className="text-xs text-neutral-400">{t.contact.email}</p>
                 <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-2">
                   <a
                     href={`mailto:${profile.email}`}
@@ -129,7 +143,7 @@ export function ContactFooterSection() {
 
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div>
-                  <p className="text-xs text-neutral-500">{t.contact.phone}</p>
+                  <p className="text-xs text-neutral-400">{t.contact.phone}</p>
                   <a
                     href={`tel:${profile.phone.replace(/[^+\d]/g, '')}`}
                     className="mt-1.5 inline-block text-sm font-medium text-white transition-colors hover:text-neutral-300"
@@ -139,7 +153,7 @@ export function ContactFooterSection() {
                 </div>
 
                 <div>
-                  <p className="text-xs text-neutral-500">{t.contact.links}</p>
+                  <p className="text-xs text-neutral-400">{t.contact.links}</p>
                   <div className="mt-1.5 flex flex-wrap items-center gap-5 text-sm font-medium">
                     <a
                       href={profile.githubUrl}
@@ -171,7 +185,7 @@ export function ContactFooterSection() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-2xl border border-neutral-800 bg-[#121212] p-6 sm:p-8"
+              className="rounded-2xl border border-neutral-800 bg-[#121212]/85 p-6 backdrop-blur-md sm:p-8"
             >
               <h3 className="font-display text-xl font-medium tracking-tight text-white">
                 {t.contact.formTitle}
