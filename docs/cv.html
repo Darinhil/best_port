@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tha Darinhil – Junior Web Developer CV</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #1B2533;
+    --body: #333C48;
+    --muted: #5D6875;
+    --accent: #2D6DA3;
+    --rule: #C9D6E3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #FFFFFF; }
+  body {
+    width: 210mm;
+    padding: 9mm 14mm 6mm;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 9.1pt;
+    line-height: 1.36;
+    color: var(--body);
+  }
+  a { color: inherit; text-decoration: none; }
+
+  header { text-align: center; }
+  h1 { font-size: 21pt; letter-spacing: 0.04em; color: var(--ink); line-height: 1.1; }
+  .title { margin-top: 2pt; font-size: 11pt; font-weight: 600; letter-spacing: 0.08em; color: var(--accent); }
+  .contact { margin-top: 3pt; color: var(--muted); font-size: 9pt; }
+  .contact span + span::before { content: "·"; margin: 0 6pt; color: var(--rule); }
+
+  h2 {
+    margin-top: 8pt;
+    padding-bottom: 1.5pt;
+    border-bottom: 1.2pt solid var(--rule);
+    font-size: 10.5pt;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+
+  .summary { margin-top: 5pt; }
+
+  .skills { margin-top: 5pt; display: grid; grid-template-columns: 34mm 1fr; row-gap: 2pt; }
+  .skills dt { font-weight: 600; color: var(--ink); }
+
+  .entry { margin-top: 5pt; break-inside: avoid; }
+  .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
+  .entry-title { font-weight: 700; color: var(--ink); font-size: 10pt; }
+  .entry-title .role { font-weight: 400; color: var(--body); }
+  .date { white-space: nowrap; color: var(--muted); font-style: italic; }
+  .meta { color: var(--muted); font-size: 8.8pt; }
+  .meta a { color: var(--accent); }
+  ul { margin-top: 2pt; padding-left: 12pt; }
+  li { margin-top: 1pt; }
+  li::marker { color: var(--accent); }
+</style>
+</head>
+<body>
+  <header>
+    <h1>THA DARINHIL</h1>
+    <p class="title">JUNIOR WEB DEVELOPER</p>
+    <p class="contact">
+      <span>Phnom Penh, Cambodia</span><span>+855 96 889 3342</span><span><a href="mailto:thadarinhil@gmail.com">thadarinhil@gmail.com</a></span>
+    </p>
+    <p class="contact">
+      <span><a href="https://tha-darinhil.vercel.app">tha-darinhil.vercel.app</a></span><span><a href="https://github.com/Darinhil">github.com/Darinhil</a></span><span><a href="https://www.linkedin.com/in/darinhil-tha-55aa6a3a0/">linkedin.com/in/darinhil-tha-55aa6a3a0</a></span>
+    </p>
+  </header>
+
+  <h2>SUMMARY</h2>
+  <p class="summary">
+    Junior web developer completing an Associate Degree in Web Programming at Passerelles Numériques Cambodia, now interning at
+    Live &amp; Learn Cambodia on an event registration system that runs in production. I build full-stack features with Vue.js, React,
+    Laravel, and Node.js, from REST APIs and MySQL databases to responsive interfaces. I have shipped six projects, led two student
+    teams, and worked in agile teams using Jira and Git. Looking for a full-time junior web developer role.
+  </p>
+
+  <h2>TECHNICAL SKILLS</h2>
+  <dl class="skills">
+    <dt>Languages</dt><dd>JavaScript, TypeScript, PHP, HTML5, CSS3, SQL</dd>
+    <dt>Frontend</dt><dd>Vue.js, React, Tailwind CSS, responsive design</dd>
+    <dt>Backend</dt><dd>Laravel, Node.js, Express, REST APIs</dd>
+    <dt>Databases</dt><dd>MySQL, Redis</dd>
+    <dt>Tools &amp; deployment</dt><dd>Git, GitHub, Postman, Jira, Figma, VS Code, Linux, Nginx, Docker, AWS EC2</dd>
+  </dl>
+
+  <h2>EXPERIENCE</h2>
+  <div class="entry">
+    <div class="entry-head">
+      <p class="entry-title">IT Intern <span class="role">— Live &amp; Learn Cambodia, Phnom Penh</span></p>
+      <p class="date">Sep 2026 – Present</p>
+    </div>
+    <p class="meta">Laravel 12, Vue 3, MySQL, Tailwind CSS · <a href="https://event.livelearncambodia.org/">event.livelearncambodia.org</a></p>
+    <ul>
+      <li>Build and maintain the organization’s Event Registration System, which is live and used for real events.</li>
+      <li>Develop participant registration, personal QR passes, daily QR check-in, and attendance reporting for staff.</li>
+      <li>Implement role-based staff access: master admins see every event, other staff only the events they created.</li>
+      <li>Add rate limiting to sign-in, sign-up, and password changes, and write feature tests for authentication, registration, and check-in.</li>
+      <li>Test features, fix bugs, and improve existing functionality together with the development team.</li>
+    </ul>
+  </div>
+
+  <h2>PROJECTS</h2>
+  <div class="entry">
+    <div class="entry-head">
+      <p class="entry-title">Student Leave Management System <span class="role">— Full Stack Developer, Virtual Company 2 (PNC)</span></p>
+      <p class="date">Jul 2026</p>
+    </div>
+    <p class="meta">Vue.js, Laravel, MySQL, REST API</p>
+    <ul>
+      <li>Built CRUD workflows for student leave requests and configurable leave types.</li>
+      <li>Designed REST APIs to create, update, filter, and retrieve leave records.</li>
+      <li>Created responsive pages for submitting requests and tracking leave history.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <p class="entry-title">Mr. Fixer <span class="role">— Full Stack Developer &amp; QA Tester, Virtual Company 1 (PNC)</span></p>
+      <p class="date">Mar – Apr 2026</p>
+    </div>
+    <p class="meta">React, Node.js, MySQL, Redis · <a href="https://github.com/sokkeang168861-debug/VC1_Mr.Fixer">GitHub</a></p>
+    <ul>
+      <li>Built booking features for a home-repair platform covering plumbing, electrical, cleaning, and maintenance services.</li>
+      <li>Tested features and API responses with Postman, catching edge cases before release.</li>
+      <li>Worked in Jira sprints with Figma specs and a shared Git and GitHub workflow.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <p class="entry-title">UI/UX Masterclass Notes <span class="role">— Frontend Developer</span></p>
+      <p class="date">Jul 2026</p>
+    </div>
+    <p class="meta">React, TypeScript, Tailwind CSS, Motion · <a href="https://ui-ux-notes-darinhilhachi.vercel.app">Live demo</a></p>
+    <ul>
+      <li>Built an interactive A–Z UI/UX course with nine lessons, playable design widgets, and a mastery progress bar.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <p class="entry-title">Expense Tracker <span class="role">— Team Lead &amp; Frontend Developer</span></p>
+      <p class="date">Jan 2026</p>
+    </div>
+    <p class="meta">HTML5, CSS3, JavaScript · <a href="https://expense-tracker-indol-five-84.vercel.app/pages/login.html">Live demo</a></p>
+    <ul>
+      <li>Led a student team from planning to delivery: scoped milestones, split tasks, and kept an organized Git workflow.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <p class="entry-title">Anime Shop <span class="role">— Frontend Developer</span></p>
+      <p class="date">Oct 2025</p>
+    </div>
+    <p class="meta">HTML5, CSS3, Tailwind CSS, JavaScript · <a href="https://web-design-project-alpha.vercel.app">Live demo</a></p>
+    <ul>
+      <li>Built a mobile-first storefront with a slide-out cart, running total, toast notifications, and a remembered dark mode.</li>
+    </ul>
+  </div>
+
+  <h2>EDUCATION</h2>
+  <div class="entry">
+    <div class="entry-head">
+      <p class="entry-title">Associate Degree in Web Programming <span class="role">— Passerelles Numériques Cambodia</span></p>
+      <p class="date">2025 – 2027 (expected)</p>
+    </div>
+    <p class="meta">Coursework: algorithms, web design, JavaScript, PHP, databases, OOP, Laravel, Vue.js, project management</p>
+  </div>
+
+  <h2>LANGUAGES</h2>
+  <p class="summary">Khmer (native) · English (pre-intermediate)</p>
+</body>
+</html>

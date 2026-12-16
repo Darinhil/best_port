@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
-import { PROFILE } from '../data/portfolio';
 
 export function CustomCursor() {
   const shouldReduceMotion = useReducedMotion();
@@ -41,43 +40,24 @@ export function CustomCursor() {
     };
   }, [cursorX, cursorY, shouldReduceMotion]);
 
-  if (!isEnabled || !isVisible) return null;
-
-  const isExpanded = Boolean(cursorLabel);
+  // Only shows up as a label bubble over things marked with data-cursor; the normal pointer does the rest
+  if (!isEnabled || !isVisible || !cursorLabel) return null;
 
   return (
     <motion.div
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-50 hidden md:flex items-center justify-center rounded-full"
+      className="pointer-events-none fixed left-0 top-0 z-50 hidden h-[74px] w-[74px] items-center justify-center rounded-full bg-white shadow-[0_10px_30px_rgba(0,0,0,0.22)] md:flex"
       style={{
         x: smoothX,
         y: smoothY,
         translateX: '-50%',
         translateY: '-50%',
       }}
-      animate={{
-        width: isExpanded ? 74 : 34,
-        height: isExpanded ? 74 : 34,
-        // Avatar trails just below-right of the pointer so it never covers what is being pointed at
-        marginLeft: isExpanded ? 0 : 26,
-        marginTop: isExpanded ? 0 : 26,
-        backgroundColor: '#FFFFFF',
-        boxShadow: isExpanded ? '0 10px 30px rgba(0,0,0,0.22)' : '0 6px 16px rgba(0,0,0,0.18)',
-      }}
+      initial={{ scale: 0.4, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
     >
-      {cursorLabel ? (
-        <span className="font-display text-[11px] font-medium tracking-tight text-[#171717]">
-          {cursorLabel}
-        </span>
-      ) : (
-        <img
-          src={PROFILE.logoImage}
-          alt=""
-          draggable={false}
-          className="h-full w-full rounded-full object-cover ring-2 ring-white"
-        />
-      )}
+      <span className="font-display text-[11px] font-medium tracking-tight text-[#171717]">{cursorLabel}</span>
     </motion.div>
   );
 }

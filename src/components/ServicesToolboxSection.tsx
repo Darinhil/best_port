@@ -1,6 +1,5 @@
 import { useState, type CSSProperties, type MouseEvent } from 'react';
 import {
-  Briefcase,
   Database,
   Globe2,
   LayoutGrid,
@@ -31,7 +30,6 @@ const AREA_STYLE: Record<SkillItem['category'], { icon: LucideIcon; accent: stri
   Design: { icon: PenTool, accent: '#EC4899' },
   Management: { icon: SquareKanban, accent: '#6366F1' },
   AI: { icon: Sparkles, accent: '#A855F7' },
-  Productivity: { icon: Briefcase, accent: '#14B8A6' },
 };
 
 // Card rises in, then its tool chips ripple in one after another
@@ -131,8 +129,10 @@ export function ServicesToolboxSection() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
           >
-            <StaggerGroup stagger={0.08} className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 md:mt-14">
-              {services.map((service) => {
+            {/* Six tracks on large screens: three cards a row, and when the last row has only two they share it */}
+            <StaggerGroup stagger={0.08} className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6 md:mt-14">
+              {services.map((service, index) => {
+                const inShortLastRow = services.length % 3 === 2 && index >= services.length - 2;
                 const { icon: AreaIcon, accent } = AREA_STYLE[service.category];
                 const cardStyle = {
                   '--accent': accent,
@@ -146,7 +146,7 @@ export function ServicesToolboxSection() {
                     variants={CARD_VARIANTS}
                     onMouseMove={moveSpotlight}
                     style={cardStyle}
-                    className="group relative overflow-hidden rounded-2xl border border-line bg-surface/90 p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:border-[var(--accent-border)] hover:shadow-[0_20px_44px_rgba(0,0,0,0.09)]"
+                    className={`group relative overflow-hidden rounded-2xl border border-line bg-surface/90 p-6 ${inShortLastRow ? 'lg:col-span-3' : 'lg:col-span-2'} shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:border-[var(--accent-border)] hover:shadow-[0_20px_44px_rgba(0,0,0,0.09)]`}
                   >
                     {/* Spotlight in the card's accent, following the pointer */}
                     <div

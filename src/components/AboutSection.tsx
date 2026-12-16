@@ -133,7 +133,7 @@ export function AboutSection() {
                       decoding="async"
                       alt={profile.heroImageAlt}
                       referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover object-top"
+                      className="h-full w-full object-cover object-[50%_68%]"
                     />
                   </div>
                 </div>

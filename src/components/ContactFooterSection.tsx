@@ -1,15 +1,20 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Check, Copy } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Loader2 } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { usePortfolio } from '../i18n/usePortfolio';
 import { validateContactForm, type ContactFormInput } from '../utils/portfolioLogic';
 import footerBackdrop from '../assets/images/footer_captain_america.webp';
+import { MascotFigure, useMascotFlip } from './AvailabilityMascot';
 import { BackToTopHero } from './BackToTopHero';
-import { FooterHammer } from './FooterHammer';
 import { MagneticButton } from './MagneticButton';
 import { EDITORIAL_EASE, ScrollReveal } from './Reveal';
 import { SocialPortal } from './SocialPortal';
+
+// Formspree form id (from VITE_FORMSPREE_ID); without one the form falls back to the visitor's email app
+const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_ID as string | undefined;
+
+type SubmitStatus = 'idle' | 'sending' | 'sent' | 'mailto' | 'error';
 
 export function ContactFooterSection() {
   const shouldReduceMotion = useReducedMotion();
@@ -25,7 +30,8 @@ export function ContactFooterSection() {
     message: '',
   });
   const [errors, setErrors] = useState<Partial<Record<keyof ContactFormInput, string>>>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<SubmitStatus>('idle');
+  const [mascotRef, flipMascot] = useMascotFlip();
 
   useEffect(() => {
     if (shouldReduceMotion) return;
@@ -45,23 +51,48 @@ export function ContactFooterSection() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (status === 'sending') return;
     const validation = validateContactForm(formData);
     if (!validation.isValid) {
       setErrors(validation.errors);
-      setSubmitted(false);
+      setStatus('idle');
       return;
     }
     setErrors({});
 
-    // No backend: hand the message to the visitor's email app, addressed to me
-    const subject = `Portfolio inquiry from ${formData.name.trim()}`;
-    const body = `${formData.message.trim()}\n\n— ${formData.name.trim()} (${formData.email.trim()})`;
-    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
+    const subject = `Portfolio inquiry from ${name}`;
 
-    setSubmitted(true);
-    setFormData({ name: '', email: '', message: '' });
+    const succeed = (next: SubmitStatus) => {
+      setStatus(next);
+      setFormData({ name: '', email: '', message: '' });
+      flipMascot();
+    };
+
+    if (!FORMSPREE_ID) {
+      // No form service configured: hand the message to the visitor's email app, addressed to me
+      const body = `${message}\n\n— ${name} (${email})`;
+      window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      succeed('mailto');
+      return;
+    }
+
+    setStatus('sending');
+    try {
+      const response = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ name, email, message, _subject: subject }),
+      });
+      if (!response.ok) throw new Error(`Formspree responded ${response.status}`);
+      succeed('sent');
+    } catch {
+      setStatus('error');
+    }
   };
 
   return (
@@ -181,7 +212,13 @@ export function ContactFooterSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="relative lg:col-span-6">
+            {/* The mascot stands on the form, waving; it flips when a message goes out (or when clicked) */}
+            <div className="absolute bottom-full right-6 z-10 sm:right-10">
+              <div ref={mascotRef} onClick={flipMascot} data-cursor={t.hero.mascotCursor} className="cursor-pointer">
+                <MascotFigure pose="wave" height={84} className="text-neutral-500" />
+              </div>
+            </div>
             <form
               onSubmit={handleSubmit}
               noValidate
@@ -264,20 +301,27 @@ export function ContactFooterSection() {
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                   <MagneticButton
                     type="submit"
-                    className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-medium text-[#171717] whitespace-nowrap transition-colors hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    disabled={status === 'sending'}
+                    className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-medium text-[#171717] whitespace-nowrap transition-colors hover:bg-neutral-200 disabled:cursor-wait disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
-                    <span>{t.contact.submit}</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    {status === 'sending' ? (
+                      <>
+                        <span>{t.contact.sending}</span>
+                        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      </>
+                    ) : (
+                      <>
+                        <span>{t.contact.submit}</span>
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </>
+                    )}
                   </MagneticButton>
 
-                  {submitted && (
-                    <p
-                      role="status"
-                      className="text-xs font-medium text-emerald-400"
-                    >
-                      {t.contact.submitted}
-                    </p>
-                  )}
+                  <p role="status" aria-live="polite" className="text-xs font-medium">
+                    {status === 'sent' && <span className="text-emerald-400">{t.contact.sent}</span>}
+                    {status === 'mailto' && <span className="text-emerald-400">{t.contact.submitted}</span>}
+                    {status === 'error' && <span className="text-rose-400">{t.contact.sendFailed(profile.email)}</span>}
+                  </p>
                 </div>
               </div>
             </form>
@@ -286,10 +330,7 @@ export function ContactFooterSection() {
 
         {/* Three columns so the portal stays dead center whatever the side widths */}
         <div className="mt-20 flex flex-col items-center gap-6 border-t border-neutral-900 py-8 text-xs text-neutral-500 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-4">
-          <div className="flex items-center gap-4 sm:justify-self-start">
-            <FooterHammer />
-            <span>© 2026 {profile.name}</span>
-          </div>
+          <span className="sm:justify-self-start">© 2026 {profile.name}</span>
 
           <SocialPortal
             label={t.contact.socialLabel}

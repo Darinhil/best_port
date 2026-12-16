@@ -20,70 +20,6 @@
   --font-display: "Switzer", "Plus Jakarta Sans", "Noto Sans Khmer", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: "Plus Jakarta Sans", "Switzer", "Noto Sans Khmer", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-
-  /* Footer hammer: registered as theme animations so group-hover: variants work */
-  --animate-hammer-rumble: hammer-rumble 0.45s ease-in-out infinite;
-  --animate-lightning: lightning-flicker 0.6s steps(1, end) infinite;
-  --animate-lightning-idle: lightning-idle 5s linear infinite;
-
-  /* Tries to lift, can't: a quick wobble pivoting on the hammer head */
-  @keyframes hammer-rumble {
-    0%, 100% {
-      transform: rotate(0deg);
-    }
-    20% {
-      transform: rotate(-2.5deg);
-    }
-    40% {
-      transform: rotate(2deg);
-    }
-    60% {
-      transform: rotate(-1.5deg);
-    }
-    80% {
-      transform: rotate(1deg);
-    }
-  }
-
-  @keyframes lightning-flicker {
-    0%, 100% {
-      opacity: 0;
-    }
-    10% {
-      opacity: 1;
-    }
-    20% {
-      opacity: 0.2;
-    }
-    30% {
-      opacity: 1;
-    }
-    45% {
-      opacity: 0;
-    }
-    60% {
-      opacity: 0.9;
-    }
-    70% {
-      opacity: 0;
-    }
-  }
-
-  /* Mostly dark, with one brief crackle near the end of each cycle */
-  @keyframes lightning-idle {
-    0%, 90%, 100% {
-      opacity: 0;
-    }
-    92% {
-      opacity: 1;
-    }
-    94% {
-      opacity: 0.2;
-    }
-    96% {
-      opacity: 0.9;
-    }
-  }
 }
 
 .dark {
@@ -276,6 +212,25 @@
   animation: mascot-sway 3.2s ease-in-out infinite;
 }
 
+/* A couple of quick waves, then a rest; pivots at the shoulder (viewBox units) */
+@keyframes mascot-wave {
+  0%, 60%, 100% {
+    transform: rotate(0deg);
+  }
+  12%, 36% {
+    transform: rotate(-16deg);
+  }
+  24%, 48% {
+    transform: rotate(10deg);
+  }
+}
+
+.animate-mascot-wave {
+  transform-box: view-box;
+  transform-origin: 44px 51px;
+  animation: mascot-wave 2.4s ease-in-out infinite;
+}
+
 .animate-mascot-blink {
   transform-box: fill-box;
   transform-origin: center;
@@ -343,6 +298,7 @@
   .animate-hero-drift-alt,
   .animate-mascot-hop,
   .animate-mascot-sway,
+  .animate-mascot-wave,
   .animate-mascot-blink,
   .animate-snake-glint,
   .animate-snake-tongue,

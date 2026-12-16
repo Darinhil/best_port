@@ -1,4 +1,5 @@
 import { type RefObject, useState } from 'react';
+import { Download, Send } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { usePortfolio } from '../i18n/usePortfolio';
@@ -97,7 +98,11 @@ export function Hero({
               className="absolute bottom-[calc(100%-0.21em)] z-10 -translate-x-1/2 [&:lang(km)]:bottom-[calc(100%-0.45em)]"
               style={{ left: 'max(1.5em, 96px)' }}
             >
-              <AvailabilityMascot label={profile.availability} delay={baseDelay + 0.55} />
+              <AvailabilityMascot
+                label={profile.availability}
+                cursorLabel={t.hero.mascotCursor}
+                delay={baseDelay + 0.55}
+              />
             </div>
 
             <h1
@@ -144,16 +149,28 @@ export function Hero({
               onClick={() => scrollTo('#contact')}
               className="group inline-flex min-h-[52px] items-center gap-3 rounded-full bg-gradient-to-b from-[#2A2A2A] via-[#171717] to-[#0A0A0A] dark:from-white dark:via-[#EDEDED] dark:to-[#D4D4D4] p-1.5 pr-6 text-sm font-medium text-page whitespace-nowrap shrink-0 shadow-[0_12px_28px_rgba(0,0,0,0.22),inset_0_1px_1px_rgba(255,255,255,0.2)] transition-transform duration-200 hover:scale-[1.01] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
-              <span className="h-9 w-9 overflow-hidden rounded-full bg-neutral-800 ring-1 ring-white/15">
-                <img
-                  src={profile.logoImage}
-                  alt=""
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover object-top"
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/15 dark:bg-black/5 dark:ring-black/10">
+                <Send
+                  className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
                 />
               </span>
               <span>{t.hero.cta}</span>
             </MagneticButton>
+
+            {profile.cvUrl && (
+              <a
+                href={profile.cvUrl}
+                download
+                className="group inline-flex min-h-[52px] items-center gap-2 rounded-full border border-line-strong bg-surface/70 px-5 text-sm font-medium text-ink transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              >
+                <Download
+                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5"
+                  aria-hidden="true"
+                />
+                <span>{t.hero.downloadCv}</span>
+              </a>
+            )}
           </motion.div>
         </motion.div>
 

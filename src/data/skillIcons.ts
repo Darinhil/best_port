@@ -3,16 +3,12 @@ import {
   Braces,
   Cloud,
   Code,
-  FileSpreadsheet,
-  FileText,
   Globe,
   ImageIcon,
   Package,
   Palette,
-  Presentation,
   Shapes,
   ShieldCheck,
-  Sparkles,
   type LucideIcon,
 } from 'lucide-react';
 import {
@@ -26,9 +22,6 @@ import {
   siGithub,
   siGithubcopilot,
   siGitlab,
-  siGoogledocs,
-  siGooglegemini,
-  siGooglesheets,
   siHtml5,
   siJavascript,
   siJira,
@@ -89,10 +82,7 @@ export const SKILL_ICONS: Record<string, SimpleIcon> = {
   jira: siJira,
   trello: siTrello,
   notion: siNotion,
-  gemini: siGooglegemini,
   copilot: siGithubcopilot,
-  'google-docs': siGoogledocs,
-  'google-sheets': siGooglesheets,
 };
 
 // Tools with no usable brand logo (several were removed from simple-icons at the brand
@@ -109,10 +99,6 @@ export const SKILL_FALLBACK_ICONS: Record<string, { icon: LucideIcon; color: str
   photoshop: { icon: ImageIcon, color: '#31A8FF' },
   figjam: { icon: Shapes, color: '#A259FF' },
   chatgpt: { icon: Bot, color: '#10A37F' },
-  'ai-studio': { icon: Sparkles, color: '#4285F4' },
-  word: { icon: FileText, color: '#2B579A' },
-  excel: { icon: FileSpreadsheet, color: '#217346' },
-  powerpoint: { icon: Presentation, color: '#D24726' },
 };
 
 /** Brand color for hover/active icons; near-black brands (GitHub) use the theme ink so they show in dark mode. */

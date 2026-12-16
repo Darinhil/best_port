@@ -11,7 +11,7 @@ export const PROFILE_KM = {
     'ខ្ញុំបង្កើតចំណុចប្រទាក់ស្អាត REST APIs ដែលអាចទុកចិត្តបាន និងកម្មវិធីគេហទំព័រ Full Stack ដែលដោះស្រាយបញ្ហាពិតៗ។',
   educationDegree: 'បរិញ្ញាបត្ររង ផ្នែកសរសេរកម្មវិធីគេហទំព័រ',
   educationPeriod: '2025 – បច្ចុប្បន្ន',
-  heroImageAlt: 'រូបថតរបស់ Tha Darinhil អ្នកអភិវឌ្ឍន៍គេហទំព័រនៅភ្នំពេញ កម្ពុជា',
+  heroImageAlt: 'Tha Darinhil ឈរនៅមុខរូបចម្លាក់ថ្មបុរាណខ្មែរ ក្នុងសារមន្ទីរ',
 };
 
 export const PROJECTS_KM: Record<
@@ -116,9 +116,6 @@ export const SERVICES_KM: Record<string, Pick<ServiceItem, 'title'>> = {
   },
   'ai-tools': {
     title: 'ឧបករណ៍ AI',
-  },
-  productivity: {
-    title: 'ផលិតភាព',
   },
 };
 

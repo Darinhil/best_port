@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, useReducedMotion } from 'motion/react';
-import backToTopHero from '../assets/images/back_to_top_hero.png';
+import { MascotFigure } from './AvailabilityMascot';
 import { EDITORIAL_EASE } from './Reveal';
 
 // Launch timeline (seconds): crouch and charge, then blast up off the screen
@@ -12,7 +12,7 @@ const FLIGHT_EASE = [0.42, 0, 1, 1] as const;
 // How far above the viewport the figure flies before it's gone
 const EXIT_MARGIN = 120;
 
-// Sparks spray down and out from the boots at liftoff (angle in degrees, 90 = straight down)
+// Sparks spray down and out from the jets at liftoff (angle in degrees, 90 = straight down)
 const SPARKS = [
   { angle: 20, distance: 46 },
   { angle: 45, distance: 58 },
@@ -25,14 +25,14 @@ const SPARKS = [
   { angle: 120, distance: 28 },
 ];
 
-interface BootThrusterProps {
+interface JetThrusterProps {
   left: string;
   top: string;
   firing: boolean;
 }
 
-/** Arc-reactor blue jet under one boot: idles short, stretches on hover, blasts when firing. */
-function BootThruster({ left, top, firing }: BootThrusterProps) {
+/** Blue jet under one jetpack nozzle: idles short, stretches on hover, blasts when firing. */
+function JetThruster({ left, top, firing }: JetThrusterProps) {
   return (
     <span
       aria-hidden="true"
@@ -49,21 +49,15 @@ function BootThruster({ left, top, firing }: BootThrusterProps) {
   );
 }
 
-/** The figure plus its two boot jets; boot soles measured from the cutout image. */
+/** The mascot in its jetpack, plus a jet under each nozzle (positions match the drawing). */
 function HeroFigure({ firing }: { firing: boolean }) {
   return (
     <>
-      <img
-        src={backToTopHero}
-        loading="lazy"
-        decoding="async"
-        alt=""
-        draggable={false}
-        className="block h-24 w-auto select-none drop-shadow-[0_10px_18px_rgba(220,40,40,0.25)]"
-      />
-      {/* Left boot is fully extended, right knee is bent higher */}
-      <BootThruster left="42%" top="98%" firing={firing} />
-      <BootThruster left="60%" top="87%" firing={firing} />
+      <span className="block drop-shadow-[0_10px_18px_rgba(34,211,238,0.2)]">
+        <MascotFigure pose="jetpack" height={96} className="text-neutral-500" />
+      </span>
+      <JetThruster left="22.7%" top="79.5%" firing={firing} />
+      <JetThruster left="77.3%" top="79.5%" firing={firing} />
     </>
   );
 }
@@ -203,7 +197,7 @@ export function BackToTopHero({ label }: { label: string }) {
       onClick={scrollToTop}
       aria-label={label}
       title={label}
-      className="group relative inline-flex h-24 w-14 items-end justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+      className="group relative inline-flex h-24 w-[72px] items-end justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
     >
       {/* Ground glow under the hover: faint at rest, brighter on hover */}
       <span

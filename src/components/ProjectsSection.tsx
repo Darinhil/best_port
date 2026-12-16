@@ -188,6 +188,26 @@ export function ProjectsSection({
                           isFullWidthArchiveCard ? 'object-top' : ''
                         }`}
                       />
+                      {project.previewImage && (
+                        // On hover the whole site scrolls past, top to bottom, so it can be seen without a click.
+                        // Moving top to 100% while translating -100% ends with the image's bottom at the frame's
+                        // bottom; it only animates while hovered and snaps back once the pointer leaves.
+                        <div className="pointer-events-none absolute inset-0 overflow-hidden bg-surface opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                          <img
+                            src={project.previewImage}
+                            loading="lazy"
+                            decoding="async"
+                            alt=""
+                            onLoad={(e) => {
+                              const img = e.currentTarget;
+                              // Longer pages scroll for longer, at a similar reading speed
+                              const seconds = Math.max(3, (img.naturalHeight / img.naturalWidth) * 2.2);
+                              img.style.setProperty('--scroll-s', `${seconds.toFixed(1)}s`);
+                            }}
+                            className="absolute left-0 top-0 w-full [transition:none] group-hover:top-full group-hover:-translate-y-full group-hover:[transition:top_var(--scroll-s,6s)_linear_0.4s,translate_var(--scroll-s,6s)_linear_0.4s]"
+                          />
+                        </div>
+                      )}
                       <ProjectImageBadges
                         category={t.projects.categories[project.category]}
                         year={project.year}

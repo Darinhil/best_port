@@ -8,6 +8,7 @@ interface MagneticButtonProps {
   onClick?: () => void;
   type?: 'button' | 'submit' | 'reset';
   ariaLabel?: string;
+  disabled?: boolean;
 }
 
 export function MagneticButton({
@@ -17,6 +18,7 @@ export function MagneticButton({
   onClick,
   type = 'button',
   ariaLabel,
+  disabled,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLButtonElement>(null);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
@@ -39,6 +41,7 @@ export function MagneticButton({
       ref={ref}
       type={type}
       aria-label={ariaLabel}
+      disabled={disabled}
       onClick={onClick}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}

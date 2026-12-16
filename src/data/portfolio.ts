@@ -9,8 +9,7 @@ export interface SkillItem {
     | 'DevOps'
     | 'Design'
     | 'Management'
-    | 'AI'
-    | 'Productivity';
+    | 'AI';
 }
 
 export interface ProjectItem {
@@ -24,6 +23,8 @@ export interface ProjectItem {
   technologies: string[];
   image: string;
   imageAlt: string;
+  // Full-page screenshot that scrolls by on hover; only for sites with more than one screen to show
+  previewImage?: string;
   accentTone: string;
   liveUrl?: string;
   githubUrl?: string;
@@ -68,9 +69,11 @@ export const PROFILE = {
   linkedinUrl: 'https://www.linkedin.com/in/darinhil-tha-55aa6a3a0/',
   // Empty hides the Telegram link in the footer portal
   telegramUrl: 'https://t.me/darinieltha_15',
-  heroImage: '/src/assets/images/hero_developer_portrait.avif',
-  heroImageAlt: 'Portrait of Tha Darinhil, Web Developer in Phnom Penh, Cambodia',
+  heroImage: '/src/assets/images/profile_photo.webp',
+  heroImageAlt: 'Tha Darinhil standing in front of an ancient Khmer stone statue in a museum',
   logoImage: '/src/assets/images/logo_avatar.webp',
+  // Path to a CV in /public (e.g. '/Tha-Darinhil-CV.pdf'); empty hides the Download CV button
+  cvUrl: '/Tha-Darinhil-CV.pdf',
 };
 
 export const SKILLS: SkillItem[] = [
@@ -116,14 +119,7 @@ export const SKILLS: SkillItem[] = [
   { id: 'trello', name: 'Trello', category: 'Management' },
   { id: 'notion', name: 'Notion', category: 'Management' },
   { id: 'chatgpt', name: 'ChatGPT', category: 'AI' },
-  { id: 'gemini', name: 'Google Gemini', category: 'AI' },
-  { id: 'ai-studio', name: 'Google AI Studio', category: 'AI' },
   { id: 'copilot', name: 'GitHub Copilot', category: 'AI' },
-  { id: 'word', name: 'Microsoft Word', category: 'Productivity' },
-  { id: 'excel', name: 'Microsoft Excel', category: 'Productivity' },
-  { id: 'powerpoint', name: 'Microsoft PowerPoint', category: 'Productivity' },
-  { id: 'google-docs', name: 'Google Docs', category: 'Productivity' },
-  { id: 'google-sheets', name: 'Google Sheets', category: 'Productivity' },
 ];
 
 export const PROJECTS: ProjectItem[] = [
@@ -142,6 +138,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     technologies: ['HTML5', 'CSS3', 'Tailwind CSS', 'JavaScript'],
     image: '/src/assets/images/project_anime_shop.webp',
+    previewImage: '/src/assets/images/project_anime_shop_full.webp',
     imageAlt: 'Best Anime Shop storefront showing popular categories and featured anime collectibles',
     accentTone: '#262626',
     liveUrl: 'https://web-design-project-alpha.vercel.app',
@@ -162,6 +159,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'Motion'],
     image: '/src/assets/images/project_uiux_notes.webp',
+    previewImage: '/src/assets/images/project_uiux_notes_full.webp',
     imageAlt: 'UI/UX Masterclass Notes showing lesson progress and the A to Z interactive notes introduction',
     accentTone: '#1E3A8A',
     liveUrl: 'https://ui-ux-notes-darinhilhachi.vercel.app',
@@ -293,12 +291,6 @@ export const SERVICES: ServiceItem[] = [
     number: '08',
     title: 'AI Tools',
     category: 'AI',
-  },
-  {
-    id: 'productivity',
-    number: '09',
-    title: 'Productivity',
-    category: 'Productivity',
   },
 ];
 

@@ -181,12 +181,12 @@ export function ProfileCard({ onOpenProfile, photoButtonRef }: ProfileCardProps)
             decoding="async"
             alt={profile.heroImageAlt}
             referrerPolicy="no-referrer"
-            initial={shouldReduceMotion ? false : { y: 60, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
+            initial={shouldReduceMotion ? false : { scale: 1.08, opacity: 0 }}
+            whileInView={{ scale: 1, opacity: 1 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 1, delay: 0.2, ease: EDITORIAL_EASE }}
-            // Fits inside the panel both ways so the whole portrait always shows, standing on the bottom edge
-            className="absolute inset-x-0 bottom-0 h-full max-h-[94%] w-full object-contain object-bottom"
+            // Full photo filling the panel, framed so my face and the statue behind me stay in view
+            className="absolute inset-0 h-full w-full object-cover object-[50%_68%]"
           />
 
           <button
@@ -279,7 +279,10 @@ export function ProfileCard({ onOpenProfile, photoButtonRef }: ProfileCardProps)
                       key={achievement.label}
                       className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-sm shadow-sm ${achievement.className}`}
                     >
-                      <strong className="font-bold">{achievement.count}</strong> × {achievement.label}
+                      <strong className="font-bold">
+                        <CountUp value={achievement.count} />
+                      </strong>{' '}
+                      × {achievement.label}
                     </span>
                   ))}
                 </span>
