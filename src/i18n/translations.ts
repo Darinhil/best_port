@@ -65,6 +65,7 @@ const EN = {
     viewCards: 'Cards',
     viewGlobe: 'Globe',
     dragHint: 'Drag to spin · tap or hover a tool to see its name',
+    swipeHint: 'Swipe to see all tool groups',
   },
   about: {
     headingLine1: 'A thoughtful approach',
@@ -192,6 +193,7 @@ const KM: UiStrings = {
     viewCards: 'កាត',
     viewGlobe: 'ផែនដី',
     dragHint: 'អូសដើម្បីបង្វិល · ចុច ឬដាក់ទស្សន៍ទ្រនិចលើឧបករណ៍ដើម្បីមើលឈ្មោះ',
+    swipeHint: 'អូសដើម្បីមើលក្រុមឧបករណ៍ទាំងអស់',
   },
   about: {
     headingLine1: 'វិធីសាស្ត្រដ៏ប្រុងប្រយ័ត្ន',

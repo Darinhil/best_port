@@ -4,7 +4,6 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { usePortfolio } from '../i18n/usePortfolio';
 import { validateContactForm, type ContactFormInput } from '../utils/portfolioLogic';
-import footerBackdrop from '../assets/images/footer_captain_america.webp';
 import { MascotFigure, useMascotFlip } from './AvailabilityMascot';
 import { BackToTopHero } from './BackToTopHero';
 import { MagneticButton } from './MagneticButton';
@@ -100,17 +99,16 @@ export function ContactFooterSection() {
       id="contact"
       className="relative isolate scroll-mt-20 overflow-hidden bg-[#080808] pt-28 text-[#FAFAFA] md:pt-32"
     >
-      {/* Backdrop photo, darkened and faded at the edges so the copy and form stay legible */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <img
-          src={footerBackdrop}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full object-cover object-[30%_center] opacity-60"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/70 via-[#080808]/40 to-[#080808]/80" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#080808] via-transparent to-[#080808]" />
+      {/* Original backdrop drawn in CSS: soft light pools, a faint grid that fades out, and my name set huge
+          along the bottom. Light enough to keep the copy and form legible */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        {/* Warm glow rising behind the social portal, cool blue (the profile card's accent) top left */}
+        <div className="absolute inset-0 bg-[radial-gradient(60%_45%_at_50%_100%,rgba(245,158,11,0.16),transparent_70%),radial-gradient(45%_40%_at_12%_8%,rgba(45,109,163,0.22),transparent_70%),radial-gradient(35%_35%_at_92%_40%,rgba(244,63,94,0.07),transparent_70%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.045)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(70%_60%_at_50%_45%,black,transparent)]" />
+        <p className="absolute inset-x-0 bottom-[-0.18em] select-none text-center font-display text-[clamp(5rem,19vw,17rem)] font-semibold leading-none tracking-[-0.05em] text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.07)]">
+          {profile.brand}
+        </p>
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#080808] to-transparent" />
       </div>
 
       <div className="mx-auto max-w-[1060px] px-6 sm:px-10">

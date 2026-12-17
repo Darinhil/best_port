@@ -1,5 +1,6 @@
 import { useState, type CSSProperties, type MouseEvent } from 'react';
 import {
+  ArrowRight,
   Database,
   Globe2,
   LayoutGrid,
@@ -129,8 +130,12 @@ export function ServicesToolboxSection() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
           >
-            {/* Six tracks on large screens: three cards a row, and when the last row has only two they share it */}
-            <StaggerGroup stagger={0.08} className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6 md:mt-14">
+            {/* Phones: a sideways swipe row, with the next card peeking in from the edge, instead of eight
+                stacked cards. Larger screens: six tracks, three cards a row, and a two-card last row shares it */}
+            <StaggerGroup
+              stagger={0.08}
+              className="-mx-6 mt-10 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pb-2 pt-1 [scrollbar-width:none] sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:p-0 lg:grid-cols-6 md:mt-14"
+            >
               {services.map((service, index) => {
                 const inShortLastRow = services.length % 3 === 2 && index >= services.length - 2;
                 const { icon: AreaIcon, accent } = AREA_STYLE[service.category];
@@ -146,7 +151,7 @@ export function ServicesToolboxSection() {
                     variants={CARD_VARIANTS}
                     onMouseMove={moveSpotlight}
                     style={cardStyle}
-                    className={`group relative overflow-hidden rounded-2xl border border-line bg-surface/90 p-6 ${inShortLastRow ? 'lg:col-span-3' : 'lg:col-span-2'} shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:border-[var(--accent-border)] hover:shadow-[0_20px_44px_rgba(0,0,0,0.09)]`}
+                    className={`group relative w-[84%] shrink-0 snap-start overflow-hidden rounded-2xl border border-line bg-surface/90 p-6 sm:w-auto ${inShortLastRow ? 'lg:col-span-3' : 'lg:col-span-2'} shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:border-[var(--accent-border)] hover:shadow-[0_20px_44px_rgba(0,0,0,0.09)]`}
                   >
                     {/* Spotlight in the card's accent, following the pointer */}
                     <div
@@ -191,6 +196,10 @@ export function ServicesToolboxSection() {
                 );
               })}
             </StaggerGroup>
+            <p className="mt-4 flex items-center gap-1.5 text-xs text-muted sm:hidden">
+              {t.services.swipeHint}
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </p>
           </motion.div>
         )}
       </AnimatePresence>

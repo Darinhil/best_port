@@ -216,9 +216,10 @@ export const PROJECTS: ProjectItem[] = [
       'Crafted responsive request submission pages and clear leave history tracking across devices.',
     ],
     technologies: ['Vue.js', 'Laravel', 'MySQL', 'REST API'],
-    image: '/src/assets/images/project_student_system.webp',
-    imageAlt: 'Laptop displaying a structured student leave management interface on a clean oak desk',
-    accentTone: '#292524',
+    // Designed cover (no public demo to screenshot): title, stack, and a leave-calendar illustration
+    image: '/src/assets/images/project_student_leave_cover.jpg',
+    imageAlt: 'Cover for the Student Leave Management System, with a leave calendar marking approved and pending days',
+    accentTone: '#0F2236',
   },
   {
     id: 'mr-fixer',
