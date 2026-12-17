@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Github, Linkedin, Mail, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { siTelegram } from 'simple-icons';
 import { useLanguage } from '../i18n/LanguageContext';
 import { usePortfolio } from '../i18n/usePortfolio';
 import { JourneyTimeline } from './JourneyTimeline';
@@ -127,13 +128,16 @@ export function AboutSection() {
 
               <div className="overflow-y-auto overscroll-contain [scrollbar-width:thin]">
                 <div className="p-3 pb-0">
-                  <div className="aspect-[4/4.6] w-full overflow-hidden rounded-2xl bg-placeholder">
+                  <div className="aspect-[4/4.6] w-full overflow-hidden bg-placeholder">
                     <img
                       src={profile.heroImage}
                       decoding="async"
                       alt={profile.heroImageAlt}
                       referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover object-[50%_68%]"
+                      // Block right-click "Save image", drag-out and the mobile long-press menu
+                      draggable={false}
+                      onContextMenu={(e) => e.preventDefault()}
+                      className="h-full w-full select-none object-cover object-[50%_68%] [-webkit-touch-callout:none]"
                     />
                   </div>
                 </div>
@@ -179,6 +183,28 @@ export function AboutSection() {
                         className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition-colors hover:bg-subtle focus-visible:outline-2 focus-visible:outline-ink"
                       >
                         <Linkedin className="h-4 w-4" aria-hidden="true" />
+                      </a>
+                    )}
+                    {profile.telegramUrl && (
+                      <a
+                        href={profile.telegramUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={t.about.onTelegram(profile.name)}
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition-colors hover:bg-subtle focus-visible:outline-2 focus-visible:outline-ink"
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4 fill-current">
+                          <path d={siTelegram.path} />
+                        </svg>
+                      </a>
+                    )}
+                    {profile.email && (
+                      <a
+                        href={`mailto:${profile.email}`}
+                        aria-label={t.about.sendEmail(profile.name)}
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition-colors hover:bg-subtle focus-visible:outline-2 focus-visible:outline-ink"
+                      >
+                        <Mail className="h-4 w-4" aria-hidden="true" />
                       </a>
                     )}
                   </div>

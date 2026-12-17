@@ -172,7 +172,8 @@ export function ContactFooterSection() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              {/* Phone takes only its own width, leaving the links room for all three on one line */}
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-[auto_1fr] sm:gap-x-12">
                 <div>
                   <p className="text-xs text-neutral-400">{t.contact.phone}</p>
                   <a
@@ -185,7 +186,7 @@ export function ContactFooterSection() {
 
                 <div>
                   <p className="text-xs text-neutral-400">{t.contact.links}</p>
-                  <div className="mt-1.5 flex flex-wrap items-center gap-5 text-sm font-medium">
+                  <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium">
                     <a
                       href={profile.githubUrl}
                       target="_blank"
@@ -203,6 +204,17 @@ export function ContactFooterSection() {
                         className="editorial-link inline-flex items-center gap-1 text-white"
                       >
                         <span>LinkedIn</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" aria-hidden="true" />
+                      </a>
+                    )}
+                    {profile.telegramUrl && (
+                      <a
+                        href={profile.telegramUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="editorial-link inline-flex items-center gap-1 text-white"
+                      >
+                        <span>Telegram</span>
                         <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" aria-hidden="true" />
                       </a>
                     )}
@@ -242,7 +254,7 @@ export function ContactFooterSection() {
                       setFormData((prev) => ({ ...prev, name: e.target.value }));
                       if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
                     }}
-                    placeholder="Darinhil Tha"
+                    placeholder={t.contact.namePlaceholder}
                     className="mt-1.5 w-full rounded-xl border border-neutral-800 bg-[#0A0A0A] px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:border-neutral-500 focus:outline-none"
                   />
                   {errors.name && (

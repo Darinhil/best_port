@@ -5,6 +5,7 @@ import { CustomCursor } from './components/CustomCursor';
 import { HeroToProjectsShowcase } from './components/HeroToProjectsShowcase';
 import { Navbar } from './components/Navbar';
 import { ServicesToolboxSection } from './components/ServicesToolboxSection';
+import { TestimonialsSection } from './components/TestimonialsSection';
 
 export default function App() {
   const { scrollYProgress } = useScroll();
@@ -27,6 +28,7 @@ export default function App() {
         <HeroToProjectsShowcase />
         <ServicesToolboxSection />
         <AboutSection />
+        <TestimonialsSection />
       </main>
       <ContactFooterSection />
     </div>

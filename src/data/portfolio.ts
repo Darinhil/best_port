@@ -50,6 +50,16 @@ export interface JourneyItem {
   status: 'done' | 'current' | 'upcoming';
 }
 
+export interface TestimonialItem {
+  id: string;
+  name: string;
+  role: string;
+  organization: string;
+  quote: string;
+  // Optional headshot in src/assets/images; without one the card shows their initials
+  photo?: string;
+}
+
 export const PROFILE = {
   brand: 'darinhil',
   name: 'Tha Darinhil',
@@ -63,7 +73,7 @@ export const PROFILE = {
   educationPeriod: '2025 – Present',
   email: 'thadarinhil@gmail.com',
   phone: '+(855) 96-889-3342',
-  portfolioUrl: 'https://tha-darinhil.vercel.app',
+  portfolioUrl: 'https://darinhil-dev.vercel.app',
   githubUrl: 'https://github.com/Darinhil',
   // Empty hides the LinkedIn links
   linkedinUrl: 'https://www.linkedin.com/in/darinhil-tha-55aa6a3a0/',
@@ -71,6 +81,13 @@ export const PROFILE = {
   telegramUrl: 'https://t.me/darinieltha_15',
   heroImage: '/src/assets/images/profile_photo.webp',
   heroImageAlt: 'Tha Darinhil standing in front of an ancient Khmer stone statue in a museum',
+  // Extra profile-card photos; the card fades between all of them
+  heroImage2: '/src/assets/images/profile_photo_2.jpg',
+  heroImage2Alt: 'Tha Darinhil in a light blue PN number 68 football jersey outside a sports field',
+  heroImage3: '/src/assets/images/profile_photo_3.jpg',
+  heroImage3Alt: 'Tha Darinhil in a black puffer jacket in the snow, with a black panther resting on his shoulders',
+  heroImage4: '/src/assets/images/profile_photo_4.jpg',
+  heroImage4Alt: 'Formal portrait of Tha Darinhil in a black suit, white shirt and black tie',
   logoImage: '/src/assets/images/logo_avatar.webp',
   // Path to a CV in /public (e.g. '/Tha-Darinhil-CV.pdf'); empty hides the Download CV button
   cvUrl: '/Tha-Darinhil-CV.pdf',
@@ -398,3 +415,15 @@ export const JOURNEY: JourneyItem[] = [
     status: 'upcoming',
   },
 ];
+
+// Real words from people I've worked with, added only with their permission; empty hides the section.
+// Example entry:
+// {
+//   id: 'rady-y',
+//   name: 'Rady Y',
+//   role: 'WEP Coordinator',
+//   organization: 'Passerelles Numériques Cambodia',
+//   quote: 'Their exact words, one to three sentences.',
+//   photo: '/src/assets/images/testimonial_rady.webp',
+// },
+export const TESTIMONIALS: TestimonialItem[] = [];

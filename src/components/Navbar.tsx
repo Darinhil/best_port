@@ -8,10 +8,11 @@ import { computeNavCollapsed } from '../utils/portfolioLogic';
 import { EDITORIAL_EASE } from './Reveal';
 import { ThemeToggle } from './ThemeToggle';
 
+// Same order as the sections on the page
 const NAV_LINKS = [
   { key: 'work', href: '#work' },
-  { key: 'about', href: '#about' },
   { key: 'skills', href: '#skills' },
+  { key: 'about', href: '#about' },
 ] as const;
 
 export function Navbar() {
@@ -46,6 +47,25 @@ export function Navbar() {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // The section crossing the middle of the screen, so its link can be marked as the current one
+  const [activeSection, setActiveSection] = useState<string | null>(null);
+  useEffect(() => {
+    const sections = NAV_LINKS.map((item) => document.querySelector(item.href)).filter(
+      (section): section is Element => section !== null
+    );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActiveSection(`#${entry.target.id}`);
+          else setActiveSection((current) => (current === `#${entry.target.id}` ? null : current));
+        }
+      },
+      { rootMargin: '-50% 0px -50% 0px' }
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
   const isCollapsed = scrollCollapsed && !hovered && !pinnedOpen && !mobileOpen;
@@ -109,9 +129,20 @@ export function Navbar() {
                   e.preventDefault();
                   handleLinkClick(item.href);
                 }}
-                className="editorial-link whitespace-nowrap shrink-0 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                aria-current={activeSection === item.href ? 'location' : undefined}
+                className={`editorial-link whitespace-nowrap shrink-0 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink ${
+                  activeSection === item.href ? 'text-ink' : ''
+                }`}
               >
                 {t.nav[item.key]}
+                {activeSection === item.href && (
+                  // Slides from link to link as you scroll between sections
+                  <motion.span
+                    layoutId="nav-active-section"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute -bottom-2 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-ink"
+                  />
+                )}
               </a>
             ))}
           </nav>

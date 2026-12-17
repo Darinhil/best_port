@@ -1,4 +1,4 @@
-import type { JourneyItem, ProjectItem, ServiceItem } from './portfolio';
+import type { JourneyItem, ProjectItem, ServiceItem, TestimonialItem } from './portfolio';
 
 // Khmer overrides for the visible text in portfolio.ts, keyed by item id.
 // Names, URLs, images, and technology names stay shared with the English data.
@@ -12,6 +12,9 @@ export const PROFILE_KM = {
   educationDegree: 'បរិញ្ញាបត្ររង ផ្នែកសរសេរកម្មវិធីគេហទំព័រ',
   educationPeriod: '2025 – បច្ចុប្បន្ន',
   heroImageAlt: 'Tha Darinhil ឈរនៅមុខរូបចម្លាក់ថ្មបុរាណខ្មែរ ក្នុងសារមន្ទីរ',
+  heroImage2Alt: 'Tha Darinhil ពាក់អាវបាល់ទាត់ PN លេខ 68 ពណ៌ខៀវខ្ចី នៅខាងក្រៅទីលានកីឡា',
+  heroImage3Alt: 'Tha Darinhil ពាក់អាវរងាខ្មៅ ក្នុងព្រិល ដោយមានខ្លាខ្មៅដេកលើស្មា',
+  heroImage4Alt: 'រូបថតផ្លូវការរបស់ Tha Darinhil ពាក់ឈុតខ្មៅ អាវសពណ៌ស និងក្រវ៉ាត់ខ្មៅ',
 };
 
 export const PROJECTS_KM: Record<
@@ -187,3 +190,6 @@ export const JOURNEY_KM: Record<string, Pick<JourneyItem, 'stage' | 'date' | 'ti
     text: 'បញ្ចប់បរិញ្ញាបត្ររង ផ្នែកសរសេរកម្មវិធីគេហទំព័រ។',
   },
 };
+
+// Khmer role and quote for each testimonial, keyed by id; leave a quote out to show the original words
+export const TESTIMONIALS_KM: Record<string, Partial<Pick<TestimonialItem, 'role' | 'quote'>>> = {};

@@ -71,6 +71,7 @@ const EN = {
     headingLine2: 'to full stack engineering.',
     onGithub: (name: string) => `${name} on GitHub`,
     onLinkedin: (name: string) => `${name} on LinkedIn`,
+    onTelegram: (name: string) => `${name} on Telegram`,
     sendEmail: (name: string) => `Send an email to ${name}`,
     viewProfile: (name: string) => `View ${name}’s profile`,
     closeProfile: 'Close profile',
@@ -78,6 +79,7 @@ const EN = {
     card: {
       tag: 'Developer',
       viewProfile: 'View profile',
+      showPhoto: (n: number, total: number) => `Show photo ${n} of ${total}`,
       role: 'Role',
       basedIn: 'Based in',
       currentStage: 'Current stage',
@@ -96,6 +98,10 @@ const EN = {
     journeyHeading: 'My Journey',
     journeyNext: 'Up next',
   },
+  testimonials: {
+    headingLine1: 'Kind words from',
+    headingLine2: 'people I’ve worked with.',
+  },
   contact: {
     headingStart: "Let's",
     verbs: ['build', 'create', 'develop'],
@@ -109,6 +115,7 @@ const EN = {
     nameLabel: 'Your name',
     emailLabel: 'Email address',
     messageLabel: 'Project or inquiry details',
+    namePlaceholder: 'Your full name',
     messagePlaceholder: "Tell me about what you're building...",
     submit: 'Send inquiry',
     submitted: 'Your email app should open with the message ready to send.',
@@ -191,6 +198,7 @@ const KM: UiStrings = {
     headingLine2: 'ក្នុងវិស្វកម្ម Full Stack។',
     onGithub: (name: string) => `${name} នៅលើ GitHub`,
     onLinkedin: (name: string) => `${name} នៅលើ LinkedIn`,
+    onTelegram: (name: string) => `${name} នៅលើ Telegram`,
     sendEmail: (name: string) => `ផ្ញើអ៊ីមែលទៅ ${name}`,
     viewProfile: (name: string) => `មើលប្រវត្តិរូបរបស់ ${name}`,
     closeProfile: 'បិទប្រវត្តិរូប',
@@ -198,6 +206,7 @@ const KM: UiStrings = {
     card: {
       tag: 'អ្នកអភិវឌ្ឍន៍',
       viewProfile: 'មើលប្រវត្តិរូប',
+      showPhoto: (n: number, total: number) => `បង្ហាញរូបថតទី ${n} នៃ ${total}`,
       role: 'តួនាទី',
       basedIn: 'ទីតាំង',
       currentStage: 'ដំណាក់កាលបច្ចុប្បន្ន',
@@ -216,6 +225,10 @@ const KM: UiStrings = {
     journeyHeading: 'ដំណើររបស់ខ្ញុំ',
     journeyNext: 'បន្ទាប់',
   },
+  testimonials: {
+    headingLine1: 'ពាក្យសម្ដីល្អៗពី',
+    headingLine2: 'អ្នកដែលខ្ញុំបានធ្វើការជាមួយ។',
+  },
   contact: {
     headingStart: 'តោះ',
     verbs: ['កសាង', 'បង្កើត', 'អភិវឌ្ឍ'],
@@ -229,6 +242,7 @@ const KM: UiStrings = {
     nameLabel: 'ឈ្មោះរបស់អ្នក',
     emailLabel: 'អាសយដ្ឋានអ៊ីមែល',
     messageLabel: 'ព័ត៌មានលម្អិតអំពីគម្រោង ឬសំណួរ',
+    namePlaceholder: 'ឈ្មោះពេញរបស់អ្នក',
     messagePlaceholder: 'ប្រាប់ខ្ញុំអំពីអ្វីដែលអ្នកកំពុងកសាង...',
     submit: 'ផ្ញើសារ',
     submitted: 'កម្មវិធីអ៊ីមែលរបស់អ្នកនឹងបើក ដោយមានសាររួចរាល់សម្រាប់ផ្ញើ។',

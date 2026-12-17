@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { Linkedin, Mail } from 'lucide-react';
 import { animate, motion, useInView, useReducedMotion } from 'motion/react';
 import { siGithub, siTelegram, type SimpleIcon } from 'simple-icons';
@@ -116,6 +116,77 @@ export function ProfileCard({ onOpenProfile, photoButtonRef }: ProfileCardProps)
   const { profile, projects, journey } = usePortfolio();
   const shouldReduceMotion = useReducedMotion();
 
+  // Each photo framed so my face stays in view. The suit portrait leads, since it's the first one recruiters see
+  const photos = [
+    { src: profile.heroImage4, alt: profile.heroImage4Alt, position: 'object-center' },
+    { src: profile.heroImage, alt: profile.heroImageAlt, position: 'object-[50%_68%]' },
+    { src: profile.heroImage2, alt: profile.heroImage2Alt, position: 'object-[50%_35%]' },
+    { src: profile.heroImage3, alt: profile.heroImage3Alt, position: 'object-center' },
+  ];
+  // The photos are the sides of a cube that turns to show each one. `turn` only ever counts up or
+  // down, so the cube keeps spinning the same way instead of rewinding from the last photo to the first
+  const [turn, setTurn] = useState(0);
+  const [dragDegrees, setDragDegrees] = useState<number | null>(null);
+  const [hovering, setHovering] = useState(false);
+  const dragStart = useRef<{ x: number; width: number } | null>(null);
+  const pullBackRef = useRef<HTMLDivElement>(null);
+  const previousTurn = useRef(turn);
+  const photoIndex = ((turn % photos.length) + photos.length) % photos.length;
+  const faceAngle = 360 / photos.length;
+  // How far each side sits from the cube's centre, as a share of the panel width (half the width for 4 sides)
+  const faceDepth = `${(50 / Math.tan(Math.PI / photos.length)).toFixed(3)}cqw`;
+  const cubeRotation = -turn * faceAngle + (dragDegrees ?? 0);
+  // The active dot's fill (see .animate-photo-progress) is the auto-turn timer, so it waits while
+  // someone looks at a photo or drags the cube, then carries on from where it stopped
+  const progressPaused = hovering || dragDegrees !== null;
+
+  // Pull the cube back mid-turn so its edges show against the dark stage, then settle it to full size
+  useEffect(() => {
+    if (previousTurn.current === turn) return;
+    previousTurn.current = turn;
+    if (shouldReduceMotion || !pullBackRef.current) return;
+    animate(pullBackRef.current, { scale: [1, 0.8, 1] }, { duration: 1, ease: 'easeInOut' });
+  }, [turn, shouldReduceMotion]);
+
+  const showPhoto = (index: number) => {
+    // Shortest way round the cube to the chosen side
+    let delta = index - photoIndex;
+    if (delta > photos.length / 2) delta -= photos.length;
+    if (delta < -photos.length / 2) delta += photos.length;
+    setTurn((value) => value + delta);
+  };
+
+  const onCubePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    dragStart.current = { x: e.clientX, width: e.currentTarget.clientWidth };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const onCubePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const start = dragStart.current;
+    if (!start) return;
+    // A full panel-width drag turns the cube one side
+    setDragDegrees(((e.clientX - start.x) / start.width) * faceAngle);
+  };
+  const onCubePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    const start = dragStart.current;
+    if (!start) return;
+    dragStart.current = null;
+    setDragDegrees(null);
+    const dx = e.clientX - start.x;
+    // Barely moved: a tap, which opens the profile (keyboard users have the View profile button)
+    if (Math.abs(dx) < 8) {
+      onOpenProfile();
+      return;
+    }
+    // Past a quarter of a side, snap on to the next photo; otherwise spring back
+    if (dx < -start.width / 4) setTurn((value) => value + 1);
+    else if (dx > start.width / 4) setTurn((value) => value - 1);
+  };
+  const onCubePointerCancel = () => {
+    dragStart.current = null;
+    setDragDegrees(null);
+  };
+
   const currentStage = journey.find((stage) => stage.status === 'current');
   const trophies = [...projects].sort(
     (a, b) => (CHRONOLOGICAL_ORDER.get(a.id) ?? 0) - (CHRONOLOGICAL_ORDER.get(b.id) ?? 0)
@@ -153,14 +224,20 @@ export function ProfileCard({ onOpenProfile, photoButtonRef }: ProfileCardProps)
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.8, ease: EDITORIAL_EASE }}
-      className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_24px_60px_rgba(0,0,0,0.08)]"
+      // Sharp corners, so the photo in the corner of the card is square-edged too
+      className="overflow-hidden border border-line bg-surface shadow-[0_24px_60px_rgba(0,0,0,0.08)]"
     >
       <div className="grid grid-cols-1 md:grid-cols-[minmax(0,400px)_1fr]">
         {/* Photo panel: the cutout portrait stands on a dark stage, like a player card */}
-        <div className="relative h-[360px] overflow-hidden bg-[radial-gradient(circle_at_50%_30%,#3B4656_0%,#1F2731_55%,#141A21_100%)] md:h-auto md:min-h-[420px]">
+        {/* @container lets the cube size its depth from the panel width (cqw) */}
+        <div
+          onPointerEnter={(e) => e.pointerType === 'mouse' && setHovering(true)}
+          onPointerLeave={() => setHovering(false)}
+          className="@container relative h-[360px] overflow-hidden bg-[radial-gradient(circle_at_50%_30%,#3B4656_0%,#1F2731_55%,#141A21_100%)] md:h-auto md:min-h-[420px]"
+        >
           <span
             style={{ backgroundColor: CARD_BLUE }}
-            className="absolute left-0 top-0 z-20 rounded-br-xl px-3.5 py-1.5 text-sm font-semibold text-white"
+            className="absolute left-0 top-0 z-20 px-3.5 py-1.5 text-sm font-semibold text-white"
           >
             {t.about.card.tag}
           </span>
@@ -175,19 +252,105 @@ export function ProfileCard({ onOpenProfile, photoButtonRef }: ProfileCardProps)
             </span>
           </div>
 
-          <motion.img
-            src={profile.heroImage}
-            loading="lazy"
-            decoding="async"
-            alt={profile.heroImageAlt}
-            referrerPolicy="no-referrer"
+          <motion.div
             initial={shouldReduceMotion ? false : { scale: 1.08, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 1, delay: 0.2, ease: EDITORIAL_EASE }}
-            // Full photo filling the panel, framed so my face and the statue behind me stay in view
-            className="absolute inset-0 h-full w-full object-cover object-[50%_68%]"
-          />
+            className="absolute inset-0"
+          >
+            <div ref={pullBackRef} className="absolute inset-0">
+              {/* Dragging pulls the cube back too, as far as the drag has turned it */}
+              <div
+                style={{
+                  transform: `scale(${1 - Math.min(Math.abs(dragDegrees ?? 0) / faceAngle, 1) * 0.2})`,
+                  transition: dragDegrees !== null ? 'none' : 'transform 0.4s ease-out',
+                }}
+                className="absolute inset-0 [perspective:900px]"
+              >
+                {/* Drag or swipe sideways to turn the cube; vertical swipes still scroll the page */}
+                <div
+                  onPointerDown={onCubePointerDown}
+                  onPointerMove={onCubePointerMove}
+                  onPointerUp={onCubePointerUp}
+                  onPointerCancel={onCubePointerCancel}
+                  onContextMenu={(e) => e.preventDefault()}
+                  style={{
+                    // Pushed back by its depth so the front side sits flat in the panel at full size
+                    transform: `translateZ(-${faceDepth}) rotateY(${cubeRotation}deg)`,
+                    transition: dragDegrees !== null || shouldReduceMotion ? 'none' : 'transform 1s cubic-bezier(0.65, 0, 0.35, 1)',
+                  }}
+                  className="absolute inset-0 cursor-grab touch-pan-y select-none [transform-style:preserve-3d] active:cursor-grabbing"
+                >
+                  {photos.map((photo, index) => {
+                    // Sides turned away from the front are shaded, so the cube reads as solid
+                    const offFront = Math.abs(((((index * faceAngle + cubeRotation) % 360) + 540) % 360) - 180);
+                    return (
+                      <div
+                        key={photo.src}
+                        style={{ transform: `rotateY(${index * faceAngle}deg) translateZ(${faceDepth})` }}
+                        className="absolute inset-0 overflow-hidden [backface-visibility:hidden]"
+                      >
+                        <img
+                          src={photo.src}
+                          loading="lazy"
+                          decoding="async"
+                          alt={index === photoIndex ? photo.alt : ''}
+                          aria-hidden={index !== photoIndex}
+                          referrerPolicy="no-referrer"
+                          // Block right-click "Save image", drag-out and the mobile long-press menu
+                          draggable={false}
+                          className={`pointer-events-none h-full w-full object-cover ${photo.position} [-webkit-touch-callout:none]`}
+                        />
+                        <span
+                          aria-hidden="true"
+                          style={{
+                            opacity: Math.min(offFront / faceAngle, 1) * 0.55,
+                            transition: dragDegrees !== null ? 'none' : 'opacity 1s cubic-bezier(0.65, 0, 0.35, 1)',
+                          }}
+                          className="pointer-events-none absolute inset-0 bg-black"
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          <div className="absolute bottom-2.5 right-3 z-20 flex items-center">
+            {photos.map((photo, index) => {
+              const active = index === photoIndex;
+              return (
+                <button
+                  key={photo.src}
+                  type="button"
+                  onClick={() => showPhoto(index)}
+                  aria-label={t.about.card.showPhoto(index + 1, photos.length)}
+                  aria-pressed={active}
+                  className="group p-1.5 focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  <span
+                    className={`block h-2 overflow-hidden rounded-full shadow-[0_1px_4px_rgba(0,0,0,0.5)] transition-all duration-300 ${
+                      active
+                        ? `w-7 ${shouldReduceMotion ? 'bg-white' : 'bg-white/40'}`
+                        : 'w-2 bg-white/55 group-hover:bg-white/80'
+                    }`}
+                  >
+                    {active && !shouldReduceMotion && (
+                      <span
+                        // Keyed by turn so the fill starts over for each photo; when it ends, the cube turns on
+                        key={turn}
+                        onAnimationEnd={() => setTurn((value) => value + 1)}
+                        style={{ animationPlayState: progressPaused ? 'paused' : 'running' }}
+                        className="animate-photo-progress block h-full w-full bg-white"
+                      />
+                    )}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
 
           <button
             ref={photoButtonRef}
@@ -196,7 +359,7 @@ export function ProfileCard({ onOpenProfile, photoButtonRef }: ProfileCardProps)
             aria-haspopup="dialog"
             aria-label={t.about.viewProfile(profile.name)}
             style={{ backgroundColor: CARD_BLUE }}
-            className="absolute bottom-0 left-1/2 z-20 -translate-x-1/2 rounded-t-lg px-5 py-2 text-[15px] font-medium text-white transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+            className="absolute bottom-0 left-1/2 z-20 -translate-x-1/2 px-5 py-2 text-[15px] font-medium text-white transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
           >
             {t.about.card.viewProfile}
           </button>

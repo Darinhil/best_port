@@ -82,6 +82,21 @@
   animation-play-state: paused;
 }
 
+/* Profile-card dot that fills while a photo is showing; the cube turns when it ends */
+@keyframes photo-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-photo-progress {
+  transform-origin: left;
+  animation: photo-progress 5s linear forwards;
+}
+
 @keyframes nav-dot-wave {
   0%, 100% {
     transform: translate3d(0, 0, 0);
