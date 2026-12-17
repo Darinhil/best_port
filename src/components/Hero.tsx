@@ -2,6 +2,7 @@ import { type RefObject, useState } from 'react';
 import { Download, Send } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { PROJECTS } from '../data/portfolio';
 import { usePortfolio } from '../i18n/usePortfolio';
 import { AvailabilityMascot } from './AvailabilityMascot';
 import { MagneticButton } from './MagneticButton';
@@ -28,7 +29,11 @@ export function Hero({
 }: HeroProps) {
   const shouldReduceMotion = useReducedMotion();
   const { t } = useLanguage();
-  const { profile, projects } = usePortfolio();
+  const { profile, projects, journey } = usePortfolio();
+  // Proof row under the buttons, counted from the data so it stays true as projects are added.
+  // Team-lead count reads the English roles so Khmer counts the same
+  const leadCount = PROJECTS.filter((project) => project.role.includes('Team Lead')).length;
+  const internship = journey.find((stage) => stage.status === 'current' && stage.place);
   const deckCards = projects.slice(0, 4).map((project) => ({
     id: project.id,
     image: project.image,
@@ -172,6 +177,35 @@ export function Hero({
               </a>
             )}
           </motion.div>
+
+          <motion.dl
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: baseDelay + 0.52, ease: EDITORIAL_EASE }}
+            // Phones: the two numbers side by side, the internship on its own row. Wider: one row of three
+            className="mt-10 grid max-w-xl grid-cols-2 gap-y-5 border-t border-line pt-6 sm:grid-cols-[auto_auto_1fr]"
+          >
+            <div className="flex flex-col-reverse pr-6">
+              <dt className="mt-1 text-xs text-muted">{t.hero.statProjects}</dt>
+              <dd className="font-display text-2xl font-semibold tracking-tight text-ink">{projects.length}</dd>
+            </div>
+            <div className="flex flex-col-reverse border-l border-line px-6">
+              <dt className="mt-1 text-xs text-muted">{t.hero.statLead}</dt>
+              <dd className="font-display text-2xl font-semibold tracking-tight text-ink">{leadCount}×</dd>
+            </div>
+            {internship && (
+              <div className="col-span-2 flex flex-col-reverse sm:col-span-1 sm:border-l sm:border-line sm:pl-6">
+                <dt className="mt-1 text-xs text-muted">{t.hero.statNow}</dt>
+                <dd className="inline-flex items-center gap-2 whitespace-nowrap font-display text-[17px] font-semibold leading-8 tracking-tight text-ink">
+                  <span className="relative flex h-2 w-2 shrink-0">
+                    <span className="absolute inset-0 animate-ping rounded-full bg-[#12B33F]/60 motion-reduce:animate-none" />
+                    <span className="relative h-2 w-2 rounded-full bg-[#12B33F]" />
+                  </span>
+                  {internship.place}
+                </dd>
+              </div>
+            )}
+          </motion.dl>
         </motion.div>
 
         <motion.div

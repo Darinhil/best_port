@@ -138,6 +138,12 @@ export function JourneyTimeline() {
   const { journey: milestones } = usePortfolio();
   const shouldReduceMotion = useReducedMotion();
 
+  // Summary beside the heading: how far along I am, where I am now, and what's next
+  const doneCount = milestones.filter((milestone) => milestone.status === 'done').length;
+  const progress = doneCount / milestones.length;
+  const nowStage = milestones.find((milestone) => milestone.status === 'current');
+  const nextStage = milestones.find((milestone) => milestone.status === 'upcoming');
+
   // The snake crawls up to where I am now; later stages wait on the dotted trail
   const currentIndex = Math.max(
     0,
@@ -219,12 +225,66 @@ export function JourneyTimeline() {
   return (
     <div className="mt-24 grid grid-cols-1 gap-12 border-t border-line/80 pt-16 md:mt-28 lg:grid-cols-12 lg:gap-14">
       <div className="lg:col-span-5">
-        <h3
-          className="font-display text-[clamp(1.9rem,3.4vw,2.75rem)] font-medium leading-[1] tracking-[-0.03em] text-ink lg:sticky lg:top-28"
-          style={{ textWrap: 'balance' }}
-        >
-          <WordReveal text={t.about.journeyHeading} />
-        </h3>
+        {/* Heading and summary stay in view while the timeline scrolls past on wide screens */}
+        <div className="lg:sticky lg:top-28">
+          <h3
+            className="font-display text-[clamp(1.9rem,3.4vw,2.75rem)] font-medium leading-[1] tracking-[-0.03em] text-ink"
+            style={{ textWrap: 'balance' }}
+          >
+            <WordReveal text={t.about.journeyHeading} />
+          </h3>
+
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.7, delay: 0.15, ease: EDITORIAL_EASE }}
+            className="mt-8 max-w-sm border border-line bg-surface p-5 shadow-[0_18px_44px_rgba(0,0,0,0.06)]"
+          >
+            <div className="flex items-baseline justify-between gap-4">
+              <p className="text-xs font-medium text-muted">{t.about.journeyProgress}</p>
+              <p className="font-mono text-xs tabular-nums text-muted">
+                {doneCount}/{milestones.length}
+              </p>
+            </div>
+            <p className="mt-1.5 font-display text-4xl font-semibold tracking-tight text-ink">
+              {Math.round(progress * 100)}%
+            </p>
+            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-subtle">
+              <motion.div
+                initial={shouldReduceMotion ? false : { scaleX: 0 }}
+                whileInView={{ scaleX: progress }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.2, delay: 0.35, ease: EDITORIAL_EASE }}
+                style={shouldReduceMotion ? { transform: `scaleX(${progress})` } : undefined}
+                className="h-full origin-left rounded-full bg-[#2D6DA3]"
+              />
+            </div>
+
+            <dl className="mt-5 space-y-3 border-t border-line pt-4 text-sm">
+              {nowStage && (
+                <div className="flex gap-3">
+                  <dt className="w-20 shrink-0 text-muted">{t.about.journeyNow}</dt>
+                  <dd className="inline-flex items-start gap-2 font-medium text-ink">
+                    <span className="relative mt-[0.45em] flex h-2 w-2 shrink-0">
+                      <span className="absolute inset-0 animate-ping rounded-full bg-[#12B33F]/60 motion-reduce:animate-none" />
+                      <span className="relative h-2 w-2 rounded-full bg-[#12B33F]" />
+                    </span>
+                    {nowStage.title}
+                  </dd>
+                </div>
+              )}
+              {nextStage && (
+                <div className="flex gap-3">
+                  <dt className="w-20 shrink-0 text-muted">{t.about.journeyNext}</dt>
+                  <dd className="text-body">
+                    {nextStage.title} <span className="font-mono text-xs text-muted">· {nextStage.date}</span>
+                  </dd>
+                </div>
+              )}
+            </dl>
+          </motion.div>
+        </div>
       </div>
 
       <ol ref={listRef} className="relative lg:col-span-7">
@@ -492,13 +552,15 @@ export function JourneyTimeline() {
               >
                 {milestone.title}
               </h4>
-              <p
-                className={`mt-1 text-sm leading-relaxed sm:text-[15px] ${
-                  isUpcoming ? 'text-neutral-400' : 'text-body'
-                }`}
-              >
-                {milestone.text}
-              </p>
+              {milestone.text && (
+                <p
+                  className={`mt-1 text-sm leading-relaxed sm:text-[15px] ${
+                    isUpcoming ? 'text-neutral-400' : 'text-body'
+                  }`}
+                >
+                  {milestone.text}
+                </p>
+              )}
               {milestone.skills.length > 0 && (
                 <ul className="mt-2.5 flex flex-wrap gap-1.5">
                   {milestone.skills.map((skill) => (

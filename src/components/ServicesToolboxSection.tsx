@@ -18,6 +18,7 @@ import type { SkillItem } from '../data/portfolio';
 import { useLanguage } from '../i18n/LanguageContext';
 import { usePortfolio } from '../i18n/usePortfolio';
 import { EDITORIAL_EASE, StaggerGroup, WordReveal } from './Reveal';
+import { SectionLabel } from './SectionLabel';
 import { SkillIcon } from './SkillIcon';
 import { ToolGlobe } from './ToolGlobe';
 
@@ -79,12 +80,15 @@ export function ServicesToolboxSection() {
       />
 
       <div className="flex flex-wrap items-end justify-between gap-6">
-        <h2
-          className="font-display text-[clamp(2.4rem,4.8vw,3.75rem)] font-medium leading-[0.96] tracking-[-0.03em] text-ink"
-          style={{ textWrap: 'balance' }}
-        >
-          <WordReveal text={t.services.heading} />
-        </h2>
+        <div>
+          <SectionLabel index="02" className="mb-5">{t.sections.skills}</SectionLabel>
+          <h2
+            className="font-display text-[clamp(2.4rem,4.8vw,3.75rem)] font-medium leading-[0.96] tracking-[-0.03em] text-ink"
+            style={{ textWrap: 'balance' }}
+          >
+            <WordReveal text={t.services.heading} />
+          </h2>
+        </div>
 
         {/* Two ways to see the same tools: grouped cards, or all of them orbiting a globe */}
         <div

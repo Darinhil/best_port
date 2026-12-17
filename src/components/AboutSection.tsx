@@ -5,8 +5,9 @@ import { siTelegram } from 'simple-icons';
 import { useLanguage } from '../i18n/LanguageContext';
 import { usePortfolio } from '../i18n/usePortfolio';
 import { JourneyTimeline } from './JourneyTimeline';
-import { ProfileCard } from './ProfileCard';
+import { ProfileCard, type ProfilePhoto } from './ProfileCard';
 import { EDITORIAL_EASE, StaggerGroup, WordReveal } from './Reveal';
+import { SectionLabel } from './SectionLabel';
 
 const FADE_UP = {
   hidden: { opacity: 0, y: 18 },
@@ -19,6 +20,12 @@ export function AboutSection() {
   const shouldReduceMotion = useReducedMotion();
 
   const [profileOpen, setProfileOpen] = useState(false);
+  // The photo that was on the card's cube when the profile was opened
+  const [profilePhoto, setProfilePhoto] = useState<ProfilePhoto | null>(null);
+  const openProfile = (photo: ProfilePhoto) => {
+    setProfilePhoto(photo);
+    setProfileOpen(true);
+  };
   const photoButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -58,6 +65,7 @@ export function AboutSection() {
       className="scroll-mt-20 border-t border-line/80 bg-page py-24 md:py-32"
     >
       <div className="mx-auto max-w-[1140px] px-6 sm:px-10">
+        <SectionLabel index="03" className="mb-5">{t.sections.about}</SectionLabel>
         <h2
           className="font-display text-[clamp(2.4rem,5.2vw,4.25rem)] font-medium leading-[0.98] tracking-[-0.03em]"
           style={{ textWrap: 'balance' }}
@@ -67,7 +75,7 @@ export function AboutSection() {
         </h2>
 
         <div className="mt-12 md:mt-14">
-          <ProfileCard onOpenProfile={() => setProfileOpen(true)} photoButtonRef={photoButtonRef} />
+          <ProfileCard onOpenProfile={openProfile} photoButtonRef={photoButtonRef} />
         </div>
 
         {/* Bio under the card: the lead line on the left, the detail on the right */}
@@ -130,14 +138,14 @@ export function AboutSection() {
                 <div className="p-3 pb-0">
                   <div className="aspect-[4/4.6] w-full overflow-hidden bg-placeholder">
                     <img
-                      src={profile.heroImage}
+                      src={profilePhoto?.src ?? profile.heroImage}
                       decoding="async"
-                      alt={profile.heroImageAlt}
+                      alt={profilePhoto?.alt ?? profile.heroImageAlt}
                       referrerPolicy="no-referrer"
                       // Block right-click "Save image", drag-out and the mobile long-press menu
                       draggable={false}
                       onContextMenu={(e) => e.preventDefault()}
-                      className="h-full w-full select-none object-cover object-[50%_68%] [-webkit-touch-callout:none]"
+                      className={`h-full w-full select-none object-cover ${profilePhoto?.position ?? 'object-[50%_68%]'} [-webkit-touch-callout:none]`}
                     />
                   </div>
                 </div>

@@ -22,6 +22,12 @@ const EN = {
     openMenu: 'Open navigation menu',
     closeMenu: 'Close navigation menu',
   },
+  sections: {
+    work: 'Selected work',
+    skills: 'Skills & tools',
+    about: 'About me',
+    contact: 'Contact',
+  },
   hero: {
     headingLine1: 'Building digital',
     headingLine2: 'experiences.',
@@ -29,6 +35,9 @@ const EN = {
     introEnd: '.',
     cta: 'Send me a message',
     downloadCv: 'Download CV',
+    statProjects: 'Projects shipped',
+    statLead: 'Times team lead',
+    statNow: 'Interning now',
     mascotCursor: 'Jump!',
     nextCursor: 'Next',
     nextProject: (label: string) => `Show next project (${label})`,
@@ -98,6 +107,8 @@ const EN = {
     ],
     journeyHeading: 'My Journey',
     journeyNext: 'Up next',
+    journeyNow: 'Now',
+    journeyProgress: 'Milestones reached',
   },
   testimonials: {
     headingLine1: 'Kind words from',
@@ -150,6 +161,12 @@ const KM: UiStrings = {
     openMenu: 'បើកម៉ឺនុយ',
     closeMenu: 'បិទម៉ឺនុយ',
   },
+  sections: {
+    work: 'ស្នាដៃដែលបានជ្រើសរើស',
+    skills: 'ជំនាញ និងឧបករណ៍',
+    about: 'អំពីខ្ញុំ',
+    contact: 'ទំនាក់ទំនង',
+  },
   hero: {
     headingLine1: 'កសាងបទពិសោធន៍',
     headingLine2: 'ឌីជីថល។',
@@ -157,6 +174,9 @@ const KM: UiStrings = {
     introEnd: '។',
     cta: 'ផ្ញើសារមកខ្ញុំ',
     downloadCv: 'ទាញយក CV',
+    statProjects: 'គម្រោងដែលបានបញ្ចប់',
+    statLead: 'ដងជាប្រធានក្រុម',
+    statNow: 'កំពុងធ្វើកម្មសិក្សា',
     mascotCursor: 'លោត!',
     nextCursor: 'បន្ទាប់',
     nextProject: (label: string) => `បង្ហាញគម្រោងបន្ទាប់ (${label})`,
@@ -226,6 +246,8 @@ const KM: UiStrings = {
     ],
     journeyHeading: 'ដំណើររបស់ខ្ញុំ',
     journeyNext: 'បន្ទាប់',
+    journeyNow: 'បច្ចុប្បន្ន',
+    journeyProgress: 'ដំណាក់កាលដែលសម្រេចបាន',
   },
   testimonials: {
     headingLine1: 'ពាក្យសម្ដីល្អៗពី',

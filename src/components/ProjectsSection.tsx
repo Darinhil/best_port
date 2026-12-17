@@ -6,6 +6,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { usePortfolio } from '../i18n/usePortfolio';
 import { filterProjects } from '../utils/portfolioLogic';
 import { EDITORIAL_EASE, ScrollReveal, WordReveal } from './Reveal';
+import { SectionLabel } from './SectionLabel';
 import { SkillIcon } from './SkillIcon';
 
 const CATEGORIES = ['All', 'Full Stack', 'Frontend', 'Team Lead'] as const;
@@ -104,12 +105,15 @@ export function ProjectsSection({
     >
       <div className="mx-auto max-w-[1140px] px-6 sm:px-10">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <h2
-            className="font-display text-[clamp(2.4rem,5vw,3.75rem)] font-medium leading-[0.95] tracking-[-0.03em] text-ink"
-            style={{ textWrap: 'balance' }}
-          >
-            <WordReveal text={t.projects.heading} />
-          </h2>
+          <div>
+            <SectionLabel index="01" className="mb-5">{t.sections.work}</SectionLabel>
+            <h2
+              className="font-display text-[clamp(2.4rem,5vw,3.75rem)] font-medium leading-[0.95] tracking-[-0.03em] text-ink"
+              style={{ textWrap: 'balance' }}
+            >
+              <WordReveal text={t.projects.heading} />
+            </h2>
+          </div>
 
           <ScrollReveal delay={0.2}>
           <div

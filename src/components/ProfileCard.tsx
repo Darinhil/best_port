@@ -105,8 +105,16 @@ function InfoRow({ label, children }: InfoRowProps) {
   );
 }
 
+export interface ProfilePhoto {
+  src: string;
+  alt: string;
+  // Tailwind object-position class that keeps my face in frame
+  position: string;
+}
+
 interface ProfileCardProps {
-  onOpenProfile: () => void;
+  // Gets the photo showing on the cube, so the profile opens on the same one
+  onOpenProfile: (photo: ProfilePhoto) => void;
   photoButtonRef: RefObject<HTMLButtonElement | null>;
 }
 
@@ -117,7 +125,7 @@ export function ProfileCard({ onOpenProfile, photoButtonRef }: ProfileCardProps)
   const shouldReduceMotion = useReducedMotion();
 
   // Each photo framed so my face stays in view. The suit portrait leads, since it's the first one recruiters see
-  const photos = [
+  const photos: ProfilePhoto[] = [
     { src: profile.heroImage4, alt: profile.heroImage4Alt, position: 'object-center' },
     { src: profile.heroImage, alt: profile.heroImageAlt, position: 'object-[50%_68%]' },
     { src: profile.heroImage2, alt: profile.heroImage2Alt, position: 'object-[50%_35%]' },
@@ -175,7 +183,7 @@ export function ProfileCard({ onOpenProfile, photoButtonRef }: ProfileCardProps)
     const dx = e.clientX - start.x;
     // Barely moved: a tap, which opens the profile (keyboard users have the View profile button)
     if (Math.abs(dx) < 8) {
-      onOpenProfile();
+      onOpenProfile(photos[photoIndex]);
       return;
     }
     // Past a quarter of a side, snap on to the next photo; otherwise spring back
@@ -211,11 +219,12 @@ export function ProfileCard({ onOpenProfile, photoButtonRef }: ProfileCardProps)
     },
   ].filter((achievement) => achievement.count > 0);
 
+  // Quiet outlines at rest, so they don't compete with the photo and badges; each fills with its brand color on hover
   const socials = [
-    { id: 'github', label: 'GitHub', href: profile.githubUrl, className: 'bg-[#171717] text-white dark:bg-white dark:text-[#171717]', icon: <BrandIcon icon={siGithub} /> },
-    { id: 'linkedin', label: 'LinkedIn', href: profile.linkedinUrl, className: 'bg-[#0A66C2] text-white', icon: <Linkedin className="h-[18px] w-[18px]" aria-hidden="true" /> },
-    { id: 'telegram', label: 'Telegram', href: profile.telegramUrl, className: 'bg-[#229ED9] text-white', icon: <BrandIcon icon={siTelegram} /> },
-    { id: 'email', label: t.contact.email, href: `mailto:${profile.email}`, className: 'bg-[#EA580C] text-white', icon: <Mail className="h-[18px] w-[18px]" aria-hidden="true" /> },
+    { id: 'github', label: 'GitHub', href: profile.githubUrl, className: 'hover:bg-[#171717] hover:text-white dark:hover:bg-white dark:hover:text-[#171717]', icon: <BrandIcon icon={siGithub} /> },
+    { id: 'linkedin', label: 'LinkedIn', href: profile.linkedinUrl, className: 'hover:bg-[#0A66C2] hover:text-white', icon: <Linkedin className="h-[18px] w-[18px]" aria-hidden="true" /> },
+    { id: 'telegram', label: 'Telegram', href: profile.telegramUrl, className: 'hover:bg-[#229ED9] hover:text-white', icon: <BrandIcon icon={siTelegram} /> },
+    { id: 'email', label: t.contact.email, href: `mailto:${profile.email}`, className: 'hover:bg-[#EA580C] hover:text-white', icon: <Mail className="h-[18px] w-[18px]" aria-hidden="true" /> },
   ].filter((social) => social.href);
 
   return (
@@ -355,7 +364,7 @@ export function ProfileCard({ onOpenProfile, photoButtonRef }: ProfileCardProps)
           <button
             ref={photoButtonRef}
             type="button"
-            onClick={onOpenProfile}
+            onClick={() => onOpenProfile(photos[photoIndex])}
             aria-haspopup="dialog"
             aria-label={t.about.viewProfile(profile.name)}
             style={{ backgroundColor: CARD_BLUE }}
@@ -392,7 +401,7 @@ export function ProfileCard({ onOpenProfile, photoButtonRef }: ProfileCardProps)
                   aria-label={social.label}
                   title={social.label}
                   whileHover={shouldReduceMotion ? undefined : { y: -3 }}
-                  className={`inline-flex h-11 w-11 items-center justify-center rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.18)] transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${social.className}`}
+                  className={`inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-surface text-ink shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-[background-color,color,border-color,box-shadow] duration-200 hover:border-transparent hover:shadow-[0_8px_18px_rgba(0,0,0,0.16)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${social.className}`}
                 >
                   {social.icon}
                 </motion.a>
@@ -477,10 +486,14 @@ export function ProfileCard({ onOpenProfile, photoButtonRef }: ProfileCardProps)
                 onClick={() => document.querySelector('#work')?.scrollIntoView({ behavior: 'smooth' })}
                 title={`${project.title} · ${project.year}`}
                 aria-label={`${project.title}, ${project.year}`}
-                className="relative flex h-[104px] w-full items-center justify-center overflow-hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink"
+                className="relative flex h-[124px] w-full flex-col items-center justify-center gap-2 overflow-hidden px-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink"
               >
-                <span className="h-[68px] w-[68px] overflow-hidden rounded-full shadow-[0_6px_14px_rgba(0,0,0,0.2)] ring-2 ring-surface transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105">
+                <span className="h-[64px] w-[64px] shrink-0 overflow-hidden rounded-full shadow-[0_6px_14px_rgba(0,0,0,0.2)] ring-2 ring-surface transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105">
                   <img src={project.image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                </span>
+                {/* Project name under its thumbnail, so the strip reads without hovering */}
+                <span className="block max-w-full truncate font-display text-[12px] font-medium text-body transition-colors group-hover:text-ink">
+                  {project.title}
                 </span>
                 {/* Light sweep across the tile on hover */}
                 <span
@@ -494,7 +507,7 @@ export function ProfileCard({ onOpenProfile, photoButtonRef }: ProfileCardProps)
                 )}
                 <span
                   style={{ backgroundColor: CARD_BLUE }}
-                  className="absolute bottom-1.5 right-1.5 rounded-full px-1.5 py-0.5 text-xs font-bold leading-none text-white ring-2 ring-subtle"
+                  className="absolute left-1.5 top-1.5 rounded-full px-1.5 py-0.5 text-xs font-bold leading-none text-white ring-2 ring-subtle"
                 >
                   '{project.year.slice(-2)}
                 </span>

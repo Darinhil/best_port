@@ -8,6 +8,7 @@ import { MascotFigure, useMascotFlip } from './AvailabilityMascot';
 import { BackToTopHero } from './BackToTopHero';
 import { MagneticButton } from './MagneticButton';
 import { EDITORIAL_EASE, ScrollReveal } from './Reveal';
+import { SectionLabel } from './SectionLabel';
 import { SocialPortal } from './SocialPortal';
 
 // Formspree form id (from VITE_FORMSPREE_ID); without one the form falls back to the visitor's email app
@@ -114,9 +115,9 @@ export function ContactFooterSection() {
       <div className="mx-auto max-w-[1060px] px-6 sm:px-10">
         <ScrollReveal className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
-            <p className="text-xs font-medium text-neutral-400">
-              {profile.availability} · {profile.location}
-            </p>
+            <SectionLabel index="04" onDark>
+              {t.sections.contact} · {profile.availability}
+            </SectionLabel>
 
             <h2
               className="mt-5 font-display text-[clamp(2.5rem,5.2vw,4.1rem)] font-medium leading-[1.02] tracking-[-0.03em] text-neutral-400"
