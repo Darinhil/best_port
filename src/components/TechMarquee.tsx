@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react';
 import {
-  siGithub,
   siJavascript,
   siLaravel,
   siMysql,
@@ -31,7 +30,6 @@ const TECH_LOGOS: TechLogo[] = [
   { id: 'tailwindcss', name: 'Tailwind', icon: siTailwindcss },
   { id: 'mysql', name: 'MySQL', icon: siMysql },
   { id: 'redis', name: 'Redis', icon: siRedis },
-  { id: 'github', name: 'GitHub', icon: siGithub },
 ];
 
 export function TechMarquee() {
