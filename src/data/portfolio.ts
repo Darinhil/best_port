@@ -201,7 +201,6 @@ export const PROJECTS: ProjectItem[] = [
     imageAlt: 'Operations Management System admin dashboard with total events, participants, registrations, and check-ins, an event status chart, and a staff sidebar',
     accentTone: '#1F2937',
     liveUrl: 'https://event.livelearncambodia.org/',
-    githubUrl: 'https://github.com/Darinhil/event-registration-system',
   },
   {
     id: 'student-leave-management',
