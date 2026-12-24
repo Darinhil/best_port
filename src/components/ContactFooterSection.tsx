@@ -186,15 +186,6 @@ export function ContactFooterSection() {
                 <div>
                   <p className="text-xs text-neutral-400">{t.contact.links}</p>
                   <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium">
-                    <a
-                      href={profile.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="editorial-link inline-flex items-center gap-1 text-white"
-                    >
-                      <span>GitHub</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" aria-hidden="true" />
-                    </a>
                     {profile.linkedinUrl && (
                       <a
                         href={profile.linkedinUrl}
@@ -345,7 +336,6 @@ export function ContactFooterSection() {
 
           <SocialPortal
             label={t.contact.socialLabel}
-            githubUrl={profile.githubUrl}
             linkedinUrl={profile.linkedinUrl}
             telegramUrl={profile.telegramUrl}
             email={profile.email}

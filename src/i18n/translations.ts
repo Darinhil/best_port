@@ -79,7 +79,6 @@ const EN = {
   about: {
     headingLine1: 'A thoughtful approach',
     headingLine2: 'to full stack engineering.',
-    onGithub: (name: string) => `${name} on GitHub`,
     onLinkedin: (name: string) => `${name} on LinkedIn`,
     onTelegram: (name: string) => `${name} on Telegram`,
     sendEmail: (name: string) => `Send an email to ${name}`,
@@ -218,7 +217,6 @@ const KM: UiStrings = {
   about: {
     headingLine1: 'វិធីសាស្ត្រដ៏ប្រុងប្រយ័ត្ន',
     headingLine2: 'ក្នុងវិស្វកម្ម Full Stack។',
-    onGithub: (name: string) => `${name} នៅលើ GitHub`,
     onLinkedin: (name: string) => `${name} នៅលើ LinkedIn`,
     onTelegram: (name: string) => `${name} នៅលើ Telegram`,
     sendEmail: (name: string) => `ផ្ញើអ៊ីមែលទៅ ${name}`,

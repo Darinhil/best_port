@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Linkedin, Mail } from 'lucide-react';
 import { animate, motion, useInView, useMotionValue, useReducedMotion } from 'motion/react';
-import { siGithub, siTelegram, type SimpleIcon } from 'simple-icons';
+import { siTelegram, type SimpleIcon } from 'simple-icons';
 
 const CANVAS_SIZE = 220;
 const PORTAL_RADIUS = 68;
@@ -176,7 +176,6 @@ interface SocialLink {
 
 interface SocialPortalProps {
   label: string;
-  githubUrl: string;
   linkedinUrl: string;
   telegramUrl: string;
   email: string;
@@ -186,7 +185,6 @@ interface SocialPortalProps {
 /** Spark portal in the footer; the social links wait inside and "teleport" away when clicked. */
 export function SocialPortal({
   label,
-  githubUrl,
   linkedinUrl,
   telegramUrl,
   email,
@@ -221,7 +219,6 @@ export function SocialPortal({
   const links: SocialLink[] = [
     { id: 'linkedin', label: 'LinkedIn', href: linkedinUrl, icon: <Linkedin className="h-[15px] w-[15px]" aria-hidden="true" /> },
     { id: 'telegram', label: 'Telegram', href: telegramUrl, icon: <BrandIcon icon={siTelegram} /> },
-    { id: 'github', label: 'GitHub', href: githubUrl, icon: <BrandIcon icon={siGithub} /> },
     { id: 'email', label: emailLabel, href: email ? `mailto:${email}` : '', icon: <Mail className="h-[15px] w-[15px]" aria-hidden="true" /> },
   ].filter((link) => link.href);
 

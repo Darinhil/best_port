@@ -27,7 +27,6 @@ export interface ProjectItem {
   previewImage?: string;
   accentTone: string;
   liveUrl?: string;
-  githubUrl?: string;
 }
 
 export interface ServiceItem {
@@ -75,7 +74,6 @@ export const PROFILE = {
   email: 'thadarinhil@gmail.com',
   phone: '+(855) 96-889-3342',
   portfolioUrl: 'https://darinhil-dev.vercel.app',
-  githubUrl: 'https://github.com/Darinhil',
   // Empty hides the LinkedIn links
   linkedinUrl: 'https://www.linkedin.com/in/darinhil-tha-55aa6a3a0/',
   // Empty hides the Telegram link in the footer portal
@@ -160,7 +158,6 @@ export const PROJECTS: ProjectItem[] = [
     imageAlt: 'Best Anime Shop storefront showing popular categories and featured anime collectibles',
     accentTone: '#262626',
     liveUrl: 'https://web-design-project-alpha.vercel.app',
-    githubUrl: 'https://github.com/Darinhil/WEB-DESIGN-PROJECT',
   },
   {
     id: 'uiux-masterclass',
@@ -181,7 +178,6 @@ export const PROJECTS: ProjectItem[] = [
     imageAlt: 'UI/UX Masterclass Notes showing lesson progress and the A to Z interactive notes introduction',
     accentTone: '#1E3A8A',
     liveUrl: 'https://ui-ux-notes-darinhilhachi.vercel.app',
-    githubUrl: 'https://github.com/Darinhil/ui_ux-masterclass-notes',
   },
   {
     id: 'event-registration-system',
@@ -238,7 +234,6 @@ export const PROJECTS: ProjectItem[] = [
     image: '/src/assets/images/project_mr_fixer_cover.webp',
     imageAlt: 'Mr. Fixer title card: home repair service booking platform built with React.js, Node.js, MySQL, and Redis',
     accentTone: '#18181B',
-    githubUrl: 'https://github.com/sokkeang168861-debug/VC1_Mr.Fixer',
   },
   {
     id: 'expense-tracker',

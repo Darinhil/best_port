@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Github, Linkedin, Mail, X } from 'lucide-react';
+import { Linkedin, Mail, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { siTelegram } from 'simple-icons';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -173,15 +173,6 @@ export function AboutSection() {
                       <Mail className="h-4 w-4" aria-hidden="true" />
                       {t.about.contactMe}
                     </button>
-                    <a
-                      href={profile.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={t.about.onGithub(profile.name)}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition-colors hover:bg-subtle focus-visible:outline-2 focus-visible:outline-ink"
-                    >
-                      <Github className="h-4 w-4" aria-hidden="true" />
-                    </a>
                     {profile.linkedinUrl && (
                       <a
                         href={profile.linkedinUrl}

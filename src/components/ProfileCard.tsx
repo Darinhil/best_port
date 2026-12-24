@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { Linkedin, Mail } from 'lucide-react';
 import { animate, motion, useInView, useReducedMotion } from 'motion/react';
-import { siGithub, siTelegram, type SimpleIcon } from 'simple-icons';
+import { siTelegram, type SimpleIcon } from 'simple-icons';
 import pncLogo from '../assets/images/pnc_logo.png';
 import { PROJECTS } from '../data/portfolio';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -221,7 +221,6 @@ export function ProfileCard({ onOpenProfile, photoButtonRef }: ProfileCardProps)
 
   // Quiet outlines at rest, so they don't compete with the photo and badges; each fills with its brand color on hover
   const socials = [
-    { id: 'github', label: 'GitHub', href: profile.githubUrl, className: 'hover:bg-[#171717] hover:text-white dark:hover:bg-white dark:hover:text-[#171717]', icon: <BrandIcon icon={siGithub} /> },
     { id: 'linkedin', label: 'LinkedIn', href: profile.linkedinUrl, className: 'hover:bg-[#0A66C2] hover:text-white', icon: <Linkedin className="h-[18px] w-[18px]" aria-hidden="true" /> },
     { id: 'telegram', label: 'Telegram', href: profile.telegramUrl, className: 'hover:bg-[#229ED9] hover:text-white', icon: <BrandIcon icon={siTelegram} /> },
     { id: 'email', label: t.contact.email, href: `mailto:${profile.email}`, className: 'hover:bg-[#EA580C] hover:text-white', icon: <Mail className="h-[18px] w-[18px]" aria-hidden="true" /> },

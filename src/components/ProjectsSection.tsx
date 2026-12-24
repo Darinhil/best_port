@@ -1,5 +1,5 @@
 import { type MutableRefObject, type RefObject, useEffect, useState } from 'react';
-import { ArrowRight, ArrowUpRight, CalendarDays, Github, UserRound, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CalendarDays, UserRound, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { SKILLS, type ProjectItem } from '../data/portfolio';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -245,17 +245,6 @@ export function ProjectsSection({
                           <ArrowUpRight className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
                         </a>
                       )}
-                      {project.githubUrl && (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="editorial-link inline-flex items-center gap-1.5 text-sm font-medium text-ink"
-                        >
-                          <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                          GitHub
-                        </a>
-                      )}
                     </div>
                   </div>
                 </motion.article>
@@ -421,17 +410,6 @@ export function ProjectsSection({
                       <span>{t.projects.liveDemo}</span>
                       <span className="rounded-full bg-surface px-2 py-0.5 text-[11px] text-neutral-500">{t.projects.soon}</span>
                     </span>
-                  )}
-                  {selectedProject.githubUrl && (
-                    <a
-                      href={selectedProject.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-line px-5 text-sm font-medium text-ink transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-                    >
-                      <Github className="h-4 w-4" aria-hidden="true" />
-                      <span>GitHub</span>
-                    </a>
                   )}
                 </div>
               </div>
