@@ -1,23 +1,24 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tha Darinhil — Junior Web Developer in Phnom Penh</title>
+    <!-- Dark by default; recolored below for visitors who chose light, and by ThemeToggle on each switch -->
+    <meta name="theme-color" content="#0B0B0C" />
     <script>
-      // Apply a saved dark theme before first paint so it never flashes light
+      // First visits open in dark mode (the class is already on <html>). Visitors who picked light get it
+      // back before first paint, so the page never flashes the wrong theme
       try {
-        if (localStorage.getItem('portfolio-theme') === 'dark') {
-          document.documentElement.classList.add('dark');
+        if (localStorage.getItem('portfolio-theme') === 'light') {
+          document.documentElement.classList.remove('dark');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#FAFAFA');
         }
       } catch (e) {}
     </script>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="canonical" href="https://darinhil-dev.vercel.app/" />
-    <!-- Colors the mobile browser bar to match the page in each theme -->
-    <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)" />
     <meta
       name="description"
       content="Tha Darinhil is a junior web developer in Phnom Penh building full-stack web apps with Vue.js, React, Laravel and Node.js. Six shipped projects, open to full-time roles."

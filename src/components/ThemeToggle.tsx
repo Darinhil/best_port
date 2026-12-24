@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom';
 import { Moon, Sun } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 
-// Read by the inline script in index.html, which applies the saved theme before first paint
+// Read by the inline script in index.html, which restores a saved light choice before first paint (dark is the default)
 const STORAGE_KEY = 'portfolio-theme';
 
 interface ThemeToggleProps {
@@ -18,6 +18,8 @@ export function ThemeToggle({ toDarkLabel, toLightLabel }: ThemeToggleProps) {
 
   const applyTheme = (dark: boolean) => {
     document.documentElement.classList.toggle('dark', dark);
+    // Keep the mobile browser bar (theme-color in index.html) the same color as the page
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0B0B0C' : '#FAFAFA');
     try {
       window.localStorage.setItem(STORAGE_KEY, dark ? 'dark' : 'light');
     } catch {
