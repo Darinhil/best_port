@@ -185,7 +185,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'event-registration-system',
-    title: 'Event Registration System',
+    title: 'Operations Management System',
     category: 'Full Stack',
     year: 'Sep 2026',
     role: 'Team Lead & Full Stack Developer',
@@ -198,7 +198,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     technologies: ['Laravel', 'PHP', 'Vue.js', 'Tailwind CSS'],
     image: '/src/assets/images/project_event_registration.webp',
-    imageAlt: 'Event Registration System admin dashboard with total events, participants, registrations, and check-ins, an event status chart, and a staff sidebar',
+    imageAlt: 'Operations Management System admin dashboard with total events, participants, registrations, and check-ins, an event status chart, and a staff sidebar',
     accentTone: '#1F2937',
     liveUrl: 'https://event.livelearncambodia.org/',
     githubUrl: 'https://github.com/Darinhil/event-registration-system',

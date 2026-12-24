@@ -103,7 +103,7 @@ const EN = {
     },
     paragraphs: [
       "I'm studying Web Programming at Passerelles Numériques Cambodia and building full-stack apps with React, Vue, Laravel, and Node.js.",
-      "I've shipped six projects, solo and in teams. I led the Expense Tracker and Event Registration System teams, and was both developer and QA tester on Mr. Fixer. I value clear communication, clean code, and delivering on time.",
+      "I've shipped six projects, solo and in teams. I led the Expense Tracker and Operations Management System teams, and was both developer and QA tester on Mr. Fixer. I value clear communication, clean code, and delivering on time.",
     ],
     journeyHeading: 'My Journey',
     journeyNext: 'Up next',
@@ -242,7 +242,7 @@ const KM: UiStrings = {
     },
     paragraphs: [
       'ខ្ញុំកំពុងសិក្សាផ្នែកសរសេរកម្មវិធីគេហទំព័រ នៅ Passerelles Numériques Cambodia និងបង្កើតកម្មវិធី Full Stack ជាមួយ React, Vue, Laravel និង Node.js។',
-      'ខ្ញុំបានបញ្ចប់គម្រោងចំនួនប្រាំមួយ ទាំងធ្វើម្នាក់ឯង និងជាក្រុម។ ខ្ញុំបានដឹកនាំក្រុម Expense Tracker និង Event Registration System ហើយធ្វើជាទាំងអ្នកអភិវឌ្ឍន៍ និងអ្នកតេស្ត QA លើ Mr. Fixer។ ខ្ញុំឱ្យតម្លៃលើការប្រាស្រ័យទាក់ទងច្បាស់លាស់ កូដស្អាត និងការបញ្ចប់ការងារទាន់ពេល។',
+      'ខ្ញុំបានបញ្ចប់គម្រោងចំនួនប្រាំមួយ ទាំងធ្វើម្នាក់ឯង និងជាក្រុម។ ខ្ញុំបានដឹកនាំក្រុម Expense Tracker និង Operations Management System ហើយធ្វើជាទាំងអ្នកអភិវឌ្ឍន៍ និងអ្នកតេស្ត QA លើ Mr. Fixer។ ខ្ញុំឱ្យតម្លៃលើការប្រាស្រ័យទាក់ទងច្បាស់លាស់ កូដស្អាត និងការបញ្ចប់ការងារទាន់ពេល។',
     ],
     journeyHeading: 'ដំណើររបស់ខ្ញុំ',
     journeyNext: 'បន្ទាប់',
